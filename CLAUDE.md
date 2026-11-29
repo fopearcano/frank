@@ -116,8 +116,21 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
    supplier; 27x0.9 gives lower bending stress.
 6. Micro-mist must not reach the wheel tyres (traction with mu = 0.30 assumed).
 7. V-belt count and SPB ratings are preliminary (supplier software).
-8. Owner's reference machine (Alibaba product 1600290229692): page blocked by a captcha for
-   automated access - photos/specs to be provided by the owner and compared before Phase 2.
+8. Owner's reference machine (Alibaba 1600290229692, "Sawmill-World" / "Neweek" type), reviewed
+   from owner's photos + video: same principle as FRANK (horizontal band, wheels at both ends,
+   workpiece upside down, blade at board thickness above the table) but HAND-FED (operator pushes
+   the pallet into an exposed blade - not acceptable under 2023/1230), table height set by
+   handwheel + 4 chain-synchronised screw jacks, manual screw tension, chip hopper under the
+   table, no extraction, staging roller table at the side; motor visually ~7.5–11 kW (estimate).
+   Proposed for Phase 2 (pending owner confirmation): adopt the 4-screw-jack height adjustment of
+   the conveyor bed vs. the fixed blade, chip hopper, side staging roller table; do NOT adopt hand
+   feeding, exposed blade, manual tension.
+10. Dust: hardwood dust is carcinogenic (EU OEL 2 mg/m3, Directive 2004/37/EC): local exhaust
+    hood at the cut line + chip hopper, indicative 1500–2500 m3/h, to size in Phase 2/3.
+11. Motor alternative: 15 kW passes all criteria if DLC-C (oversized hardwood, hardened nails)
+    is accepted at >= 50 pallets/h, or with flywheels >= 80 kg. Below 15 kW the blade-speed dip
+    from hardened-nail rows exceeds 10 % at any feed (hand-fed machines live with it because the
+    operator slows down).
 9. Turnover aid between passes and frame-return path (roller table) to be defined in Phase 2;
    manual-handling assessment (EN 1005-2, ISO 11228-1/-2) in the risk assessment.
 
