@@ -110,8 +110,12 @@ DLC_C = PalletSpec(
 
 DESIGN_LOAD_CASES = (DLC_A, DLC_B, DLC_C)
 
-# Throughput acceptance criteria [complete pallets per hour, 2 passes each]
-THROUGHPUT_REQUIRED_PPH = {"DLC-A": 200.0, "DLC-B": 200.0, "DLC-C": 180.0}
+# Throughput (owner decision 2026-11-29: manual machine, max 70 pallets/h, 2 passes;
+# the original 180-200 pallets/h target was dropped - see CLAUDE.md).
+TARGET_PPH = 70.0            # line rate, limited by manual handling [complete pallets/h]
+CAPACITY_MARGIN = 1.25       # saw capacity must exceed the target by this factor
+ROBUST_K_SCALE = 1.25        # cutting-energy uncertainty used for the robustness check
+THROUGHPUT_REQUIRED_PPH = {p.key: TARGET_PPH * CAPACITY_MARGIN for p in DESIGN_LOAD_CASES}
 
 
 # =============================================================================
@@ -119,10 +123,12 @@ THROUGHPUT_REQUIRED_PPH = {"DLC-A": 200.0, "DLC-B": 200.0, "DLC-C": 180.0}
 # =============================================================================
 @dataclass(frozen=True)
 class ProcessSpec:
-    target_pph_min: float = 180.0
-    target_pph_max: float = 200.0
     passes_per_pallet: int = 2           # top-deck pass + bottom-deck pass (pallet flipped)
-    operator_utilisation: float = 0.90   # ASSUMPTION fraction of pusher slots loaded
+    operator_utilisation: float = 0.90   # ASSUMPTION fraction of pusher slots loaded (saw capacity)
+    operators: int = 2                   # ASSUMPTION infeed (load + flip) and outfeed (sorting)
+    handling_moves_per_pallet: int = 2   # load upside down + flip/re-feed the frame
+    reference_mass: float = 25.0         # [kg] EN 1005-2 / ISO 11228-1 reference mass (adult workers)
+    working_height: float = 0.85         # [m] infeed / return roller-table height (slide, not lift)
     pusher_pitch: float = 56 * 0.0254    # [m] 56 links of 16B = 1422 mm: 1200 mm feed length + loading gap
     feed_min: float = 2.0 / 60.0         # [m/s]  (2 m/min)
     feed_max: float = 15.0 / 60.0        # [m/s]  (15 m/min)
@@ -204,8 +210,10 @@ HEAD = CuttingHeadSpec()
 # =============================================================================
 @dataclass(frozen=True)
 class LoadControlSpec:
-    setpoint: float = 1.0          # cutting-motor shaft power setpoint, fraction of P_n
-    v_entry: float = 12.0 / 60.0   # [m/s] feed held for the first entry_length of every pass
+    setpoint: float = 1.0          # cutting-motor power setpoint [x P_n] (tuned per motor)
+    v_entry: float = 12.0 / 60.0   # [m/s] fallback only: tuned per motor by calc_cutting_head
+    entry_scan_m_min: tuple = tuple(range(2, 16))   # entry feeds evaluated by the tuning [m/min]
+    setpoint_scan: tuple = (1.0, 0.9, 0.8, 0.7)     # setpoints evaluated by the tuning [x P_n]
     entry_length: float = 0.15     # [m] from the pallet leading edge
     tau_filter: float = 0.15       # [s] PT1 filter on measured motor power
     ki: float = 0.2                # [m/s^2] feed rate of change per unit relative power error (tuned, PM > 60 deg)

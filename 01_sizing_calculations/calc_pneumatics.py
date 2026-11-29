@@ -142,7 +142,7 @@ def _hold_down(rep, res) -> dict:
 
 
 def _air(rep, res, tens, hd) -> dict:
-    passes_h = res["cutting"]["passes_per_hour_max"]
+    passes_h = res["cutting"]["passes_per_hour_design"]
     p_abs_ratio = (PNEU.p_design_max_bar + P_ATM_BAR) / P_ATM_BAR
     d, rod = hd["bore"], hd["rod"]
     v_double = (2 * area(d) - area(rod)) * hd["stroke"]
@@ -155,7 +155,7 @@ def _air(rep, res, tens, hd) -> dict:
     p_comp = q_tot / 1e3 * PNEU.compressor_kW_per_m3_min
     rep.h3("3.3 Compressed-air consumption")
     rep.table(["Consumer", "NL/min", "Basis"], [
-        ["Hold-down cylinders", q_hd, f"{hd['n_cyl']} cyl., 1 double stroke/pass, {passes_h:.0f} passes/h max, "
+        ["Hold-down cylinders", q_hd, f"{hd['n_cyl']} cyl., 1 double stroke/pass, {passes_h:.0f} passes/h (target x margin), "
                                       f"{PNEU.p_design_max_bar} bar, dead volume x{PNEU.dead_volume_factor}"],
         ["Micro-mist blade lubrication", q_mist, f"{PNEU.mist_nozzles} nozzles x {PNEU.mist_nozzle_NL_min:.0f} NL/min"],
         ["Chip blow-off (wheel tyres / guides)", q_blow, f"{PNEU.blow_duty*100:.0f} % duty"],

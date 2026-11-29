@@ -21,7 +21,8 @@ import calc_blade_tension  # noqa: E402
 import calc_cutting_head  # noqa: E402
 import calc_feed_drive  # noqa: E402
 import calc_pneumatics  # noqa: E402
-from frank_inputs import DESIGN_BLADE, HEAD, PROCESS  # noqa: E402
+import calc_process  # noqa: E402
+from frank_inputs import DESIGN_BLADE, HEAD, PROCESS, TARGET_PPH  # noqa: E402
 from report import Report  # noqa: E402
 
 
@@ -53,7 +54,10 @@ def summary(rep: Report, res: dict) -> None:
         ["Cutting reduction", f"SPB Ø{HEAD.motor_pulley_d*1e3:.0f}/Ø{HEAD.wheel_pulley_d*1e3:.0f}, "
                               f"i = {c['belt_ratio']:.2f}, {c['v_belts']} belts"],
         ["Motor brake", f"spring-applied, >= {c['brake_torque_motor']:.0f} Nm; SS1 {c['braking_time']:.0f} s"],
-        ["Throughput", ", ".join(f"{k}: {v:.0f}" for k, v in c["throughput"].items()) + " pallets/h"],
+        ["Line rate", f"max {TARGET_PPH:.0f} pallets/h (manual handling, {PROCESS.operators} operators)"],
+        ["Saw capacity", ", ".join(f"{k}: {v:.0f}" for k, v in c["saw_capacity"].items()) + " pallets/h"],
+        ["PLC entry feed", f"{c['entry_feed']*60:.0f} m/min for the first "
+                           f"{c['load_control']['entry_length']*1e3:.0f} mm"],
         ["Feed gearmotor", f"{f['motor']['power']/1e3:g} kW 4-pole, helical-bevel i = {f['gear_ratio']:g}, "
                            f"T_out,n {f['output_torque_nominal']:.0f} Nm, gearbox >= "
                            f"{f['gearbox_rated_torque_min']:.0f} Nm"],
@@ -73,11 +77,11 @@ def main() -> int:
     rep = Report("FRANK - Phase 1 Sizing Report")
     rep.p(f"Generated {dt.date.today().isoformat()} by `01_sizing_calculations/run_all.py`. "
           "All inputs: `frank_inputs.py` (values tagged ASSUMPTION must be confirmed). "
-          f"Process basis: 2 passes per pallet (top deck, then bottom deck after flipping), pusher "
-          f"pitch {PROCESS.pusher_pitch*1e3:.0f} mm, operator utilisation "
-          f"{PROCESS.operator_utilisation*100:.0f} %, feed {PROCESS.feed_min*60:.0f}-"
-          f"{PROCESS.feed_max*60:.0f} m/min.")
+          f"Process basis: manual machine, max {TARGET_PPH:.0f} pallets/h, 2 passes per pallet "
+          f"(top deck, then bottom deck after flipping), pusher pitch {PROCESS.pusher_pitch*1e3:.0f} mm, "
+          f"feed {PROCESS.feed_min*60:.0f}-{PROCESS.feed_max*60:.0f} m/min.")
     res: dict = {}
+    calc_process.run(rep, res)
     calc_blade_tension.run(rep, res)
     calc_cutting_head.run(rep, res)
     calc_blade_tension.run_load_checks(rep, res)

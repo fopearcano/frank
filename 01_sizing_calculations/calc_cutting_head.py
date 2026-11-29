@@ -10,9 +10,9 @@ from __future__ import annotations
 import math
 from dataclasses import replace
 
-from frank_inputs import (CUTTING_MOTORS, DESIGN_BLADE, DESIGN_LOAD_CASES, HEAD, LOAD_CONTROL,
-                          MC_QUANTILE, MC_SAMPLES, NAIL_SCATTER_SIGMA, PROCESS,
-                          THROUGHPUT_REQUIRED_PPH)
+from frank_inputs import (CAPACITY_MARGIN, CUTTING_MOTORS, DESIGN_BLADE, DESIGN_LOAD_CASES, HEAD,
+                          LOAD_CONTROL, MC_QUANTILE, MC_SAMPLES, NAIL_SCATTER_SIGMA, PROCESS,
+                          ROBUST_K_SCALE, TARGET_PPH, THROUGHPUT_REQUIRED_PPH)
 from cutting_model import (CuttingDrive, engagement_segments, idle_power, pallets_per_hour,
                            pass_time, segment_feed, segment_load, simulate_pass)
 from pallet_model import PLANES, build_pass_geometry
@@ -45,30 +45,55 @@ def _evaluate_motor(motor, geoms, blade, t0, k_scale=1.0, ctrl=LOAD_CONTROL) -> 
         case["rms_power"] = math.sqrt(e2 / t_cycle)
         case["energy_pallet"] = sum(case[pl]["sim"]["energy_motor"] for pl in PLANES)
         cases[p.key] = case
-    # C1: EPAL reference sustains 15 m/min on every engagement segment
-    a_full = 0.0
-    for plane in PLANES:
-        g = geoms[("DLC-A", plane)]
-        for seg in engagement_segments(g.nominal):
-            a_full = max(a_full, segment_load(g.pallet, seg["cw"], seg["cn"], PROCESS.feed_max,
-                                              blade, k_scale)["p_motor"])
-    c1 = a_full <= motor.power
     c2 = all(cases[k]["pph"] >= req for k, req in THROUGHPUT_REQUIRED_PPH.items())
     c3 = all(cases[p.key][pl]["sim"]["ok"] for p in DESIGN_LOAD_CASES for pl in PLANES)
     c4 = all(cases[p.key]["rms_power"] <= motor.power for p in DESIGN_LOAD_CASES)
-    return dict(motor=motor, drive=drive, cases=cases, a_full_power=a_full,
-                c1=c1, c2=c2, c3=c3, c4=c4, ok=bool(c1 and c2 and c3 and c4))
+    return dict(motor=motor, drive=drive, cases=cases, c2=c2, c3=c3, c4=c4,
+                ok=bool(c2 and c3 and c4))
 
 
-def _entry_speed_scan(drive, geoms, blade, t0) -> list[tuple[float, bool]]:
+def _entry_speed_scan(drive, geoms, blade, t0, base=LOAD_CONTROL) -> list[tuple[float, bool]]:
     """C3 (dip + traction) of every pass versus the PLC entry feed."""
     out = []
-    for v_m_min in range(4, 16):
-        ctrl = replace(LOAD_CONTROL, v_entry=v_m_min / M_MIN)
+    for v_m_min in base.entry_scan_m_min:
+        ctrl = replace(base, v_entry=v_m_min / M_MIN)
         ok = all(simulate_pass(geoms[(p.key, pl)].design, drive, blade, t0, ctrl)["ok"]
                  for p in DESIGN_LOAD_CASES for pl in PLANES)
         out.append((v_m_min / M_MIN, ok))
     return out
+
+
+def _tuned_entry(scan) -> float | None:
+    """Highest entry feed that passes together with the next lower grid value."""
+    best = None
+    for i, (v, ok) in enumerate(scan):
+        if ok and (i == 0 or scan[i - 1][1]):
+            best = v
+    return best
+
+
+def _tune_and_evaluate(motor, geoms, blade, t0) -> dict:
+    """Tune the PLC setpoint (highest first) and entry feed for this motor, evaluate C2-C5."""
+    drive = CuttingDrive(motor)
+    ev = None
+    for sp in LOAD_CONTROL.setpoint_scan:
+        base = replace(LOAD_CONTROL, setpoint=sp)
+        scan = _entry_speed_scan(drive, geoms, blade, t0, base)
+        v_entry = _tuned_entry(scan)
+        if v_entry is None:
+            ev = dict(motor=motor, drive=drive, scan=scan, ctrl=None, ok=False)
+            continue
+        ctrl = replace(base, v_entry=v_entry)
+        ev = _evaluate_motor(motor, geoms, blade, t0, 1.0, ctrl)
+        rob = _evaluate_motor(motor, geoms, blade, t0, ROBUST_K_SCALE, ctrl)
+        rob_sims = [rob["cases"][p.key][pl]["sim"] for p in DESIGN_LOAD_CASES for pl in PLANES]
+        c5 = (all(rob["cases"][p.key]["pph"] >= TARGET_PPH for p in DESIGN_LOAD_CASES)
+              and not any(sm["stalled"] for sm in rob_sims)
+              and all(sm["traction_util"] <= 1.0 for sm in rob_sims))
+        ev.update(scan=scan, ctrl=ctrl, robust=rob, c5=c5, ok=bool(ev["ok"] and c5))
+        if ev["ok"]:
+            break
+    return ev
 
 
 def run(rep, res) -> None:
@@ -119,35 +144,53 @@ def run(rep, res) -> None:
 
     # ------------------------------------------------------------------ 2.3 selection
     rep.h3("2.3 Cutting-motor selection (closed-loop simulation)")
-    rep.p("Every candidate is simulated pass by pass with the PLC load controller in the loop "
-          f"(setpoint {lc.setpoint*100:.0f} % P_n, entry feed {lc.v_entry*M_MIN:.0f} m/min for "
-          f"{lc.entry_length*1e3:.0f} mm, PT1 {lc.tau_filter} s, ramps -{lc.a_dec}/+{lc.a_acc} m/s2, "
-          f"load learning with feed cap x{lc.memory_factor}, pre-stall guard at "
-          f"{lc.speed_guard*100:.0f} % filtered blade-speed drop). Criteria: C1 DLC-A sustains 15 m/min; C2 "
-          + ", ".join(f"{k} >= {v:.0f}" for k, v in THROUGHPUT_REQUIRED_PPH.items())
-          + f" pallets/h; C3 design nail peaks: blade-speed dip <= {HEAD.max_speed_dip*100:.0f} % "
-          f"and band force <= traction capacity / {HEAD.traction_safety} on both wheels; "
-          "C4 RMS power over the pallet cycle <= P_n.")
+    rep.p(f"Target line rate **{TARGET_PPH:.0f} pallets/h** (manual handling, "
+          f"{PROCESS.operators} operators). Every candidate is simulated pass by pass with the PLC "
+          f"load controller in the loop (PT1 {lc.tau_filter} s, "
+          f"ramps -{lc.a_dec}/+{lc.a_acc} m/s2, load learning with feed cap x{lc.memory_factor}, "
+          f"pre-stall guard at {lc.speed_guard*100:.0f} % filtered blade-speed drop). Per motor the "
+          "PLC setpoint is tuned (highest of " + ", ".join(f"{x*100:.0f}" for x in lc.setpoint_scan)
+          + " % P_n that passes all criteria) together with the entry feed (highest grid value "
+          "passing C3 together with the next lower one). "
+          f"Criteria: C2 saw capacity >= {TARGET_PPH:.0f} x {CAPACITY_MARGIN} = "
+          f"{TARGET_PPH*CAPACITY_MARGIN:.1f} pallets/h for every DLC; C3 design nail peaks: "
+          f"blade-speed dip <= {HEAD.max_speed_dip*100:.0f} % and band force <= traction capacity / "
+          f"{HEAD.traction_safety} on both wheels; C4 RMS power over the pallet cycle <= P_n; "
+          f"C5 robustness with cutting energy x{ROBUST_K_SCALE}: capacity >= {TARGET_PPH:.0f} "
+          "pallets/h, no stall, no band slip.")
     evals, rows = [], []
     for m in CUTTING_MOTORS:
-        ev = _evaluate_motor(m, geoms, blade, t0)
+        ev = _tune_and_evaluate(m, geoms, blade, t0)
         evals.append(ev)
+        if ev["ctrl"] is None:
+            rows.append([f"{m.power/1e3:g} kW {m.frame}", "-", "none", "-", "-", "-", "-", "-", "-",
+                         "-", "fail (no admissible entry feed)"])
+            continue
         sims = [ev["cases"][p.key][pl]["sim"] for p in DESIGN_LOAD_CASES for pl in PLANES]
-        rows.append([f"{m.power/1e3:g} kW {m.frame}", f"{ev['a_full_power']/m.power*100:.0f} %",
+        rob = ev["robust"]
+        rows.append([f"{m.power/1e3:g} kW {m.frame}", f"{ev['ctrl'].setpoint*100:.0f} %",
+                     f"{ev['ctrl'].v_entry*M_MIN:.0f}",
                      *(f"{ev['cases'][p.key]['pph']:.0f}" for p in DESIGN_LOAD_CASES),
-                     f"{max(s['speed_dip'] for s in sims)*100:.1f} %",
-                     f"{max(s['traction_util'] for s in sims)*100:.0f} %",
+                     f"{max(sm['speed_dip'] for sm in sims)*100:.1f} %",
+                     f"{max(sm['traction_util'] for sm in sims)*100:.0f} %",
                      f"{max(ev['cases'][p.key]['rms_power'] for p in DESIGN_LOAD_CASES)/m.power*100:.0f} %",
+                     f"{min(rob['cases'][p.key]['pph'] for p in DESIGN_LOAD_CASES):.0f}"
+                     + ("" if ev["c5"] else " (fail)"),
                      "PASS" if ev["ok"] else "fail"])
-    rep.table(["Motor", "C1 P(A,15m/min)/P_n", "pph A", "pph B", "pph C", "C3 max speed dip",
-               "C3 max traction util.", "C4 max RMS/P_n", "Result"], rows)
+    rep.table(["Motor", "PLC setpoint", "Entry feed [m/min]", "Capacity A", "Capacity B", "Capacity C",
+               "C3 max speed dip", "C3 max traction util.", "C4 max RMS/P_n",
+               f"C5 min capacity @x{ROBUST_K_SCALE}", "Result"], rows)
     sel = next((ev for ev in evals if ev["ok"]), None)
     if sel is None:
         raise RuntimeError("no cutting motor in the catalogue satisfies all criteria")
-    m, drive = sel["motor"], sel["drive"]
+    m, drive, lc = sel["motor"], sel["drive"], sel["ctrl"]
     rep.p(f"**Selected cutting motor: {m.power/1e3:g} kW, 4-pole IE3, {m.frame}, {m.rpm:.0f} rpm, "
           f"I_n = {m.current:.1f} A @ 400 V, T_n = {drive.T_n:.0f} Nm, on a heavy-duty VFD "
-          f"({HEAD.vfd_overload*100:.0f} % / 60 s) with brake chopper.**")
+          f"({HEAD.vfd_overload*100:.0f} % / 60 s) with brake chopper.** PLC setpoint "
+          f"{lc.setpoint*100:.0f} % P_n, entry feed {lc.v_entry*M_MIN:.0f} m/min. The motor size is "
+          "governed by the nail-impact dynamics of hardwood pallets with hardened nails (flywheel "
+          "energy vs. motor headroom), not by the line rate: heavier flywheels (to be confirmed "
+          "with the supplier) would allow the next smaller motor.")
 
     # ------------------------------------------------------------------ 2.4 operating points
     rep.h3("2.4 Operating points with the selected motor")
@@ -181,8 +224,11 @@ def run(rep, res) -> None:
                  sel["cases"][p.key]["rms_power"] / 1e3,
                  f"{sel['cases'][p.key]['rms_power']/m.power*100:.0f} %",
                  sel["cases"][p.key]["energy_pallet"] / 3.6e6] for p in DESIGN_LOAD_CASES]
-    rep.table(["DLC", "Throughput [pallets/h]", "Required", "RMS motor power [kW]", "RMS / P_n",
+    rep.table(["DLC", "Saw capacity [pallets/h]", "Required", "RMS motor power [kW]", "RMS / P_n",
                "Cutting energy [kWh/pallet]"], thr_rows)
+    rep.p(f"Saw capacity = pallets/h the saw could cut with {PROCESS.operator_utilisation*100:.0f} % "
+          f"of the pusher slots loaded. The line runs at <= {TARGET_PPH:.0f} pallets/h, set by "
+          "manual handling (section 0), so the saw is never the bottleneck.")
 
     rep.h3("2.5 Nail-impact dynamics (design peaks, flywheels + VFD speed loop + feed control)")
     j_m = drive.J_total / drive.ratio ** 2
@@ -209,7 +255,7 @@ def run(rep, res) -> None:
     ])
 
     # ------------------------------------------------------------------ 2.6 entry speed
-    scan = _entry_speed_scan(drive, geoms, blade, t0)
+    scan = sel["scan"]
     ok_speeds = [v for v, ok in scan if ok]
     v_entry_max = max(ok_speeds) if ok_speeds else 0.0
     rep.h3("2.6 Entry feed speed (PLC parameter)")
@@ -275,12 +321,13 @@ def run(rep, res) -> None:
     rep.h3("2.9 Sensitivity to the specific cutting energy (selected motor)")
     rows = []
     for ks in (0.8, 1.0, 1.25):
-        ev = _evaluate_motor(m, geoms, blade, t0, k_scale=ks)
+        ev = _evaluate_motor(m, geoms, blade, t0, k_scale=ks, ctrl=lc)
         sims = [ev["cases"][p.key][pl]["sim"] for p in DESIGN_LOAD_CASES for pl in PLANES]
         rows.append([f"x{ks:.2f}", *(f"{ev['cases'][p.key]['pph']:.0f}" for p in DESIGN_LOAD_CASES),
                      f"{max(s['speed_dip'] for s in sims)*100:.1f} %",
                      f"{max(s['traction_util'] for s in sims)*100:.0f} %"])
-    rep.table(["k_wood & k_nail", "pph A", "pph B", "pph C", "Max speed dip", "Max traction util."],
+    rep.table(["k_wood & k_nail", "Capacity A", "Capacity B", "Capacity C", "Max speed dip",
+               "Max traction util."],
               rows)
 
     res["cutting"].update(
@@ -290,14 +337,19 @@ def run(rep, res) -> None:
                      J_total_wheel=drive.J_total, J_total_motor=j_m),
         kinetic_energy=e_kin, run_up_time=t_acc, braking_time=t_b, brake_torque_motor=brake_torque,
         braking_power_peak=p_br_peak, v_belts=n_belts, vfd_frequency=freq,
-        entry_feed_max=v_entry_max,
-        throughput={p.key: sel["cases"][p.key]["pph"] for p in DESIGN_LOAD_CASES},
+        entry_feed_max=v_entry_max, entry_feed=lc.v_entry,
+        load_control=dict(setpoint=lc.setpoint, v_entry=lc.v_entry, entry_length=lc.entry_length,
+                          tau_filter=lc.tau_filter, ki=lc.ki, a_dec=lc.a_dec, a_acc=lc.a_acc,
+                          memory_factor=lc.memory_factor, learn_threshold=lc.learn_threshold,
+                          learn_settle=lc.learn_settle, power_feed_exponent=lc.power_feed_exponent,
+                          speed_guard=lc.speed_guard),
+        target_pph=TARGET_PPH,
+        saw_capacity={p.key: sel["cases"][p.key]["pph"] for p in DESIGN_LOAD_CASES},
         rms_power={p.key: sel["cases"][p.key]["rms_power"] for p in DESIGN_LOAD_CASES},
         max_avg_cut_force=agg["fc_avg"], max_avg_feed_force=agg["ff_avg"],
         max_design_band_force_A=agg["fband"], max_design_cut_force_peak=agg["fc_peak"],
         max_design_feed_force_peak=agg["ff_peak"],
-        passes_per_hour_max=3600 * PROCESS.operator_utilisation
-        / (PROCESS.pusher_pitch / PROCESS.feed_max),
+        passes_per_hour_design=PROCESS.passes_per_pallet * TARGET_PPH * CAPACITY_MARGIN,
         cases={p.key: {pl: dict(v=sel["cases"][p.key][pl]["sim"]["v_mean"],
                                 f_cut=sel["cases"][p.key][pl]["sim"]["f_cut_mean"],
                                 f_feed=sel["cases"][p.key][pl]["sim"]["f_feed_mean"],
