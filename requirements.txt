@@ -1,0 +1,5 @@
+numpy==2.5.5
+pandas==3.1.1
+openpyxl==3.1.5
+ezdxf==1.4.5
+build123d==0.13.0

@@ -1,0 +1,341 @@
+"""
+FRANK - Automatic horizontal band-saw pallet dismantler.
+Phase 1 design inputs: the SINGLE SOURCE OF TRUTH for all sizing scripts.
+
+Unit convention: SI base units (m, kg, s, N, Pa, W) unless the identifier
+carries an explicit unit suffix (_mm, _bar, _rpm, _kW, _m_min, _NL_min ...).
+
+Every value that is not a customer specification is tagged ASSUMPTION in the
+comment and must be confirmed with supplier data or tests before release.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+G = 9.81            # [m/s^2]
+P_ATM_BAR = 1.013   # [bar abs] reference for normal litres (NL)
+
+
+# =============================================================================
+# Materials and cutting-model constants
+# =============================================================================
+@dataclass(frozen=True)
+class NailSpec:
+    name: str
+    d: float        # shank diameter [m]
+    kc11: float     # Kienzle specific cutting force at h = 1 mm [N/mm^2]
+    mc: float       # Kienzle exponent [-]
+
+
+@dataclass(frozen=True)
+class WoodSpec:
+    name: str
+    density: float          # [kg/m^3] at 15-20 % moisture content
+    k_ref: float            # specific cutting resistance, band sawing, at h_ref [N/mm^2]
+    h_ref_mm: float = 0.10  # reference chip thickness [mm]
+    exponent: float = 0.30  # size effect: k ~ h^-exponent
+
+
+# ASSUMPTION: Kienzle data for medium-carbon wire (EPAL) and ~50 HRC hardened nails.
+NAIL_EPAL = NailSpec("EPAL twisted nail d3.8, not hardened", 3.8e-3, 2100.0, 0.25)
+NAIL_HARDENED = NailSpec("Hardened twisted nail d4.5 (~50 HRC)", 4.5e-3, 3300.0, 0.25)
+# ASSUMPTION: band-sawing specific cutting resistance (literature ranges).
+WOOD_SOFT = WoodSpec("Softwood (spruce/pine)", 470.0, 40.0)
+WOOD_HARD = WoodSpec("Hardwood (oak/beech)", 720.0, 75.0)
+
+K_SAW = 1.20        # ASSUMPTION saw-tooth geometry vs. turning reference (low rake, set, edge radius)
+K_WEAR = 1.15       # ASSUMPTION dull teeth at end of blade life
+C_FEED_NAIL = 0.90  # ASSUMPTION feed (thrust) force / tangential force, steel nails, worn teeth
+C_FEED_WOOD = 0.50  # ASSUMPTION feed force / tangential force, wood
+C_VERT = 0.25       # ASSUMPTION vertical force / tangential force, bounding value (hold-down)
+C_VERT_NET = 0.03   # ASSUMPTION net out-of-plane force / tangential force, set asymmetry (deflection)
+
+# Nail-position scatter and Monte Carlo settings for peak-load estimation
+NAIL_SCATTER_SIGMA = 3.0e-3   # ASSUMPTION 1-sigma nail position scatter along feed [m]
+MC_SAMPLES = 100
+MC_QUANTILE = 0.95            # design peak = 95th percentile of the per-pass peak
+MC_SEED = 20261129
+PROFILE_DS = 1.0e-4           # spatial resolution of cut-line profiles [m]
+
+
+# =============================================================================
+# Pallets / design load cases (DLC)
+# Coordinates: X = feed direction, Y = across the conveyor (= band direction).
+# Pallet travels UPSIDE DOWN for the top-deck pass: deck boards lie on the
+# conveyor, the blade runs at deck-board thickness and its kerf is placed
+# entirely inside the stringer boards (top pass) or blocks (bottom pass), so
+# the deck boards are released without being scored.
+# =============================================================================
+@dataclass(frozen=True)
+class PalletSpec:
+    key: str
+    description: str
+    length_x: float              # dimension along the feed [m]
+    span_y: float                # dimension across the feed, cut by the blade [m]
+    height: float                # [m]
+    mass: float                  # [kg]
+    deck_boards_x: tuple         # top-deck board widths along X [m] (end boards flush)
+    nails_per_crossing: tuple    # nails per deck-board / stringer-line crossing, per board
+    stringer_lines: int          # stringer-board / block lines across the span
+    stringer_width: float        # width of stringer boards and blocks along Y [m]
+    block_rows_x: tuple          # block-row widths along X [m]
+    nails_per_block: tuple       # bottom-deck nails per block, per block row
+    top_pattern: str             # 'diagonal' or 'row' (row = nails parallel to the blade)
+    nail: NailSpec
+    wood: WoodSpec
+
+
+# EPAL (EN 13698-1) fed with the 800 mm side leading -> blade span 1200 mm.
+DLC_A = PalletSpec(
+    "DLC-A", "EPAL 800x1200, softwood, EPAL nails d3.8 (reference)",
+    0.800, 1.200, 0.144, 25.0,
+    (0.145, 0.100, 0.145, 0.100, 0.145), (3, 2, 3, 2, 3),
+    3, 0.145, (0.100, 0.145, 0.100), (4, 5, 4),
+    "diagonal", NAIL_EPAL, WOOD_SOFT)
+
+DLC_B = PalletSpec(
+    "DLC-B", "800x1200 block pallet, hardwood, hardened nails d4.5",
+    0.800, 1.200, 0.144, 38.0,
+    (0.145, 0.100, 0.145, 0.100, 0.145), (3, 2, 3, 2, 3),
+    3, 0.145, (0.100, 0.145, 0.100), (4, 5, 4),
+    "row", NAIL_HARDENED, WOOD_HARD)
+
+# Oversized heavy-duty pallet fed with the 1200 mm side leading -> span 1300 mm.
+DLC_C = PalletSpec(
+    "DLC-C", "Oversized 1200x1300 HD block pallet, hardwood, hardened nails d4.5 (worst case)",
+    1.200, 1.300, 0.160, 75.0,
+    (0.145,) * 7, (3,) * 7,
+    4, 0.145, (0.145, 0.145, 0.145), (5, 5, 5),
+    "row", NAIL_HARDENED, WOOD_HARD)
+
+DESIGN_LOAD_CASES = (DLC_A, DLC_B, DLC_C)
+
+# Throughput acceptance criteria [complete pallets per hour, 2 passes each]
+THROUGHPUT_REQUIRED_PPH = {"DLC-A": 200.0, "DLC-B": 200.0, "DLC-C": 180.0}
+
+
+# =============================================================================
+# Process / layout
+# =============================================================================
+@dataclass(frozen=True)
+class ProcessSpec:
+    target_pph_min: float = 180.0
+    target_pph_max: float = 200.0
+    passes_per_pallet: int = 2           # top-deck pass + bottom-deck pass (pallet flipped)
+    operator_utilisation: float = 0.90   # ASSUMPTION fraction of pusher slots loaded
+    pusher_pitch: float = 56 * 0.0254    # [m] 56 links of 16B = 1422 mm: 1200 mm feed length + loading gap
+    feed_min: float = 2.0 / 60.0         # [m/s]  (2 m/min)
+    feed_max: float = 15.0 / 60.0        # [m/s]  (15 m/min)
+    clear_cutting_width: float = 1.40    # [m] between blade guides (1300 max span + 2x50)
+    guide_margin: float = 0.12           # [m] guide arm + clearance, each side
+    guide_span: float = 1.50             # [m] distance between blade-guide centres
+    pallet_height_min: float = 0.100
+    pallet_height_max: float = 0.165
+
+
+PROCESS = ProcessSpec()
+
+
+# =============================================================================
+# Blade
+# =============================================================================
+@dataclass(frozen=True)
+class BladeSpec:
+    key: str
+    width: float          # [m]
+    thickness: float      # [m]
+    kerf: float           # tooth set width [m]
+    tpi: str
+    pitch: float          # mean tooth pitch [m]
+    sigma_min: float      # tension stress range [Pa] (bi-metal <= 1-1/4": 172-241 MPa)
+    sigma_nom: float
+    sigma_max: float
+    E: float = 206e9      # backing steel Young's modulus [Pa]
+    alpha_th: float = 11.5e-6
+
+
+BLADE_27 = BladeSpec("27x0.9", 0.027, 0.0009, 0.0014, "5/8 TPI variable", 25.4e-3 / 6.5,
+                     175e6, 210e6, 240e6)
+BLADE_34 = BladeSpec("34x1.1", 0.034, 0.0011, 0.0017, "5/8 TPI variable", 25.4e-3 / 6.5,
+                     175e6, 220e6, 240e6)
+BLADES = (BLADE_27, BLADE_34)
+DESIGN_BLADE = BLADE_34   # largest kerf and tension -> governs power and tensioner
+
+
+# =============================================================================
+# Cutting head
+# =============================================================================
+@dataclass(frozen=True)
+class CuttingHeadSpec:
+    wheel_diameter: float = 0.600
+    wheel_mass: float = 60.0              # ASSUMPTION each, balanced cast iron (supplier to confirm)
+    wheel_gyration_factor: float = 0.70   # ASSUMPTION I = k*m*r^2, spoked wheel with heavy rim
+    wheel_pulley_inertia: float = 0.35    # ASSUMPTION [kg m^2] SPB 400 cast-iron pulley
+    motor_pulley_inertia: float = 0.02    # ASSUMPTION [kg m^2] SPB 160 pulley
+    tyre_friction: float = 0.30           # ASSUMPTION PU/rubber tyre incl. mist contamination
+    wrap_angle_deg: float = 180.0
+    blade_speed_nom: float = 18.0         # [m/s] (~3540 ft/min)
+    blade_speed_min: float = 10.0
+    blade_speed_max: float = 22.0
+    idle_power_ref: float = 1.2e3         # ASSUMPTION [W] at nominal speed (bearings, flexing, guides, windage)
+    idle_power_exp: float = 1.5
+    belt_efficiency: float = 0.96
+    motor_pulley_d: float = 0.160         # SPB pitch diameters [m]
+    wheel_pulley_d: float = 0.400
+    belt_section: str = "SPB"
+    belt_power_per_belt: float = 7.0e3    # ASSUMPTION preliminary SPB dd160 @ ~1450 rpm rating
+    belt_service_factor: float = 1.3
+    belt_correction: float = 0.92         # arc + length correction
+    vfd_overload: float = 1.5             # heavy-duty VFD: 150 % for 60 s
+    max_speed_dip: float = 0.10           # max transient blade-speed drop
+    traction_safety: float = 1.2          # band/wheel traction safety factor
+    braking_time_target: float = 8.0      # [s] (<= 10 s)
+    brake_safety: float = 1.5
+    accel_torque_fraction: float = 1.0    # start-up torque / T_n
+    speed_loop_sat_error: float = 0.05    # VFD speed loop: torque limit reached at 5 % error
+    speed_loop_ki: float = 4.0            # [1/s] integral gain / proportional gain
+
+
+HEAD = CuttingHeadSpec()
+
+
+# =============================================================================
+# PLC load control of the feed (current/power feedback from the cutting VFD)
+# =============================================================================
+@dataclass(frozen=True)
+class LoadControlSpec:
+    setpoint: float = 1.0          # cutting-motor shaft power setpoint, fraction of P_n
+    v_entry: float = 12.0 / 60.0   # [m/s] feed held for the first entry_length of every pass
+    entry_length: float = 0.15     # [m] from the pallet leading edge
+    tau_filter: float = 0.15       # [s] PT1 filter on measured motor power
+    ki: float = 0.2                # [m/s^2] feed rate of change per unit relative power error (tuned, PM > 60 deg)
+    a_dec: float = 1.0             # [m/s^2] max feed deceleration (feed VFD ramp)
+    a_acc: float = 0.15            # [m/s^2] max feed acceleration
+    memory_factor: float = 1.3     # in-pass feed cap = factor x learnt sustainable feed
+    learn_threshold: float = 0.3   # instantaneous cutting share of (setpoint - idle): 'in cut' gate
+    learn_settle: float = 2.0      # learning starts after learn_settle x tau_filter in the cut
+    power_feed_exponent: float = 0.7  # P_cut ~ v_feed^0.7 (1 - size-effect exponent)
+    speed_guard: float = 0.08      # filtered blade-speed drop forcing max feed deceleration (pre-stall guard)
+
+
+LOAD_CONTROL = LoadControlSpec()
+
+
+# =============================================================================
+# Feed conveyor
+# =============================================================================
+@dataclass(frozen=True)
+class FeedSpec:
+    chain: str = "ISO 606 16B-1"
+    chain_pitch: float = 0.0254
+    chain_breaking_load: float = 60.0e3   # [N] ISO 606 minimum
+    chain_mass: float = 2.7               # [kg/m]
+    sprocket_teeth: int = 17
+    lower_strands: int = 2                # infeed/board conveyor
+    pushers_per_strand: int = 7           # sets the lower conveyor centre distance (~4.8 m)
+    upper_strands: int = 2                # outfeed frame conveyor (driven synchronously)
+    upper_length: float = 2.5
+    mu_chain_guide: float = 0.20          # ASSUMPTION chain on UHMW-PE guide, dusty
+    static_factor: float = 1.3            # breakaway / sliding friction
+    mu_side_guide: float = 0.30
+    side_guide_share: float = 0.5         # share of lateral band drag taken by side guides
+    pallets_on_conveyor: int = 4
+    accel_time: float = 0.5               # [s] 0 -> v_max
+    eta_gear: float = 0.94                # helical-bevel gearbox
+    eta_chain: float = 0.95
+    eta_outfeed: float = 0.97             # synchronous outfeed transmission
+    motor_rpm_50hz: float = 1440.0        # 4-pole
+    gear_ratios: tuple = (25.0, 28.0, 31.5, 35.5, 40.0, 45.0, 50.0, 56.0, 63.0)
+    gear_service_factor: float = 1.5
+    chain_strand_share: float = 0.6       # unequal load sharing between strands
+    chain_sf_continuous: float = 7.0
+    chain_sf_jam: float = 3.0
+
+
+FEED = FeedSpec()
+
+
+# =============================================================================
+# Pneumatics (6-8 bar line, no hydraulics)
+# =============================================================================
+@dataclass(frozen=True)
+class PneumaticSpec:
+    p_supply_min_bar: float = 6.0
+    p_supply_max_bar: float = 8.0
+    p_design_max_bar: float = 4.5         # max regulated pressure used for sizing (1.5 bar headroom)
+    p_regulator_min_bar: float = 0.5      # lowest controllable regulated pressure
+    eta_dynamic: float = 0.90             # cylinder force efficiency, moving
+    eta_static: float = 0.95              # cylinder force efficiency, static (tensioner)
+    # Hold-down rollers
+    hd_rollers: int = 4                   # 2 infeed + 2 outfeed
+    hd_cyl_per_roller: int = 2
+    hd_roller_mass: float = 35.0          # ASSUMPTION roller D150x1450 PU-coated + arms [kg]
+    hd_rollers_near_blade: int = 2
+    hd_mu_top: float = 0.40               # PU roller on wood
+    hd_mu_bottom: float = 0.25            # wood on chain / outfeed conveyor
+    hd_safety: float = 1.5
+    hd_min_roller_force: float = 400.0    # practical floor per roller [N]
+    hd_clearance_up: float = 0.020
+    hd_overtravel_down: float = 0.015
+    hd_lift_safety: float = 2.0
+    # Blade tensioner
+    tension_lever_ratios: tuple = (1.0, 2.0, 2.5, 3.0)
+    tension_lever_efficiency: float = 0.97
+    tension_blade_change_slack: float = 0.020   # carriage travel for blade change [m]
+    tension_blade_length_tol: float = 0.005     # +/- blade length tolerance [m]
+    tension_delta_temp: float = 40.0            # [K] blade warm-up
+    tension_stroke_margin: float = 0.010
+    tension_reservoir: float = 10.0e-3          # [m^3] dedicated reservoir behind check valve
+    tension_carriage_disturbance: float = 0.005 # [m] carriage motion for pressure-stability check
+    # Air consumption
+    dead_volume_factor: float = 1.2
+    mist_nozzles: int = 2
+    mist_nozzle_NL_min: float = 60.0
+    blow_nozzles: int = 1
+    blow_nozzle_NL_min: float = 100.0
+    blow_duty: float = 0.5
+    leakage_factor: float = 1.10
+    compressor_kW_per_m3_min: float = 6.5       # ASSUMPTION specific power at 7-8 bar
+
+
+PNEU = PneumaticSpec()
+
+
+# =============================================================================
+# Component catalogues (typical IE3 / ISO data - confirm with chosen supplier)
+# =============================================================================
+@dataclass(frozen=True)
+class Motor:
+    power: float     # rated shaft power [W]
+    rpm: float       # rated speed at 50 Hz
+    current: float   # rated current at 400 V [A]
+    inertia: float   # rotor inertia [kg m^2]
+    frame: str
+
+
+CUTTING_MOTORS = (   # IE3, 4-pole, 400 V 50 Hz
+    Motor(7.5e3, 1465, 14.6, 0.040, "IEC 132M"),
+    Motor(11.0e3, 1470, 21.0, 0.072, "IEC 160M"),
+    Motor(15.0e3, 1470, 28.5, 0.093, "IEC 160L"),
+    Motor(18.5e3, 1475, 35.0, 0.160, "IEC 180M"),
+    Motor(22.0e3, 1475, 41.5, 0.190, "IEC 180L"),
+    Motor(30.0e3, 1478, 56.0, 0.330, "IEC 200L"),
+)
+
+FEED_MOTORS = (      # IE3, 4-pole, for helical-bevel gearmotors
+    Motor(0.75e3, 1435, 1.7, 0.0023, "IEC 80M"),
+    Motor(1.1e3, 1440, 2.4, 0.0035, "IEC 90S"),
+    Motor(1.5e3, 1440, 3.3, 0.0048, "IEC 90L"),
+    Motor(2.2e3, 1450, 4.6, 0.0091, "IEC 100L"),
+    Motor(3.0e3, 1450, 6.1, 0.0120, "IEC 100L"),
+    Motor(4.0e3, 1455, 8.0, 0.0160, "IEC 112M"),
+)
+
+# ISO 15552 bores with standard piston-rod diameters [m]
+ISO15552_BORES = (
+    (0.032, 0.012), (0.040, 0.016), (0.050, 0.020), (0.063, 0.020), (0.080, 0.025),
+    (0.100, 0.025), (0.125, 0.032), (0.160, 0.040), (0.200, 0.040), (0.250, 0.050),
+    (0.320, 0.063),
+)
+ISO15552_STROKES = (0.025, 0.040, 0.050, 0.080, 0.100, 0.125, 0.160, 0.200, 0.250,
+                    0.320, 0.400, 0.500)
