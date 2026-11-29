@@ -1,0 +1,1766 @@
+{
+ "envelope_mm": [
+  7700.0,
+  4400.0,
+  2000.0
+ ],
+ "mass_total": 2893.285179886696,
+ "mass_make": 2322.4851798866957,
+ "mass_bed_moving": 603.4417616370345,
+ "masses": {
+  "base_frame": 362.64748345235853,
+  "head_structure": 156.8122154400001,
+  "drive_wheel": 114.83603568079513,
+  "idler_wheel_carriage": 113.76394695005783,
+  "blade": 1.8697018865062849,
+  "wheel_housings": 61.538894746682324,
+  "cutting_drive": 232.88389000975295,
+  "tensioner": 34.210372644591274,
+  "conveyor_bed": 531.3229616370345,
+  "feed_drive": 72.11880000000001,
+  "bed_adjust": 87.11477710828184,
+  "hold_down": 366.80528071773927,
+  "guards": 132.6135354,
+  "extraction": 87.98500993792283,
+  "handling": 324.21397627497294,
+  "electrical": 212.54829800000002
+ },
+ "n_parts": 245,
+ "z_bed_nom": 850.0,
+ "z_blade": 872.85,
+ "z_wheel": 572.3000000000001,
+ "tail_x": -2700.0,
+ "head_x": 2061.2662236794586,
+ "bed_travel": [
+  -13.0,
+  17.0
+ ],
+ "pusher_margin": 5.300000000000068,
+ "safety_distance": [
+  1000.0,
+  1291.0
+ ],
+ "clashes": {
+  "nominal": 0,
+  "raised": 0,
+  "lowered": 0
+ },
+ "sweep_obstructions": 0,
+ "parts": [
+  {
+   "group": "base_frame",
+   "label": "base_rail_L",
+   "material": "steel",
+   "mass": 73.99728572617917,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_rail_R",
+   "material": "steel",
+   "mass": 73.99728572617917,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_cross_-2700",
+   "material": "steel",
+   "mass": 19.091200000000022,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_cross_-1800",
+   "material": "steel",
+   "mass": 19.091200000000022,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_cross_2061",
+   "material": "steel",
+   "mass": 19.09120000000002,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_head_cross",
+   "material": "steel",
+   "mass": 101.56518400000012,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_portal_cross_-975",
+   "material": "steel",
+   "mass": 24.460600000000014,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "base_portal_cross_1300",
+   "material": "steel",
+   "mass": 24.460600000000014,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "motor_base_beam_530",
+   "material": "steel",
+   "mass": 3.4464639999999993,
+   "make": true
+  },
+  {
+   "group": "base_frame",
+   "label": "motor_base_beam_1110",
+   "material": "steel",
+   "mass": 3.4464639999999993,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "head_beam",
+   "material": "steel",
+   "mass": 101.56518400000009,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "head_column_-1",
+   "material": "steel",
+   "mass": 7.9152115200000015,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "head_column_+1",
+   "material": "steel",
+   "mass": 7.9152115200000015,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "drive_bearing_spacer",
+   "material": "steel",
+   "mass": 19.687800000000003,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_arm_-1",
+   "material": "steel",
+   "mass": 6.148747999999999,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_bracket_up_-1",
+   "material": "steel",
+   "mass": 0.6751,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_pad_up_-1",
+   "material": "steel",
+   "mass": 1.1208701000000023,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_pad_low_-1",
+   "material": "steel",
+   "mass": 1.1208701000000023,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_bracket_low_-1",
+   "material": "steel",
+   "mass": 0.42390000000000005,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_backup_roller_-1",
+   "material": "steel",
+   "mass": 0.374916,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_arm_+1",
+   "material": "steel",
+   "mass": 6.148747999999999,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_bracket_up_+1",
+   "material": "steel",
+   "mass": 0.6751,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_pad_up_+1",
+   "material": "steel",
+   "mass": 1.1208701000000023,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_pad_low_+1",
+   "material": "steel",
+   "mass": 1.1208701000000023,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_bracket_low_+1",
+   "material": "steel",
+   "mass": 0.42390000000000005,
+   "make": true
+  },
+  {
+   "group": "head_structure",
+   "label": "guide_backup_roller_+1",
+   "material": "steel",
+   "mass": 0.374916,
+   "make": true
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_rim",
+   "material": "cast_iron",
+   "mass": 24.881413816431156,
+   "make": true
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_tyre",
+   "material": "pu",
+   "mass": 0.5607742886657775,
+   "make": true
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_web",
+   "material": "cast_iron",
+   "mass": 26.521325181605032,
+   "make": true
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_hub",
+   "material": "cast_iron",
+   "mass": 12.440706908215581,
+   "make": true
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_shaft",
+   "material": "steel",
+   "mass": 10.431815485877586,
+   "make": true
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_pillow_block_165",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "drive_wheel",
+   "label": "drive_wheel_pillow_block_285",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "drive_wheel",
+   "label": "wheel_pulley_SPB400",
+   "material": "steel",
+   "mass": 28.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_rim",
+   "material": "cast_iron",
+   "mass": 24.881413816431156,
+   "make": true
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_tyre",
+   "material": "pu",
+   "mass": 0.5607742886657775,
+   "make": true
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_web",
+   "material": "cast_iron",
+   "mass": 26.521325181605032,
+   "make": true
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_hub",
+   "material": "cast_iron",
+   "mass": 12.440706908215581,
+   "make": true
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_shaft",
+   "material": "steel",
+   "mass": 7.990326755140281,
+   "make": true
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_pillow_block_165",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "idler_wheel_pillow_block_285",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "linear_rail_150",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "linear_block_150",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "linear_rail_300",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "linear_block_300",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "idler_wheel_carriage",
+   "label": "tension_carriage_plate",
+   "material": "steel",
+   "mass": 5.369400000000001,
+   "make": true
+  },
+  {
+   "group": "blade",
+   "label": "blade_cutting_strand",
+   "material": "steel",
+   "mass": 0.6576415999999455,
+   "make": true
+  },
+  {
+   "group": "blade",
+   "label": "blade_return_strand",
+   "material": "steel",
+   "mass": 0.6576416000000135,
+   "make": true
+  },
+  {
+   "group": "blade",
+   "label": "blade_wrap_L",
+   "material": "steel",
+   "mass": 0.27720934325316104,
+   "make": true
+  },
+  {
+   "group": "blade",
+   "label": "blade_wrap_R",
+   "material": "steel",
+   "mass": 0.2772093432531647,
+   "make": true
+  },
+  {
+   "group": "wheel_housings",
+   "label": "wheel_housing_L",
+   "material": "steel",
+   "mass": 27.530945573341036,
+   "make": true
+  },
+  {
+   "group": "wheel_housings",
+   "label": "wheel_housing_R",
+   "material": "steel",
+   "mass": 34.00794917334129,
+   "make": true
+  },
+  {
+   "group": "cutting_drive",
+   "label": "cutting_motor_18k5_IEC180M",
+   "material": "steel",
+   "mass": 165.0,
+   "make": false
+  },
+  {
+   "group": "cutting_drive",
+   "label": "cutting_motor_terminal_box",
+   "material": "aluminium",
+   "mass": 14.58,
+   "make": true
+  },
+  {
+   "group": "cutting_drive",
+   "label": "motor_slide_base",
+   "material": "steel",
+   "mass": 29.0136,
+   "make": true
+  },
+  {
+   "group": "cutting_drive",
+   "label": "cutting_motor_shaft",
+   "material": "steel",
+   "mass": 2.059728674658384,
+   "make": true
+  },
+  {
+   "group": "cutting_drive",
+   "label": "motor_pulley_SPB160",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "cutting_drive",
+   "label": "belt_guard",
+   "material": "steel",
+   "mass": 16.230561335094574,
+   "make": true
+  },
+  {
+   "group": "tensioner",
+   "label": "tension_lever",
+   "material": "steel",
+   "mass": 4.5687,
+   "make": true
+  },
+  {
+   "group": "tensioner",
+   "label": "lever_pivot_post",
+   "material": "steel",
+   "mass": 5.29875,
+   "make": true
+  },
+  {
+   "group": "tensioner",
+   "label": "lever_pivot_arm",
+   "material": "steel",
+   "mass": 5.133899999999994,
+   "make": true
+  },
+  {
+   "group": "tensioner",
+   "label": "tension_rod",
+   "material": "steel",
+   "mass": 1.3483676399299223,
+   "make": true
+  },
+  {
+   "group": "tensioner",
+   "label": "tension_cylinder_ISO15552_D160x125",
+   "material": "steel",
+   "mass": 14.0,
+   "make": false
+  },
+  {
+   "group": "tensioner",
+   "label": "tension_cylinder_rod",
+   "material": "steel",
+   "mass": 0.04932300466135975,
+   "make": true
+  },
+  {
+   "group": "tensioner",
+   "label": "tension_cylinder_bracket",
+   "material": "steel",
+   "mass": 3.811332000000001,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_channel_UPN160_L",
+   "material": "steel",
+   "mass": 86.58077770304016,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_guide_UHMW_L",
+   "material": "uhmw",
+   "mass": 1.7408811649981943,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_16B_carrying_L",
+   "material": "steel",
+   "mass": 25.901526320127438,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_16B_return_L",
+   "material": "steel",
+   "mass": 25.901526320127438,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "sprocket_z17_L_-2700",
+   "material": "steel",
+   "mass": 1.9797810401277123,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "sprocket_z17_L_2061",
+   "material": "steel",
+   "mass": 1.9797810401277118,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_L_0",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_L_1",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_L_2",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_L_3",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_side_frame_L_in",
+   "material": "steel",
+   "mass": 23.89916800000001,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pallet_side_guide_L_in",
+   "material": "steel",
+   "mass": 8.47329,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_side_frame_L_out",
+   "material": "steel",
+   "mass": 17.31143567628394,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pallet_side_guide_L_out",
+   "material": "steel",
+   "mass": 6.0376847394711755,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "shaft_bearing_L_-2700",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "shaft_bearing_L_2061",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_channel_UPN160_R",
+   "material": "steel",
+   "mass": 86.58077770304014,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_guide_UHMW_R",
+   "material": "uhmw",
+   "mass": 1.7408811649981943,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_16B_carrying_R",
+   "material": "steel",
+   "mass": 25.901526320127438,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "chain_16B_return_R",
+   "material": "steel",
+   "mass": 25.901526320127438,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "sprocket_z17_R_-2700",
+   "material": "steel",
+   "mass": 1.9797810401277123,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "sprocket_z17_R_2061",
+   "material": "steel",
+   "mass": 1.9797810401277118,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_R_0",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_R_1",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_R_2",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pusher_R_3",
+   "material": "steel",
+   "mass": 0.0942,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_side_frame_R_in",
+   "material": "steel",
+   "mass": 23.89916800000001,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pallet_side_guide_R_in",
+   "material": "steel",
+   "mass": 8.47329,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_side_frame_R_out",
+   "material": "steel",
+   "mass": 17.31143567628394,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "pallet_side_guide_R_out",
+   "material": "steel",
+   "mass": 6.0376847394711755,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "shaft_bearing_R_-2700",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "shaft_bearing_R_2061",
+   "material": "steel",
+   "mass": 6.0,
+   "make": false
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "sprocket_shaft_-2700",
+   "material": "steel",
+   "mass": 24.199099161979607,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "sprocket_shaft_2061",
+   "material": "steel",
+   "mass": 28.206593290715105,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "jack_screw_Tr30x6_-1800_-1",
+   "material": "steel",
+   "mass": 2.713381793933055,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "jack_screw_Tr30x6_-1800_+1",
+   "material": "steel",
+   "mass": 2.713381793933055,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "jack_screw_Tr30x6_1300_-1",
+   "material": "steel",
+   "mass": 2.713381793933055,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "jack_screw_Tr30x6_1300_+1",
+   "material": "steel",
+   "mass": 2.713381793933055,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_-2600",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_-1800",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_-1000",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_-400",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_600",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_1300",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "conveyor_bed",
+   "label": "bed_cross_member_2000",
+   "material": "steel",
+   "mass": 6.242634,
+   "make": true
+  },
+  {
+   "group": "feed_drive",
+   "label": "feed_gearbox_helical_bevel_i40",
+   "material": "steel",
+   "mass": 45.0,
+   "make": false
+  },
+  {
+   "group": "feed_drive",
+   "label": "feed_motor_1k5_IEC90L",
+   "material": "aluminium",
+   "mass": 27.118800000000004,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "screw_jack_Tr30x6_-1800_-1",
+   "material": "steel",
+   "mass": 12.0,
+   "make": false
+  },
+  {
+   "group": "bed_adjust",
+   "label": "screw_jack_Tr30x6_-1800_+1",
+   "material": "steel",
+   "mass": 12.0,
+   "make": false
+  },
+  {
+   "group": "bed_adjust",
+   "label": "screw_jack_Tr30x6_1300_-1",
+   "material": "steel",
+   "mass": 12.0,
+   "make": false
+  },
+  {
+   "group": "bed_adjust",
+   "label": "screw_jack_Tr30x6_1300_+1",
+   "material": "steel",
+   "mass": 12.0,
+   "make": false
+  },
+  {
+   "group": "bed_adjust",
+   "label": "sync_chain_-1",
+   "material": "steel",
+   "mass": 5.19984,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "sync_chain_+1",
+   "material": "steel",
+   "mass": 5.19984,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "sync_chain_cross_-2150",
+   "material": "steel",
+   "mass": 1.5373440000000003,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "sync_chain_cross_1300",
+   "material": "steel",
+   "mass": 1.5373440000000003,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "sync_chain_to_handwheel",
+   "material": "steel",
+   "mass": 0.43708800000000003,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "handwheel_bevel_box_low",
+   "material": "steel",
+   "mass": 8.2896,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "handwheel_column_shaft",
+   "material": "steel",
+   "mass": 2.3120158435012366,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "handwheel_bevel_box_1to2",
+   "material": "steel",
+   "mass": 11.304,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "handwheel_D300",
+   "material": "steel",
+   "mass": 3.1628376739097,
+   "make": true
+  },
+  {
+   "group": "bed_adjust",
+   "label": "handwheel_hub",
+   "material": "steel",
+   "mass": 0.13486759087090547,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hold_down_roller_-700",
+   "material": "steel",
+   "mass": 41.435762985961794,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "roller_axle_-700",
+   "material": "steel",
+   "mass": 8.7671640785567,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_-700_-1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_-700_-1",
+   "material": "steel",
+   "mass": 0.07891680745817566,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_-700_-1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_-700_+1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_-700_+1",
+   "material": "steel",
+   "mass": 0.07891680745817566,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_-700_+1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "hold_down_roller_-300",
+   "material": "steel",
+   "mass": 41.43576298596172,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "roller_axle_-300",
+   "material": "steel",
+   "mass": 8.767164078556698,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_-300_-1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_-300_-1",
+   "material": "steel",
+   "mass": 0.07891680745817557,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_-300_-1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_-300_+1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_-300_+1",
+   "material": "steel",
+   "mass": 0.07891680745817557,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_-300_+1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "hold_down_roller_300",
+   "material": "steel",
+   "mass": 41.43576298596174,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "roller_axle_300",
+   "material": "steel",
+   "mass": 8.767164078556698,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_300_-1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_300_-1",
+   "material": "steel",
+   "mass": 0.07891680745817557,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_300_-1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_300_+1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_300_+1",
+   "material": "steel",
+   "mass": 0.07891680745817557,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_300_+1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "hold_down_roller_700",
+   "material": "steel",
+   "mass": 41.435762985961794,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "roller_axle_700",
+   "material": "steel",
+   "mass": 8.7671640785567,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_700_-1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_700_-1",
+   "material": "steel",
+   "mass": 0.07891680745817566,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_700_-1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "axle_block_700_+1",
+   "material": "steel",
+   "mass": 1.413,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cyl_rod_700_+1",
+   "material": "steel",
+   "mass": 0.07891680745817566,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "hd_cylinder_D40x125_700_+1",
+   "material": "steel",
+   "mass": 1.6,
+   "make": false
+  },
+  {
+   "group": "hold_down",
+   "label": "portal_beam_-1",
+   "material": "steel",
+   "mass": 10.249431000000001,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "portal_post_-975_-1",
+   "material": "steel",
+   "mass": 4.391604,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "portal_post_1300_-1",
+   "material": "steel",
+   "mass": 4.391604,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "portal_beam_+1",
+   "material": "steel",
+   "mass": 10.249431000000001,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "portal_post_-975_+1",
+   "material": "steel",
+   "mass": 4.391604,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "portal_post_1300_+1",
+   "material": "steel",
+   "mass": 4.391604,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "cylinder_crossbar_-700",
+   "material": "steel",
+   "mass": 25.79824,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "cylinder_crossbar_-300",
+   "material": "steel",
+   "mass": 25.79824,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "cylinder_crossbar_300",
+   "material": "steel",
+   "mass": 25.79824,
+   "make": true
+  },
+  {
+   "group": "hold_down",
+   "label": "cylinder_crossbar_700",
+   "material": "steel",
+   "mass": 25.79824,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_side_wall_-1",
+   "material": "steel",
+   "mass": 24.07595,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_side_wall_+1",
+   "material": "steel",
+   "mass": 24.07595,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_roof",
+   "material": "steel",
+   "mass": 58.33099500000001,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_end_top_infeed",
+   "material": "steel",
+   "mass": 10.010319999999998,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_end_side_infeed_-1",
+   "material": "steel",
+   "mass": 0.22615849999999996,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_end_side_infeed_+1",
+   "material": "steel",
+   "mass": 0.22615849999999996,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_end_top_outfeed",
+   "material": "steel",
+   "mass": 10.010319999999998,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_end_side_outfeed_-1",
+   "material": "steel",
+   "mass": 0.22615849999999996,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "tunnel_end_side_outfeed_+1",
+   "material": "steel",
+   "mass": 0.22615849999999996,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "return_strand_guard",
+   "material": "steel",
+   "mass": 5.205366399999998,
+   "make": true
+  },
+  {
+   "group": "extraction",
+   "label": "chip_hopper",
+   "material": "steel",
+   "mass": 7.387005123370407,
+   "make": true
+  },
+  {
+   "group": "extraction",
+   "label": "nail_drawer",
+   "material": "steel",
+   "mass": 63.3024,
+   "make": true
+  },
+  {
+   "group": "extraction",
+   "label": "extraction_duct_h",
+   "material": "steel",
+   "mass": 14.57396141733859,
+   "make": true
+  },
+  {
+   "group": "extraction",
+   "label": "extraction_duct_v",
+   "material": "steel",
+   "mass": 2.721643397213835,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_side_-680",
+   "material": "steel",
+   "mass": 6.19836,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_side_680",
+   "material": "steel",
+   "mass": 6.19836,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_0",
+   "material": "steel",
+   "mass": 4.6138711480423,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_1",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_2",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_3",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_4",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_5",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_6",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_7",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_roller_8",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_leg_-4210_-680",
+   "material": "steel",
+   "mass": 2.5791960000000014,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_leg_-4210_680",
+   "material": "steel",
+   "mass": 2.5791960000000014,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_leg_-2890_-680",
+   "material": "steel",
+   "mass": 2.5791960000000014,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "staging_table_leg_-2890_680",
+   "material": "steel",
+   "mass": 2.5791960000000014,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_side_-680",
+   "material": "steel",
+   "mass": 5.312880000000001,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_side_680",
+   "material": "steel",
+   "mass": 5.312880000000001,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_0",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_1",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_2",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_3",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_4",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_5",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_6",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_roller_7",
+   "material": "steel",
+   "mass": 4.613871148042194,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_leg_2290_-680",
+   "material": "steel",
+   "mass": 2.561768999999999,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_leg_2290_680",
+   "material": "steel",
+   "mass": 2.561768999999999,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_leg_3410_-680",
+   "material": "steel",
+   "mass": 2.561768999999999,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "outfeed_table_leg_3410_680",
+   "material": "steel",
+   "mass": 2.561768999999999,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_side_1770",
+   "material": "steel",
+   "mass": 20.80878,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_side_2330",
+   "material": "steel",
+   "mass": 20.80878,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_0",
+   "material": "steel",
+   "mass": 1.8320536851415283,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_1",
+   "material": "steel",
+   "mass": 1.8320536851415283,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_2",
+   "material": "steel",
+   "mass": 1.8320536851415283,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_3",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_4",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_5",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_6",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_7",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_8",
+   "material": "steel",
+   "mass": 1.8320536851415503,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_9",
+   "material": "steel",
+   "mass": 1.8320536851415448,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_10",
+   "material": "steel",
+   "mass": 1.8320536851415448,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_11",
+   "material": "steel",
+   "mass": 1.8320536851415465,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_12",
+   "material": "steel",
+   "mass": 1.8320536851415465,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_13",
+   "material": "steel",
+   "mass": 1.8320536851415465,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_14",
+   "material": "steel",
+   "mass": 1.8320536851415465,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_15",
+   "material": "steel",
+   "mass": 1.8320536851415465,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_16",
+   "material": "steel",
+   "mass": 1.8320536851415448,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_17",
+   "material": "steel",
+   "mass": 1.8320536851415448,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_18",
+   "material": "steel",
+   "mass": 1.8320536851415465,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_19",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_20",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_21",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_roller_22",
+   "material": "steel",
+   "mass": 1.8320536851415476,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_leg_-2660_1770",
+   "material": "steel",
+   "mass": 2.6837579999999983,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_leg_-2660_2330",
+   "material": "steel",
+   "mass": 2.6837579999999983,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_leg_1960_1770",
+   "material": "steel",
+   "mass": 2.6837579999999983,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "return_table_leg_1960_2330",
+   "material": "steel",
+   "mass": 2.6837579999999983,
+   "make": true
+  },
+  {
+   "group": "handling",
+   "label": "turnover_aid_envelope_PHASE2B",
+   "material": "steel",
+   "mass": 107.70200000000001,
+   "make": true
+  },
+  {
+   "group": "electrical",
+   "label": "electrical_cabinet_800x400x1900",
+   "material": "steel",
+   "mass": 180.0,
+   "make": false
+  },
+  {
+   "group": "electrical",
+   "label": "cabinet_plinth",
+   "material": "steel",
+   "mass": 20.358315600000015,
+   "make": true
+  },
+  {
+   "group": "electrical",
+   "label": "console_pedestal",
+   "material": "steel",
+   "mass": 7.253399999999999,
+   "make": true
+  },
+  {
+   "group": "electrical",
+   "label": "operator_console_E_stop",
+   "material": "steel",
+   "mass": 4.936582400000003,
+   "make": true
+  }
+ ]
+}

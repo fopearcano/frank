@@ -251,9 +251,9 @@
   },
   "bed_adjust": {
     "stroke": 0.030000000000000002,
-    "jack_load": 4984.83902964464,
+    "jack_load": 5352.71402964464,
     "handwheel_reduction": 2.0,
-    "handwheel_force": 54.78280672742083,
+    "handwheel_force": 65.73936807290498,
     "screw": "Tr 30x6",
     "jacks": 4,
     "self_locking": true

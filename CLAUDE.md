@@ -12,8 +12,11 @@ Persistent project memory. Read this file first in every session.
 - **Single source of truth:** every design input lives in
   `01_sizing_calculations/frank_inputs.py`. Downstream phases (CAD, pneumatics, PLC, BOM)
   read `01_sizing_calculations/results/sizing_results.json` — never re-type values.
+  CAD-only geometry (sections, clearances, positions) lives in `02_parametric_cad/layout_params.py`;
+  CAD results (masses, envelope, checks) in `02_parametric_cad/output/layout_results.json`.
 - **Units:** SI base units in code (m, kg, s, N, Pa, W); explicit suffix otherwise
-  (`_mm`, `_bar`, `_rpm`, `_kW`, `_m_min`, `_NL_min`).
+  (`_mm`, `_bar`, `_rpm`, `_kW`, `_m_min`, `_NL_min`). Exception: CAD scripts in
+  `02_parametric_cad/` work in millimetres (build123d native).
 - Values that are not customer specifications are tagged `ASSUMPTION` in the code and must be
   confirmed by supplier data or tests before release.
 - Stop at the end of each phase and wait for the owner's review before starting the next one.
@@ -107,6 +110,22 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
 - **D-14 No outfeed frame conveyor:** after the cut the frame rests on the released deck boards,
   which the lower chains carry out; outfeed hold-down rollers keep it in place.
 
+## 3b. Layout (Phase 2a, see `02_parametric_cad/output/layout_report.md`)
+
+- Axes: X feed, Y across (band direction), Z up; origin floor / blade tooth line / centre line.
+- Working height (conveyor top) Z 850; blade Z 872.85 (fixed); wheel axes Z 572.3, Y ±1120;
+  upper strand cuts, return strand at Z 272 in a guard channel under the bed.
+- Conveyor sprockets X -2700 / +2061; drive (feed gearmotor) at the outfeed end, right side.
+- Tunnel guard X -1000 to +1325, opening 215 mm high: safety distances 1000 / 1291 mm
+  (EN ISO 13857 >= 850). Hold-down rollers at X -700, -300, +300, +700 on a portal frame.
+- Cutting motor inboard under the left (drive) wheel, V-belts behind the wheel; tension lever +
+  Ø160 cylinder outboard of the right (idler) housing; electrical cabinet on the left side.
+- Staging roller table in front of the infeed, outfeed roller table, frame-return roller table on
+  the right side (Y 1750–2350), turnover-aid envelope at the outfeed (to detail in 2b).
+- Envelope 7.7 x 4.4 x 2.0 m incl. tables and cabinet; estimated mass ≈ 2.9 t; moving bed
+  603 kg (fed back into the sizing). Checks: 0 clashes (bed nominal / +17 / -13 mm), pallet
+  sweep free, pusher margin 5.3 mm under the blade.
+
 Saw capacity (nominal cutting energies, the line itself runs at <= 70 pallets/h): DLC-A EPAL
 softwood 251, DLC-B 800x1200 hardwood + hardened nails 215, DLC-C oversized hardwood 141
 pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
@@ -132,13 +151,15 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
    manual-handling assessment (EN 1005-2, ISO 11228-1/-2) in the risk assessment.
 10. Extraction pressure loss and hood geometry to confirm in Phase 2 (hardwood dust OEL 2 mg/m3,
     Directive 2004/37/EC); wet pallets may need 28 m/s duct velocity (EN 12779).
-11. Conveyor-bed mass (500 kg) is an assumption: replace with the CAD mass in Phase 2.
+11. Layout 2a is envelope-level: welded-frame details, sheet-metal flat patterns (DXF), blade-exit
+    extraction hood, guided hold-down arms and the turnover aid follow in Phase 2b.
 
 ## 5. Phase status
 
 - [x] Phase 1 — repository, environment, sizing calculations (`01_sizing_calculations/`) —
       reviewed and approved by the owner 2026-11-29
-- [ ] Phase 2 — parametric 3D CAD: 2a general layout (in progress), 2b detailed parts + DXF
+- [ ] Phase 2 — parametric 3D CAD: 2a general layout done (awaiting owner review), 2b detailed
+      parts + DXF
 - [ ] Phase 3 — pneumatics
 - [ ] Phase 4 — PLC automation and safety logic
 - [ ] Phase 5 — BOM and costing

@@ -326,7 +326,7 @@ class BedAdjustSpec:
     screw_core_d: float = 0.023
     screw_mu: float = 0.10                # ASSUMPTION steel on bronze nut, greased
     screw_eta: float = 0.30               # ASSUMPTION overall efficiency, self-locking screw
-    bed_mass: float = 500.0               # ASSUMPTION conveyor bed + gearmotor, replace by CAD mass
+    bed_mass: float = 600.0               # conveyor bed + feed drive, from CAD layout 2a (603 kg)
     uneven_factor: float = 1.5            # load share of the most loaded jack
     chain_eta: float = 0.95
     handwheel_d: float = 0.300

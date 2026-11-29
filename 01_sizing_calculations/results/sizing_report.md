@@ -279,10 +279,10 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 | Required stroke | 30 mm | deck boards 15-25 mm + 2 x 10 mm |
 | Screw jacks | 4 x Tr 30x6, chain-synchronised | self-locking |
 | Lead angle / friction angle | 4.0 / 5.7 deg | self-locking if lead < friction - OK |
-| Max load per jack | 4.98 kN | bed 500 kg + pallets + hold-down 5.4 kN, uneven x1.5 |
-| Core stress | 12.0 MPa | negligible |
-| Torque on the 4 screws (empty, rollers up) | 15.6 Nm | eta 0.3 |
-| Handwheel reduction / force | 1:2 / 55 N | Ø300 mm, limit 100 N |
+| Max load per jack | 5.35 kN | bed 600 kg + pallets + hold-down 5.4 kN, uneven x1.5 |
+| Core stress | 12.9 MPa | negligible |
+| Torque on the 4 screws (empty, rollers up) | 18.7 Nm | eta 0.3 |
+| Handwheel reduction / force | 1:2 / 66 N | Ø300 mm, limit 100 N |
 | Handwheel turns per mm | 0.33 | with digital position indicator + clamp |
 
 ### 5.2 Chip and dust extraction
@@ -317,5 +317,5 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 | Tension cylinder | ISO 15552 Ø160/40 x 125, lever 1:2.5, 1.8-3.9 bar |
 | Hold-down cylinders | 8 x ISO 15552 Ø40/16 x 125, 3.9 bar operating |
 | Air demand | 0.24 m3/min FAD |
-| Bed height adjustment | 4 x Tr 30x6, stroke 30 mm, handwheel 1:2 (55 N) |
+| Bed height adjustment | 4 x Tr 30x6, stroke 30 mm, handwheel 1:2 (66 N) |
 | Extraction | 2088 m3/h, outlet Ø180 mm |

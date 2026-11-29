@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#f4f5f7;overflow:hidden}#lbl{position:absolute;left:16px;top:12px;font:600 20px sans-serif;color:#333}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./jsm/"}}</script>
+</head><body><div id="lbl"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const W = 1600, H = 1000;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf4f5f7);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-3, 6, 4); scene.add(sun);
+const sun2 = new THREE.DirectionalLight(0xffffff, 0.6); sun2.position.set(4, 3, -5); scene.add(sun2);
+const ghost = (q.get('ghost')||'tunnel,housing,belt_guard').split(',').filter(Boolean);
+const hide = (q.get('hide')||'').split(',').filter(Boolean);
+new GLTFLoader().load('model.glb', (g) => {
+  const root = g.scene;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    let n = ''; let p = o; while (p) { n += ' ' + (p.name||''); p = p.parent; }
+    o.material = o.material.clone();
+    o.material.side = THREE.DoubleSide;
+    if (hide.some(h => n.includes(h))) { o.visible = false; return; }
+    if (ghost.some(h => n.includes(h))) { o.material.transparent = true; o.material.opacity = 0.18; o.material.depthWrite = false; }
+    const e = new THREE.EdgesGeometry(o.geometry, 30);
+    const l = new THREE.LineSegments(e, new THREE.LineBasicMaterial({color:0x222222, transparent:true, opacity: ghost.some(h=>n.includes(h)) ? 0.15 : 0.55}));
+    o.add(l);
+  });
+  scene.add(root);
+  const box = new THREE.Box3().setFromObject(root);
+  const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3());
+  // model: X feed, Y across, Z up  ->  glTF: x = X, y = Z (up), z = -Y
+  const v = (q.get('view')||'iso').split(':');
+  const dirs = { iso:[-1,0.75,0.9], iso_out:[1,0.75,-0.9], head:[0.9,0.6,0.9], side:[0,0.15,1], top:[0.0001,1,0.0001], front:[-1,0.12,0.0001] };
+  const d = new THREE.Vector3(...dirs[v[0]]).normalize();
+  const zoom = parseFloat(v[1]||'1');
+  const tgt = q.get('target') ? new THREE.Vector3(...q.get('target').split(',').map(Number)) : c;
+  const R = Math.max(s.x, s.y, s.z) * 0.62 / zoom;
+  const cam = new THREE.OrthographicCamera(-R*W/H, R*W/H, R, -R, -100*R, 100*R);
+  cam.position.copy(tgt).addScaledVector(d, 10*R); cam.up.set(0,1,0); cam.lookAt(tgt);
+  renderer.render(scene, cam);
+  document.getElementById('lbl').textContent = q.get('title')||'';
+  window.__done = {center:[c.x,c.y,c.z], size:[s.x,s.y,s.z]};
+}, undefined, (e) => { window.__done = {error: String(e)}; });
+</script></body></html>
