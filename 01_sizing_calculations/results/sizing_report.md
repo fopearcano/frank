@@ -277,27 +277,27 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 | Item | Value | Note |
 |---|---|---|
 | Required stroke | 30 mm | deck boards 15-25 mm + 2 x 10 mm |
-| Screw jacks | 4 x Tr 30x6, chain-synchronised | self-locking |
+| Screw jacks | 6 x Tr 30x6, chain-synchronised | self-locking |
 | Lead angle / friction angle | 4.0 / 5.7 deg | self-locking if lead < friction - OK |
-| Max load per jack | 5.35 kN | bed 600 kg + pallets + hold-down 5.4 kN, uneven x1.5 |
-| Core stress | 12.9 MPa | negligible |
+| Max load per jack | 3.57 kN | bed 600 kg + pallets + hold-down 5.4 kN, uneven x1.5 |
+| Core stress | 8.6 MPa | negligible |
 | Torque on the 4 screws (empty, rollers up) | 18.7 Nm | eta 0.3 |
 | Handwheel reduction / force | 1:2 / 66 N | Ø300 mm, limit 100 N |
 | Handwheel turns per mm | 0.33 | with digital position indicator + clamp |
 
-### 5.2 Chip and dust extraction
+### 5.2 Chip and dust extraction (branch design)
 
-| Item | Value | Note |
-|---|---|---|
-| Slot hood at the cut line | 1512 m3/h | 1400 x 30 mm at 10 m/s |
-| Chip hopper under the cut | 360 m3/h | nail fragments drop into a drawer |
-| Wheel housings (2) | 216 m3/h | keeps chips and mist off the tyres |
-| Total airflow | **2088 m3/h** |  |
-| Machine outlet | Ø180 mm, 22.8 m/s | EN 12779: >= 20 m/s dry chips, >= 28 m/s wet |
-| Pressure loss on the machine | ~1200 Pa | to confirm in Phase 2 |
-| Dedicated fan (if no central system) | ~2.4 kW | 2500 Pa total |
+| Branch | Airflow | Spigot | Velocity |
+|---|---|---|---|
+| exit housing | 900 m3/h | Ø120 mm | 22.1 m/s |
+| hopper | 900 m3/h | Ø120 mm | 22.1 m/s |
+| idler housing | 378 m3/h | Ø80 mm | 20.9 m/s |
+| **manifold outlet** | **2178 m3/h** | Ø180 mm | 23.8 m/s |
 
-- Hardwood dust (oak/beech) is carcinogenic, EU occupational limit 2 mg/m3: extraction must run interlocked with the blade (blade start only with airflow OK).
+- Conveying velocity >= 20 m/s in every branch (EN 12779, dry chips); wet pallets may need 28 m/s.
+- Band-exit side = drive-wheel housing: the band carries the chips there; brush + bottom spigot.
+- Pressure loss on the machine ~1200 Pa (to confirm); dedicated fan, if no central system: ~2.5 kW at 2500 Pa.
+- Hardwood dust (oak/beech) is carcinogenic, EU occupational limit 2 mg/m3: blade start interlocked with extraction airflow.
 
 ## 6. Summary of Phase 1 selections
 
@@ -317,5 +317,5 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 | Tension cylinder | ISO 15552 Ø160/40 x 125, lever 1:2.5, 1.8-3.9 bar |
 | Hold-down cylinders | 8 x ISO 15552 Ø40/16 x 125, 3.9 bar operating |
 | Air demand | 0.24 m3/min FAD |
-| Bed height adjustment | 4 x Tr 30x6, stroke 30 mm, handwheel 1:2 (66 N) |
-| Extraction | 2088 m3/h, outlet Ø180 mm |
+| Bed height adjustment | 6 x Tr 30x6, stroke 30 mm, handwheel 1:2 (66 N) |
+| Extraction | 2178 m3/h, outlet Ø180 mm |

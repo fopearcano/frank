@@ -58,6 +58,7 @@ class Layout:
     hd_rod: float = RES["pneumatics"]["hold_down"]["rod"] * MM
     hd_stroke: float = RES["pneumatics"]["hold_down"]["stroke"] * MM
     duct_d: float = RES["extraction"]["outlet_d"] * MM
+    hopper_branch_d: float = RES["extraction"]["branches"]["hopper"]["d"] * MM
 
     # ------------------------------------------------------------- CAD geometry (mm)
     z_bed_nom: float = 850.0          # conveyor top = deck-board underside (working height)
@@ -101,7 +102,7 @@ class Layout:
     side_frame_gap_x: tuple = (-130.0, 230.0)   # cut-out for blade guides / housings
     cross_member_x: tuple = (-2600.0, -1800.0, -1000.0, -400.0, 600.0, 1300.0, 2000.0)
     pusher: tuple = (40.0, 30.0, 10.0)          # X x Y x Z, height < thinnest deck board
-    jack_x: tuple = (-1800.0, 1300.0)
+    jack_x: tuple = (-1800.0, -400.0, 1300.0)   # 2b: middle pair next to the cut (bed deflection)
     jack_body: tuple = (140.0, 140.0, 120.0)
     handwheel_xyz: tuple = (-2150.0, -900.0, 950.0)
     handwheel_d: float = FI.BED.handwheel_d * MM
@@ -111,11 +112,11 @@ class Layout:
     hd_cyl_y: float = 770.0
     portal_post_x: tuple = (-975.0, 1300.0)   # outfeed posts clear of the cutting motor
     portal_post_y: float = 776.0
-    portal_top_z: float = 1440.0
+    portal_top_z: float = 1479.0              # 2b: guided cylinders retracted at 165 mm pallets, RHS 80x40
     # guards
     tunnel_x: tuple = (-1000.0, 1325.0)
     tunnel_half_w: float = 800.0
-    tunnel_roof_z: float = 1460.0
+    tunnel_roof_z: float = 1490.0
     tunnel_open_z: tuple = (845.0, 1060.0)      # opening height 215 mm
     sheet_t: float = 2.0
     # extraction

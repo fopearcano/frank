@@ -251,17 +251,34 @@
   },
   "bed_adjust": {
     "stroke": 0.030000000000000002,
-    "jack_load": 5352.71402964464,
+    "jack_load": 3568.476019763093,
     "handwheel_reduction": 2.0,
     "handwheel_force": 65.73936807290498,
     "screw": "Tr 30x6",
-    "jacks": 4,
+    "jacks": 6,
     "self_locking": true
   },
   "extraction": {
-    "airflow": 0.5799999999999998,
+    "airflow": 0.605,
     "outlet_d": 0.18,
-    "duct_velocity": 22.79255975143192,
-    "fan_power": 2416.666666666666
+    "duct_velocity": 23.774997671752267,
+    "fan_power": 2520.8333333333335,
+    "branches": {
+      "exit_housing": {
+        "flow": 0.25,
+        "d": 0.12,
+        "v": 22.104853207207686
+      },
+      "hopper": {
+        "flow": 0.25,
+        "d": 0.12,
+        "v": 22.104853207207686
+      },
+      "idler_housing": {
+        "flow": 0.105,
+        "d": 0.08,
+        "v": 20.88908628081126
+      }
+    }
   }
 }

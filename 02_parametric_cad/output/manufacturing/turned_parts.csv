@@ -1,0 +1,10 @@
+pn,name,material,size,qty,kg_each,kg_total,features,used_in
+BA-02,Handwheel column shaft,C45,Ø25 x 590,1,2.27,2.3,,bed_adjust
+CB-09,Tail sprocket shaft,C45,Ø50 x 1594,1,24.57,24.6,2 keyways 14x9 (sprockets); h7 bearing seats,conveyor_bed
+CB-10,Head (drive) sprocket shaft,C45,Ø50 x 1854,1,27.82,27.8,"2 keyways 14x9 (sprockets), keyway 14x9 Ø45 (hollow-shaft gearmotor)",conveyor_bed
+CH-01,Drive wheel shaft,C45,Ø60 x 471,1,10.06,10.1,"keyways: hub 18x11 (Ø60), pulley 16x10 (Ø55); h6 bearing seats",drive_wheel
+CH-02,Idler wheel shaft,C45,Ø60 x 360,1,7.99,8.0,keyway hub 18x11; h6 bearing seats,idler_wheel_carriage
+HD-03,Roller axle,C45,Ø30 x 1590,4,8.82,35.3,bearing seats Ø30 k6 at ±675; flats for anti-rotation in the axle blocks,hold_down
+TN-03,Lever pivot pin Ø25 (circlips),C45,Ø25 x 80,1,0.31,0.3,,tensioner
+TN-04,"Tension rod (M24 one end, eye end welded)",C45,Ø30 x 230,1,1.28,1.3,,tensioner
+TN-06,Clevis pin Ø20 (circlips),C45,Ø20 x 52,2,0.13,0.3,,tensioner

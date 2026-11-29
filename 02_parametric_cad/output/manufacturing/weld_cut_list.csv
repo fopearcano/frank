@@ -1,0 +1,27 @@
+pn,name,profile,material,length_mm,ends,qty,kg_each,kg_total,used_in
+BA-03,Handwheel support post,SHS 50x50x3,S355J2H,1000.0,90/90,1,4.43,4.4,bed_adjust
+BF-01,Base rail,RHS 120x80x5,S355J2H,4961.3,90/90,2,74.0,148.0,base_frame
+BF-02,Base cross member,RHS 120x80x5,S355J2H,1120.0,90/90,5,16.7,83.5,base_frame
+BF-03,"Head cross member, centre",RHS 200x120x8,S355J2H,1120.0,90/90,1,42.76,42.8,base_frame
+BF-04,"Head cross member, outrigger",RHS 200x120x8,S355J2H,690.0,90/90,2,26.35,52.7,base_frame
+BF-05,Portal outrigger,RHS 120x80x5,S355J2H,180.0,90/90,4,2.68,10.7,base_frame
+BF-06,Motor base beam,SHS 60x60x4,S355J2H,410.0,90/90,2,2.88,5.8,base_frame
+CB-01,Chain channel,UPN 160,S235JR,4581.3,90/90,2,86.58,173.2,conveyor_bed
+CB-04,"Bed side frame, infeed",RHS 100x50x4,S355J2H,2680.0,90/90,2,23.9,47.8,conveyor_bed
+CB-05,"Bed side frame, outfeed",RHS 100x50x4,S355J2H,1941.3,90/90,2,17.31,34.6,conveyor_bed
+CB-11,Bed cross member,RHS 60x40x3,S355J2H,1410.0,90/90,7,6.24,43.7,conveyor_bed
+CN-01,Operator console pedestal,SHS 80x80x3,S355J2H,1000.0,90/90,1,7.25,7.3,electrical
+HD-01,Hold-down roller tube (PU coated 5 mm after welding),Tube 150x8,S235JR,1380.0,90/90,4,38.66,154.6,hold_down
+HD-07,Portal beam,RHS 80x40x4,S355J2H,2315.0,90/90,2,16.28,32.6,hold_down
+HD-08,Portal post,SHS 40x40x3,S355J2H,1279.0,90/90,4,4.46,17.8,hold_down
+HS-01,Head beam,RHS 200x120x8,S355J2H,2660.0,90/90,1,101.57,101.6,head_structure
+HS-02,Head column,RHS 200x120x8,S355J2H,207.3,90/90,2,7.92,15.8,head_structure
+OT-01,Outfeed table side rail,RHS 60x40x3,S355J2H,1200.0,90/90,2,5.31,10.6,handling
+OT-02,Outfeed table leg,SHS 40x40x3,S355J2H,735.0,90/90,4,2.56,10.2,handling
+OT-03,Outfeed table tie,SHS 40x40x3,S355J2H,1320.0,90/90,2,4.6,9.2,handling
+RT-01,Frame-return table side rail,RHS 60x40x3,S355J2H,4700.0,90/90,2,20.81,41.6,handling
+RT-02,Frame-return table leg,SHS 40x40x3,S355J2H,770.0,90/90,4,2.68,10.7,handling
+RT-03,Frame-return table tie,SHS 40x40x3,S355J2H,520.0,90/90,2,1.81,3.6,handling
+ST-01,Staging table side rail,RHS 60x40x3,S355J2H,1400.0,90/90,2,6.2,12.4,handling
+ST-02,Staging table leg,SHS 40x40x3,S355J2H,740.0,90/90,4,2.58,10.3,handling
+ST-03,Staging table tie,SHS 40x40x3,S355J2H,1320.0,90/90,2,4.6,9.2,handling

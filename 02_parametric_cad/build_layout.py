@@ -1,5 +1,6 @@
 """
-FRANK - Phase 2a: build the parametric general layout, run the design checks and export.
+FRANK - Phase 2a/2b: build the parametric machine model (make parts as manufacturing specs),
+run the design and structural checks and export CAD + manufacturing data.
 
 Usage (from the repository root):
   .venv/bin/python 02_parametric_cad/build_layout.py
@@ -9,7 +10,8 @@ Outputs in 02_parametric_cad/output/:
   frank_layout_with_pallets.step  same + reference pallets (EPAL at loading, DLC-C at the blade)
   frank_layout.glb                tessellated model for viewers / renders
   views/*.svg, views/*.dxf        orthographic views (front, side, top) + isometric
-  layout_report.md                dimensions, masses, interference and safety checks
+  dxf/, manufacturing/            flat patterns, nesting overviews, parts list, cut list (Phase 2b)
+  layout_report.md                dimensions, masses, interference, safety and structural checks
   layout_results.json             machine-readable results (masses, envelope, checks)
 """
 from __future__ import annotations
@@ -17,6 +19,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import pathlib
+import shutil
 import sys
 import time
 
@@ -27,6 +30,7 @@ from build123d import (Compound, ExportDXF, ExportSVG, LineType, Pos, Unit,  # n
                        export_gltf, export_step)
 
 from cad_lib import box  # noqa: E402
+import export_manufacturing as em  # noqa: E402
 from layout_params import FI, L, RES  # noqa: E402
 import sa_conveyor  # noqa: E402
 import sa_frame_head  # noqa: E402
@@ -38,7 +42,7 @@ VIEWS = OUT / "views"
 
 # Cross-sub-assembly contacts that are intended (label substrings, order-free)
 ALLOWED = [
-    ("sprocket_shaft", "feed_gearbox"),       # hollow-shaft gearmotor on the drive shaft
+    ("head_shaft", "feed_gearbox"),           # hollow-shaft gearmotor on the drive shaft
     ("jack_screw", "screw_jack"),             # translating screw inside the jack body
 ]
 VOL_TOL = 1.0   # mm3
@@ -96,7 +100,7 @@ def pallet_sweep(subs) -> list:
     hp = FI.DLC_C.span_y * 1e3 / 2
     env = box(L.tail_x, L.head_x, -hp, hp, L.z_bed_nom + 1.0, L.z_bed_nom + L.pallet_h_max)
     eb = env.bounding_box()
-    skip = ("blade_cutting_strand", "hold_down_roller", "pusher_", "roller_axle")
+    skip = ("blade_cutting_strand", "roller_tube", "end_disc", "pusher_", "axle")
     hits = []
     for sa in subs:
         for p in sa.parts:
@@ -160,6 +164,15 @@ def main() -> int:
     opening = L.tunnel_open_z[1] - L.tunnel_open_z[0]
     sd_req = 850.0   # EN ISO 13857 Table 4, upper limb through openings > 120 mm
 
+    # ------------------------------------------------------------------ manufacturing (2b)
+    parts = em.collect(subs)
+    for d in ("dxf", "manufacturing"):
+        shutil.rmtree(OUT / d, ignore_errors=True)
+    dxf_files = em.write_dxf(parts, OUT / "dxf")
+    make_df, cut_df, turned_df, usage_df, bars_df, cots_df = em.tables(parts, subs)
+    table_files = em.write_tables([make_df, cut_df, turned_df, usage_df, bars_df, cots_df], OUT / "manufacturing")
+    checks = em.structural_checks(sa_frame_head.tensioner_geometry())
+
     # ------------------------------------------------------------------ masses / envelope
     machine = Compound(label="FRANK", children=[sa.compound() for sa in subs])
     bb = machine.bounding_box()
@@ -183,7 +196,7 @@ def main() -> int:
     def ok(b):
         return "OK" if b else "**FAIL**"
     lines = [
-        "# FRANK - Phase 2a General Layout Report", "",
+        "# FRANK - Machine Model Report (Phase 2a layout + 2b detailed parts)", "",
         f"Generated {dt.date.today().isoformat()} by `02_parametric_cad/build_layout.py` "
         f"in {time.time()-t0:.0f} s. Geometry in mm; X = feed, Y = across (band), Z = up, "
         "origin on the floor at the blade tooth line / machine centre.", "",
@@ -219,6 +232,29 @@ def main() -> int:
         f"| Tunnel opening height vs max pallet {L.pallet_h_max:.0f} mm | {opening:.0f} mm | {ok(opening > L.pallet_h_max + 30)} |",
         "",
     ]
+    n_cat = make_df.groupby("category")["qty"].sum().to_dict() if len(make_df) else {}
+    lines += [
+        "## Structural checks", "",
+        "| Check | Result | Allowable | Status |", "|---|---|---|---|",
+        *[f"| {a} | {b} | {c} | {ok(d)} |" for a, b, c, d in checks],
+        "",
+        "## Manufacturing data (Phase 2b)", "",
+        f"Make part numbers: {len(parts)} (laser {int(n_cat.get('laser', 0))} pcs, press brake "
+        f"{int(n_cat.get('press_brake', 0))} pcs, machined {int(n_cat.get('machined', 0))} pcs), "
+        f"{len(cut_df)} structural members ({int(cut_df['qty'].sum()) if len(cut_df) else 0} pcs), "
+        f"{len(turned_df)} turned parts. DXF flat patterns: `output/dxf/`; lists: "
+        "`output/manufacturing/parts_list.xlsx`.", "",
+        "### Sheet usage (3000 x 1500, 75 % nesting)", "",
+        "| Material | t [mm] | Parts | Net area [m2] | Sheets | Cut length [m] | Pierces | kg |",
+        "|---|---|---|---|---|---|---|---|",
+        *[f"| {r.material} | {r.thickness_mm:g} | {r.parts} | {r.net_area_m2} | {r.sheets_3000x1500} | "
+          f"{r.cut_length_m} | {r.pierces} | {r.kg} |" for r in usage_df.itertuples()],
+        "",
+        "### Structural sections (6 m stock bars, first-fit decreasing)", "",
+        "| Profile | Pieces | Total [m] | Bars 6 m | kg |", "|---|---|---|---|---|",
+        *[f"| {r.profile} | {r.pieces} | {r.total_m} | {r.bars_6m} | {r.kg} |" for r in bars_df.itertuples()],
+        "",
+    ]
     for title, hits in (("Clashes, bed nominal", clash_nom), ("Clashes, bed raised", clash_hi),
                         ("Clashes, bed lowered", clash_lo)):
         if hits:
@@ -230,7 +266,8 @@ def main() -> int:
         lines += [f"| {g}/{lbl} | {v:.0f} |" for g, lbl, v in sweep]
         lines.append("")
     lines += ["## Exported files", "", *[f"- `output/{f}`" for f in
-              ["frank_layout.step", "frank_layout_with_pallets.step", "frank_layout.glb", *views]], ""]
+              ["frank_layout.step", "frank_layout_with_pallets.step", "frank_layout.glb", *views,
+               *table_files]], f"- `output/dxf/` ({len(dxf_files)} files)", ""]
     (OUT / "layout_report.md").write_text("\n".join(lines), encoding="utf-8")
     results = dict(
         envelope_mm=[bb.size.X, bb.size.Y, bb.size.Z], mass_total=m_total, mass_make=make_mass,
@@ -239,6 +276,8 @@ def main() -> int:
         bed_travel=[bed_lo, bed_hi], pusher_margin=pusher_margin, safety_distance=[d_in, d_out],
         clashes=dict(nominal=len(clash_nom), raised=len(clash_hi), lowered=len(clash_lo)),
         sweep_obstructions=len(sweep),
+        structural_checks=[dict(check=a, result=b, allowable=c, ok=bool(d)) for a, b, c, d in checks],
+        make_part_numbers=len(parts),
         parts=[dict(group=p.group, label=p.label, material=p.material, mass=p.mass, make=p.make)
                for sa in subs for p in sa.parts],
     )

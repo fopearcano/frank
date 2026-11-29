@@ -26,13 +26,16 @@ FILES = {"three.module.js": "build/three.module.js",
          "jsm/loaders/GLTFLoader.js": "examples/jsm/loaders/GLTFLoader.js",
          "jsm/utils/BufferGeometryUtils.js": "examples/jsm/utils/BufferGeometryUtils.js"}
 
-VIEWS = [
-    ("shaded_iso", "view=iso:1.9&title=FRANK%20-%20general%20layout%202a%20(guards%20transparent)"),
-    ("head_closeup", "view=head:4.2&target=0.1,0.7,0&hide=tunnel,electrical,return_table,cabinet"
-                     "&ghost=housing,belt_guard&title=Cutting%20head%20-%20tunnel%20removed"),
-    ("side_left", "view=side:1.7&hide=electrical,cabinet&ghost=tunnel,housing,belt_guard"
+VIEWS = [   # hide / ghost match glTF node names (part labels and sub-assembly names)
+    ("shaded_iso", "view=iso:1.9&ghost=guards,wheel_housings,BG-"
+                   "&title=FRANK%20-%20machine%20model%20(guards%20transparent)"),
+    ("head_closeup", "view=head:4.2&target=0.1,0.7,0&hide=guards,electrical,handling"
+                     "&ghost=wheel_housings,BG-&title=Cutting%20head%20-%20tunnel%20removed"),
+    ("side_left", "view=side:1.7&hide=electrical&ghost=guards,wheel_housings,BG-"
                   "&title=Side%20view%20from%20the%20left"),
-    ("outfeed_iso", "view=iso_out:1.9&ghost=tunnel,housing,belt_guard&title=View%20from%20the%20outfeed"),
+    ("outfeed_iso", "view=iso_out:1.9&ghost=guards,wheel_housings,BG-&title=View%20from%20the%20outfeed"),
+    ("tensioner_closeup", "view=iso_out:7&target=0.2,0.45,-1.35&hide=handling&ghost=wheel_housings,guards"
+                          "&title=Blade%20tensioner%20(idler%20side)"),
 ]
 
 

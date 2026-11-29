@@ -53,28 +53,39 @@ def _bed(rep, res) -> dict:
                 screw=b.screw, jacks=b.jacks, self_locking=lead_angle < friction_angle)
 
 
+def _pick_d(q: float, v_min: float, diameters) -> float:
+    """Largest standard diameter that still gives at least v_min."""
+    ok = [d for d in diameters if q / (math.pi * d * d / 4) >= v_min]
+    return max(ok) if ok else min(diameters)
+
+
 def _extraction(rep, res) -> dict:
     e = EXTRACTION
-    q_slot = PROCESS.clear_cutting_width * e.slot_width * e.slot_velocity
-    q = q_slot + e.hopper_flow + 2 * e.housing_flow
-    d_sel = max(d for d in e.duct_diameters if q / (math.pi * d * d / 4) >= e.duct_velocity_design)
+    branches = {"exit_housing": e.exit_housing_flow, "hopper": e.hopper_flow,
+                "idler_housing": e.idler_housing_flow}
+    rows, out = [], {}
+    for name, q in branches.items():
+        d = _pick_d(q, e.duct_velocity_dry, e.duct_diameters)
+        v = q / (math.pi * d * d / 4)
+        out[name] = dict(flow=q, d=d, v=v)
+        rows.append([name.replace("_", " "), f"{q*3600:.0f} m3/h", f"Ø{d*1e3:.0f} mm", f"{v:.1f} m/s"])
+    q = sum(branches.values())
+    d_sel = _pick_d(q, e.duct_velocity_design, e.duct_diameters)
     v_duct = q / (math.pi * d_sel ** 2 / 4)
     p_fan = q * e.system_pressure / e.fan_efficiency
-    rep.h3("5.2 Chip and dust extraction")
-    rep.table(["Item", "Value", "Note"], [
-        ["Slot hood at the cut line", f"{q_slot*3600:.0f} m3/h",
-         f"{PROCESS.clear_cutting_width*1e3:.0f} x {e.slot_width*1e3:.0f} mm at {e.slot_velocity:.0f} m/s"],
-        ["Chip hopper under the cut", f"{e.hopper_flow*3600:.0f} m3/h", "nail fragments drop into a drawer"],
-        ["Wheel housings (2)", f"{2*e.housing_flow*3600:.0f} m3/h", "keeps chips and mist off the tyres"],
-        ["Total airflow", f"**{q*3600:.0f} m3/h**", ""],
-        ["Machine outlet", f"Ø{d_sel*1e3:.0f} mm, {v_duct:.1f} m/s",
-         f"EN 12779: >= {e.duct_velocity_dry:.0f} m/s dry chips, >= {e.duct_velocity_wet:.0f} m/s wet"],
-        ["Pressure loss on the machine", f"~{e.machine_pressure_loss:.0f} Pa", "to confirm in Phase 2"],
-        ["Dedicated fan (if no central system)", f"~{p_fan/1e3:.1f} kW", f"{e.system_pressure:.0f} Pa total"],
+    rows.append(["**manifold outlet**", f"**{q*3600:.0f} m3/h**", f"Ø{d_sel*1e3:.0f} mm", f"{v_duct:.1f} m/s"])
+    rep.h3("5.2 Chip and dust extraction (branch design)")
+    rep.table(["Branch", "Airflow", "Spigot", "Velocity"], rows)
+    rep.bullets([
+        f"Conveying velocity >= {e.duct_velocity_dry:.0f} m/s in every branch (EN 12779, dry chips); wet "
+        f"pallets may need {e.duct_velocity_wet:.0f} m/s.",
+        "Band-exit side = drive-wheel housing: the band carries the chips there; brush + bottom spigot.",
+        f"Pressure loss on the machine ~{e.machine_pressure_loss:.0f} Pa (to confirm); dedicated fan, "
+        f"if no central system: ~{p_fan/1e3:.1f} kW at {e.system_pressure:.0f} Pa.",
+        "Hardwood dust (oak/beech) is carcinogenic, EU occupational limit 2 mg/m3: blade start "
+        "interlocked with extraction airflow.",
     ])
-    rep.bullets(["Hardwood dust (oak/beech) is carcinogenic, EU occupational limit 2 mg/m3: "
-                 "extraction must run interlocked with the blade (blade start only with airflow OK)."])
-    return dict(airflow=q, outlet_d=d_sel, duct_velocity=v_duct, fan_power=p_fan)
+    return dict(airflow=q, outlet_d=d_sel, duct_velocity=v_duct, fan_power=p_fan, branches=out)
 
 
 def run(rep, res) -> None:

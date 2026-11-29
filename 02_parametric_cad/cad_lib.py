@@ -92,6 +92,7 @@ class PartRecord:
     material: str
     mass: float
     make: bool          # True = in-house (make), False = bought (COTS)
+    spec: object = None  # parts_lib spec (manufacturing definition), if any
 
 
 @dataclass
@@ -102,14 +103,24 @@ class SubAssembly:
     parts: list = field(default_factory=list)
 
     def add(self, shape: Shape, label: str, material: str = "steel", cots: str | None = None,
-            color_key: str | None = None, make: bool = True) -> Shape:
+            color_key: str | None = None, make: bool = True, spec=None) -> Shape:
         shape.label = label
         r, g, b = COLORS[color_key or self.color_key]
         shape.color = Color(r, g, b)
-        mass = COTS_MASS[cots] if cots else shape.volume * 1e-9 * DENSITY[material]
+        if spec is not None and hasattr(spec, "mass"):
+            mass = spec.mass
+        else:
+            mass = COTS_MASS[cots] if cots else shape.volume * 1e-9 * DENSITY[material]
         self.parts.append(PartRecord(shape, label, self.name, material, mass,
-                                     make and cots is None))
+                                     make and cots is None, spec))
         return shape
+
+    def add_spec(self, spec, origin, u_dir, v_dir, label: str | None = None,
+                 color_key: str | None = None) -> Shape:
+        """Place a parts_lib spec (built in local u, v, w coordinates) and register it."""
+        from parts_lib import place
+        return self.add(place(spec.solid(), origin, u_dir, v_dir), label or spec.pn,
+                        color_key=color_key, spec=spec)
 
     @property
     def mass(self) -> float:

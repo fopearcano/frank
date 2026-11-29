@@ -319,7 +319,7 @@ class BedAdjustSpec:
     board_thickness_min: float = 0.015    # [m] deck boards to be released
     board_thickness_max: float = 0.025
     stroke_margin: float = 0.010          # each end
-    jacks: int = 4
+    jacks: int = 6                        # 3 pairs: middle pair next to the cut (CAD 2b, bed deflection)
     screw: str = "Tr 30x6"
     screw_d: float = 0.030
     screw_pitch: float = 0.006
@@ -342,15 +342,16 @@ BED = BedAdjustSpec()
 # =============================================================================
 @dataclass(frozen=True)
 class ExtractionSpec:
-    slot_width: float = 0.030             # [m] slot hood along the cut line (length = cutting width)
-    slot_velocity: float = 10.0           # [m/s] ASSUMPTION capture velocity at the slot
-    hopper_flow: float = 0.10             # [m3/s] ASSUMPTION suction at the chip hopper outlet
-    housing_flow: float = 0.03            # [m3/s] ASSUMPTION per wheel housing (keeps tyres clean)
+    """Branch design (Phase 2b): chips are carried by the band into the drive-wheel housing
+    (band exit side), fall through the conveyor into the hopper, and some reach the idler housing."""
+    exit_housing_flow: float = 0.25       # [m3/s] ASSUMPTION drive-wheel housing (band exit, chips)
+    hopper_flow: float = 0.25             # [m3/s] ASSUMPTION chip hopper under the cut
+    idler_housing_flow: float = 0.105     # [m3/s] ASSUMPTION idler-wheel housing (keeps tyre clean)
     duct_velocity_dry: float = 20.0       # [m/s] EN 12779 conveying velocity, dry chips (< 18 % MC)
     duct_velocity_wet: float = 28.0       # [m/s] EN 12779 conveying velocity, wet chips
     duct_velocity_design: float = 22.0
-    duct_diameters: tuple = (0.120, 0.140, 0.150, 0.160, 0.180, 0.200, 0.225, 0.250)
-    machine_pressure_loss: float = 1200.0 # [Pa] ASSUMPTION hood + hopper + ducts on the machine
+    duct_diameters: tuple = (0.063, 0.080, 0.100, 0.120, 0.140, 0.150, 0.160, 0.180, 0.200, 0.225, 0.250)
+    machine_pressure_loss: float = 1200.0 # [Pa] ASSUMPTION hoods + hopper + branches on the machine
     system_pressure: float = 2500.0       # [Pa] ASSUMPTION total for a dedicated fan + filter
     fan_efficiency: float = 0.60
 

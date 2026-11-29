@@ -27,8 +27,23 @@ NODE_PATH=$(npm root -g) .venv/bin/python 02_parametric_cad/tools/render_views.p
 Outputs in `output/`: `frank_layout.step`, `frank_layout_with_pallets.step`, `frank_layout.glb`,
 `views/*.svg|dxf`, `renders/*.png`, `layout_report.md`, `layout_results.json`.
 
-## Phase 2b — detailed parts (next)
+## Phase 2b — detailed make parts (done)
 
-Welded frame details, wheel housings and guards as sheet-metal parts with DXF flat patterns for
-laser/plasma cutting, blade guides, tension lever, hold-down guided arms, extraction hood at the
-band exit, turnover aid.
+Make parts are manufacturing specs (`parts_lib.py`) placed in the model; COTS items keep
+envelope geometry. The same `build_layout.py` run also writes the manufacturing data:
+
+| Spec | Used for | Output |
+|---|---|---|
+| `Plate` | laser / plasma flat parts, machined blocks | `output/dxf/laser|machined/<pn>.dxf` |
+| `Bent` | press-brake profiles (K = 0.33, r_i = t), cut-outs mapped onto the 3D | flat pattern + BEND lines |
+| `Tray` | doors / drawers / roof panels with 4 flanges | flat pattern with corner reliefs |
+| `Member` | RHS / SHS / UPN / tube | weld cut list + 6 m stock-bar optimisation |
+| `Turned` | shafts and pins | DXF profile with diameters / lengths |
+
+`output/dxf/_nest_<material>_t<t>.dxf` groups all flats of one material and thickness for the
+nesting software; `output/manufacturing/parts_list.xlsx` (sheets: make_parts, weld_cut_list,
+turned_parts, sheet_usage, stock_bars, cots_layout) plus the same tables as CSV.
+`export_manufacturing.py` also runs the structural checks reported in `layout_report.md`.
+
+Not yet covered: dimensioned 2D production drawings with tolerances and weld symbols, the turnover
+aid (concept pending owner decision), extraction hoses (routed at installation), strip curtains.

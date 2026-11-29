@@ -101,14 +101,21 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   measurement.
 - **D-11 Air demand:** ≈ 0.24 m3/min FAD (hold-down 44, micro-mist 120, blow-off 50 NL/min).
 - **D-12 Bed height adjustment (owner-approved, from the reference machine):** blade fixed; the
-  conveyor bed moves on 4 self-locking Tr 30x6 screw jacks synchronised by a roller chain,
-  handwheel Ø300 with 1:2 reduction (55 N), stroke 30 mm (deck boards 15–25 mm), digital
-  position indicator + clamp.
-- **D-13 Chip and dust extraction (owner-approved):** slot hood along the cut line + chip hopper
-  with nail drawer under the cut + wheel-housing suction: 2090 m3/h, outlet Ø180 mm (22.8 m/s);
-  blade start interlocked with extraction airflow. Side staging roller table at 850 mm.
-- **D-14 No outfeed frame conveyor:** after the cut the frame rests on the released deck boards,
-  which the lower chains carry out; outfeed hold-down rollers keep it in place.
+  conveyor bed moves on 6 self-locking Tr 30x6 screw jacks (3 pairs, the middle pair next to the
+  cut keeps the bed deflection at 0.13 mm) synchronised by a roller chain, handwheel Ø300 with 1:2
+  reduction (66 N), stroke 30 mm (deck boards 15–25 mm), digital position indicator + clamp.
+- **D-13 Chip and dust extraction (owner-approved, branch design 2b):** drive-wheel housing =
+  band-exit side Ø120 (900 m3/h), chip hopper with nail drawer Ø120 (900 m3/h), idler housing Ø80
+  (378 m3/h) into a manifold, outlet Ø180 (2180 m3/h, 23.8 m/s); blade start interlocked with
+  extraction airflow. Staging roller table in front of the infeed at 850 mm.
+- **D-14 No outfeed frame conveyor (owner-approved):** after the cut the frame rests on the
+  released deck boards, which the lower chains carry out; outfeed hold-down rollers keep it in place.
+- **D-15 Layout confirmed by the owner (2026-11-29):** cabinet on the left, frame-return table on
+  the right, working height 850 mm.
+- **D-16 Phase 2b details:** hold-down = ISO 15552 Ø40 cylinders with FENG-type guide units, fully
+  retracted at 165 mm pallets -> portal beams RHS 80x40x4 at Z 1399–1479, tunnel roof Z 1490;
+  tension lever = 2 x 15 mm S355 plates 80 wide, pivot on top (pin Ø25), cylinder at the bottom;
+  wheel housings = 3 mm press-brake wrapper + back plate + hinged door (interlocked).
 
 ## 3b. Layout (Phase 2a, see `02_parametric_cad/output/layout_report.md`)
 
@@ -116,7 +123,7 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
 - Working height (conveyor top) Z 850; blade Z 872.85 (fixed); wheel axes Z 572.3, Y ±1120;
   upper strand cuts, return strand at Z 272 in a guard channel under the bed.
 - Conveyor sprockets X -2700 / +2061; drive (feed gearmotor) at the outfeed end, right side.
-- Tunnel guard X -1000 to +1325, opening 215 mm high: safety distances 1000 / 1291 mm
+- Tunnel guard X -1000 to +1325, roof Z 1490, opening 215 mm high: safety distances 1000 / 1291 mm
   (EN ISO 13857 >= 850). Hold-down rollers at X -700, -300, +300, +700 on a portal frame.
 - Cutting motor inboard under the left (drive) wheel, V-belts behind the wheel; tension lever +
   Ø160 cylinder outboard of the right (idler) housing; electrical cabinet on the left side.
@@ -151,15 +158,20 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
    manual-handling assessment (EN 1005-2, ISO 11228-1/-2) in the risk assessment.
 10. Extraction pressure loss and hood geometry to confirm in Phase 2 (hardwood dust OEL 2 mg/m3,
     Directive 2004/37/EC); wet pallets may need 28 m/s duct velocity (EN 12779).
-11. Layout 2a is envelope-level: welded-frame details, sheet-metal flat patterns (DXF), blade-exit
-    extraction hood, guided hold-down arms and the turnover aid follow in Phase 2b.
+11. Turnover aid: concept decision pending with the owner (manual flip of light frames vs.
+    pneumatic two-page "book" flipper at the outfeed); envelope reserved at the outfeed corner.
+12. Phase 2b gives DXF flats, cut lists and turned-part profiles; dimensioned 2D production
+    drawings with tolerances / weld symbols are still to do. Extraction hoses (housings ->
+    manifold) and strip curtains are routed/fitted at installation.
+13. Press-brake K-factor 0.33 with r_i = t is assumed: check against the shop's tooling and
+    adjust `parts_lib.K_FACTOR` before cutting.
 
 ## 5. Phase status
 
 - [x] Phase 1 — repository, environment, sizing calculations (`01_sizing_calculations/`) —
       reviewed and approved by the owner 2026-11-29
-- [ ] Phase 2 — parametric 3D CAD: 2a general layout done (awaiting owner review), 2b detailed
-      parts + DXF
+- [ ] Phase 2 — parametric 3D CAD: 2a general layout approved 2026-11-29; 2b detailed make
+      parts + DXF + cut lists done (awaiting owner review)
 - [ ] Phase 3 — pneumatics
 - [ ] Phase 4 — PLC automation and safety logic
 - [ ] Phase 5 — BOM and costing
