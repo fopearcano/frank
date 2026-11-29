@@ -240,15 +240,15 @@ Air demand ≈ **0.24 m3/min FAD** -> ~1.5 kW of compressor power at 7-8 bar (ex
 | VFD frequency 2 / 15 m/min | 6.4 / 48.0 Hz |
 | Pusher pitch | 1422 mm (56 links), 7 pushers/strand |
 | Lower conveyor | 392 links/strand, sprocket centres 4761 mm |
-| Outfeed (frame) conveyor | 2 strands, 2500 mm, 1:1 chain-coupled, +3 % speed to pull frames clear of the blade |
+| Outfeed (frame) conveyor | none: after the cut the frame rests on the released deck boards, which the lower chains carry out (outfeed hold-down rollers keep it in place) |
 
 ### 4.2 Feed forces (top-deck pass at controlled feed)
 
 | DLC | Feed [m/min] | Chains [N] | Pallets [N] | Hold-down [N] | Side guide [N] | Cutting thrust [N] | Continuous [N] | Break-away [N] | Design peak [N] |
 |---|---|---|---|---|---|---|---|---|---|
-| DLC-A | 11.9 | 163 | 196 | 1089 | 82.0 | 300 | 1830 | 2356 | 3903 |
-| DLC-B | 9.02 | 163 | 298 | 1089 | 130 | 482 | 2162 | 2745 | 6958 |
-| DLC-C | 6.34 | 163 | 589 | 1089 | 137 | 509 | 2486 | 3230 | 7461 |
+| DLC-A | 11.9 | 105 | 196 | 1089 | 82.0 | 300 | 1772 | 2267 | 3845 |
+| DLC-B | 9.02 | 105 | 298 | 1089 | 130 | 482 | 2105 | 2655 | 6900 |
+| DLC-C | 6.34 | 105 | 589 | 1089 | 137 | 509 | 2429 | 3141 | 7403 |
 
 ### 4.3 Feed gearmotor selection
 
@@ -267,10 +267,39 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 
 | Chain check (per strand, share 0.6) | Force [kN] | SF | Required |
 |---|---|---|---|
-| Design nail peak | 4.48 | 13.4 | 7.00 |
-| Jam at VFD torque limit (pusher design force) | 4.49 | 13.4 | 3.00 |
+| Design nail peak | 4.44 | 13.5 | 7.00 |
+| Jam at VFD torque limit (pusher design force) | 4.63 | 13.0 | 3.00 |
 
-## 5. Summary of Phase 1 selections
+## 5. Bed height adjustment and extraction
+
+### 5.1 Conveyor-bed height adjustment (blade fixed)
+
+| Item | Value | Note |
+|---|---|---|
+| Required stroke | 30 mm | deck boards 15-25 mm + 2 x 10 mm |
+| Screw jacks | 4 x Tr 30x6, chain-synchronised | self-locking |
+| Lead angle / friction angle | 4.0 / 5.7 deg | self-locking if lead < friction - OK |
+| Max load per jack | 4.98 kN | bed 500 kg + pallets + hold-down 5.4 kN, uneven x1.5 |
+| Core stress | 12.0 MPa | negligible |
+| Torque on the 4 screws (empty, rollers up) | 15.6 Nm | eta 0.3 |
+| Handwheel reduction / force | 1:2 / 55 N | Ø300 mm, limit 100 N |
+| Handwheel turns per mm | 0.33 | with digital position indicator + clamp |
+
+### 5.2 Chip and dust extraction
+
+| Item | Value | Note |
+|---|---|---|
+| Slot hood at the cut line | 1512 m3/h | 1400 x 30 mm at 10 m/s |
+| Chip hopper under the cut | 360 m3/h | nail fragments drop into a drawer |
+| Wheel housings (2) | 216 m3/h | keeps chips and mist off the tyres |
+| Total airflow | **2088 m3/h** |  |
+| Machine outlet | Ø180 mm, 22.8 m/s | EN 12779: >= 20 m/s dry chips, >= 28 m/s wet |
+| Pressure loss on the machine | ~1200 Pa | to confirm in Phase 2 |
+| Dedicated fan (if no central system) | ~2.4 kW | 2500 Pa total |
+
+- Hardwood dust (oak/beech) is carcinogenic, EU occupational limit 2 mg/m3: extraction must run interlocked with the blade (blade start only with airflow OK).
+
+## 6. Summary of Phase 1 selections
 
 | Item | Selection / result |
 |---|---|
@@ -288,3 +317,5 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 | Tension cylinder | ISO 15552 Ø160/40 x 125, lever 1:2.5, 1.8-3.9 bar |
 | Hold-down cylinders | 8 x ISO 15552 Ø40/16 x 125, 3.9 bar operating |
 | Air demand | 0.24 m3/min FAD |
+| Bed height adjustment | 4 x Tr 30x6, stroke 30 mm, handwheel 1:2 (55 N) |
+| Extraction | 2088 m3/h, outlet Ø180 mm |

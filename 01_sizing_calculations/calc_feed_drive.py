@@ -37,7 +37,7 @@ def run(rep, res) -> None:
     loop = FEED.pushers_per_strand * PROCESS.pusher_pitch
     c_lower = (loop - math.pi * d_p) / 2
     links = round(loop / p)
-    eta_line = FEED.eta_chain * FEED.eta_outfeed
+    eta_line = FEED.eta_chain * (FEED.eta_outfeed if FEED.upper_strands else 1.0)
     chain_len = FEED.lower_strands * loop + FEED.upper_strands * (2 * FEED.upper_length + math.pi * d_p)
     f_chain = FEED.mu_chain_guide * chain_len * FEED.chain_mass * G   # carrying + return strands
     n_hd = res["pneumatics"]["hold_down"]["total_force_max"]
@@ -54,8 +54,11 @@ def run(rep, res) -> None:
         ["Pusher pitch", f"{PROCESS.pusher_pitch*1e3:.0f} mm ({PROCESS.pusher_pitch/p:.0f} links), "
                          f"{FEED.pushers_per_strand} pushers/strand"],
         ["Lower conveyor", f"{links} links/strand, sprocket centres {c_lower*1e3:.0f} mm"],
-        ["Outfeed (frame) conveyor", f"{FEED.upper_strands} strands, {FEED.upper_length*1e3:.0f} mm, "
-                                     "1:1 chain-coupled, +3 % speed to pull frames clear of the blade"],
+        ["Outfeed (frame) conveyor",
+         (f"{FEED.upper_strands} strands, {FEED.upper_length*1e3:.0f} mm, 1:1 chain-coupled"
+          if FEED.upper_strands else
+          "none: after the cut the frame rests on the released deck boards, which the lower "
+          "chains carry out (outfeed hold-down rollers keep it in place)")],
     ])
 
     # Forces per DLC (governing = top pass at controlled feed)

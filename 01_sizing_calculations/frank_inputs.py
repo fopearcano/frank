@@ -241,8 +241,8 @@ class FeedSpec:
     sprocket_teeth: int = 17
     lower_strands: int = 2                # infeed/board conveyor
     pushers_per_strand: int = 7           # sets the lower conveyor centre distance (~4.8 m)
-    upper_strands: int = 2                # outfeed frame conveyor (driven synchronously)
-    upper_length: float = 2.5
+    upper_strands: int = 0                # no outfeed frame conveyor (D-14): frames ride on the
+    upper_length: float = 2.5             # released deck boards carried by the lower chains
     mu_chain_guide: float = 0.20          # ASSUMPTION chain on UHMW-PE guide, dusty
     static_factor: float = 1.3            # breakaway / sliding friction
     mu_side_guide: float = 0.30
@@ -251,7 +251,7 @@ class FeedSpec:
     accel_time: float = 0.5               # [s] 0 -> v_max
     eta_gear: float = 0.94                # helical-bevel gearbox
     eta_chain: float = 0.95
-    eta_outfeed: float = 0.97             # synchronous outfeed transmission
+    eta_outfeed: float = 0.97             # synchronous outfeed transmission (only if upper_strands > 0)
     motor_rpm_50hz: float = 1440.0        # 4-pole
     gear_ratios: tuple = (25.0, 28.0, 31.5, 35.5, 40.0, 45.0, 50.0, 56.0, 63.0)
     gear_service_factor: float = 1.5
@@ -307,6 +307,55 @@ class PneumaticSpec:
 
 
 PNEU = PneumaticSpec()
+
+
+# =============================================================================
+# Conveyor-bed height adjustment (D-12, adopted from the owner's reference machine):
+# the blade is fixed, the conveyor bed is raised/lowered by 4 screw jacks
+# synchronised by a roller chain and driven by a handwheel.
+# =============================================================================
+@dataclass(frozen=True)
+class BedAdjustSpec:
+    board_thickness_min: float = 0.015    # [m] deck boards to be released
+    board_thickness_max: float = 0.025
+    stroke_margin: float = 0.010          # each end
+    jacks: int = 4
+    screw: str = "Tr 30x6"
+    screw_d: float = 0.030
+    screw_pitch: float = 0.006
+    screw_core_d: float = 0.023
+    screw_mu: float = 0.10                # ASSUMPTION steel on bronze nut, greased
+    screw_eta: float = 0.30               # ASSUMPTION overall efficiency, self-locking screw
+    bed_mass: float = 500.0               # ASSUMPTION conveyor bed + gearmotor, replace by CAD mass
+    uneven_factor: float = 1.5            # load share of the most loaded jack
+    chain_eta: float = 0.95
+    handwheel_d: float = 0.300
+    handwheel_force_max: float = 100.0    # [N] ergonomic limit for repeated handwheel operation
+    reductions: tuple = (1.0, 2.0, 3.0, 4.0)   # bevel / chain reduction options
+
+
+BED = BedAdjustSpec()
+
+
+# =============================================================================
+# Chip and dust extraction (D-13): hardwood dust is carcinogenic (EU OEL 2 mg/m3)
+# =============================================================================
+@dataclass(frozen=True)
+class ExtractionSpec:
+    slot_width: float = 0.030             # [m] slot hood along the cut line (length = cutting width)
+    slot_velocity: float = 10.0           # [m/s] ASSUMPTION capture velocity at the slot
+    hopper_flow: float = 0.10             # [m3/s] ASSUMPTION suction at the chip hopper outlet
+    housing_flow: float = 0.03            # [m3/s] ASSUMPTION per wheel housing (keeps tyres clean)
+    duct_velocity_dry: float = 20.0       # [m/s] EN 12779 conveying velocity, dry chips (< 18 % MC)
+    duct_velocity_wet: float = 28.0       # [m/s] EN 12779 conveying velocity, wet chips
+    duct_velocity_design: float = 22.0
+    duct_diameters: tuple = (0.120, 0.140, 0.150, 0.160, 0.180, 0.200, 0.225, 0.250)
+    machine_pressure_loss: float = 1200.0 # [Pa] ASSUMPTION hood + hopper + ducts on the machine
+    system_pressure: float = 2500.0       # [Pa] ASSUMPTION total for a dedicated fan + filter
+    fan_efficiency: float = 0.60
+
+
+EXTRACTION = ExtractionSpec()
 
 
 # =============================================================================

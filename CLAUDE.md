@@ -81,11 +81,10 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   brake chopper (4.1 kW peak); SPB Ø160/Ø400 (i = 2.50, 4 belts preliminary); spring-applied
   motor brake >= 41 Nm; SS1 stop in 8 s. Total inertia 9.0 kg m2 at wheel shaft (16.3 kJ at
   18 m/s). Motor size is governed by nail-impact dynamics (hardwood + hardened nails), not by the
-  line rate. Alternative: 15 kW if the flywheels are >= 80 kg each (checked: passes all criteria,
-  robustness margin 76 vs 70 pallets/h) - decide with the flywheel supplier data.
-- **D-07 Feed drive:** 2 strands ISO 606 16B-1, sprocket z17 (Ø138.2), 7 pushers/strand,
-  sprocket centres 4761 mm; synchronous outfeed frame conveyor (+3 %). Gearmotor 1.5 kW 4-pole,
-  helical-bevel i = 40, gearbox rated >= 561 Nm; 2–15 m/min = 6.4–48 Hz.
+  line rate. **Confirmed by the owner (2026-11-29)**, 70 pallets/h kept for all pallet types.
+- **D-07 Feed drive:** 2 strands ISO 606 16B-1, sprocket z17 (Ø138.2), 7 pushers/strand
+  (pusher height < deck-board thickness, they pass under the blade), sprocket centres 4761 mm.
+  Gearmotor 1.5 kW 4-pole, helical-bevel i = 40, gearbox rated >= 561 Nm; 2–15 m/min = 6.4–48 Hz.
 - **D-08 PLC load control:** power setpoint 100 % P_n, PT1 0.15 s, integral gain 0.2 m/s2,
   ramps -1.0/+0.15 m/s2, entry feed 8 m/min for 150 mm (tuned), load learning (severity
   c = P_cut/v^0.7, feed cap 1.3 x v_sust across block gaps), pre-stall guard at 8 % filtered
@@ -98,6 +97,15 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   3.9 bar operating (max 4.5 bar); rollers pre-positioned by the PLC from the infeed height
   measurement.
 - **D-11 Air demand:** ≈ 0.24 m3/min FAD (hold-down 44, micro-mist 120, blow-off 50 NL/min).
+- **D-12 Bed height adjustment (owner-approved, from the reference machine):** blade fixed; the
+  conveyor bed moves on 4 self-locking Tr 30x6 screw jacks synchronised by a roller chain,
+  handwheel Ø300 with 1:2 reduction (55 N), stroke 30 mm (deck boards 15–25 mm), digital
+  position indicator + clamp.
+- **D-13 Chip and dust extraction (owner-approved):** slot hood along the cut line + chip hopper
+  with nail drawer under the cut + wheel-housing suction: 2090 m3/h, outlet Ø180 mm (22.8 m/s);
+  blade start interlocked with extraction airflow. Side staging roller table at 850 mm.
+- **D-14 No outfeed frame conveyor:** after the cut the frame rests on the released deck boards,
+  which the lower chains carry out; outfeed hold-down rollers keep it in place.
 
 Saw capacity (nominal cutting energies, the line itself runs at <= 70 pallets/h): DLC-A EPAL
 softwood 251, DLC-B 800x1200 hardwood + hardened nails 215, DLC-C oversized hardwood 141
@@ -116,28 +124,21 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
    supplier; 27x0.9 gives lower bending stress.
 6. Micro-mist must not reach the wheel tyres (traction with mu = 0.30 assumed).
 7. V-belt count and SPB ratings are preliminary (supplier software).
-8. Owner's reference machine (Alibaba 1600290229692, "Sawmill-World" / "Neweek" type), reviewed
-   from owner's photos + video: same principle as FRANK (horizontal band, wheels at both ends,
-   workpiece upside down, blade at board thickness above the table) but HAND-FED (operator pushes
-   the pallet into an exposed blade - not acceptable under 2023/1230), table height set by
-   handwheel + 4 chain-synchronised screw jacks, manual screw tension, chip hopper under the
-   table, no extraction, staging roller table at the side; motor visually ~7.5–11 kW (estimate).
-   Proposed for Phase 2 (pending owner confirmation): adopt the 4-screw-jack height adjustment of
-   the conveyor bed vs. the fixed blade, chip hopper, side staging roller table; do NOT adopt hand
-   feeding, exposed blade, manual tension.
-10. Dust: hardwood dust is carcinogenic (EU OEL 2 mg/m3, Directive 2004/37/EC): local exhaust
-    hood at the cut line + chip hopper, indicative 1500–2500 m3/h, to size in Phase 2/3.
-11. Motor alternative: 15 kW passes all criteria if DLC-C (oversized hardwood, hardened nails)
-    is accepted at >= 50 pallets/h, or with flywheels >= 80 kg. Below 15 kW the blade-speed dip
-    from hardened-nail rows exceeds 10 % at any feed (hand-fed machines live with it because the
-    operator slows down).
+8. Reference machine (owner's Alibaba example, "Sawmill-World"/"Neweek" type), reviewed from
+   photos + video: same principle as FRANK but hand-fed into an exposed blade (not acceptable
+   under 2023/1230), manual screw tension, no extraction, motor visually ~7.5–11 kW. Adopted:
+   screw-jack height adjustment (D-12), chip hopper (D-13), side staging roller table.
 9. Turnover aid between passes and frame-return path (roller table) to be defined in Phase 2;
    manual-handling assessment (EN 1005-2, ISO 11228-1/-2) in the risk assessment.
+10. Extraction pressure loss and hood geometry to confirm in Phase 2 (hardwood dust OEL 2 mg/m3,
+    Directive 2004/37/EC); wet pallets may need 28 m/s duct velocity (EN 12779).
+11. Conveyor-bed mass (500 kg) is an assumption: replace with the CAD mass in Phase 2.
 
 ## 5. Phase status
 
-- [x] Phase 1 — repository, environment, sizing calculations (`01_sizing_calculations/`)
-- [ ] Phase 2 — parametric 3D CAD (awaiting owner review of Phase 1)
+- [x] Phase 1 — repository, environment, sizing calculations (`01_sizing_calculations/`) —
+      reviewed and approved by the owner 2026-11-29
+- [ ] Phase 2 — parametric 3D CAD: 2a general layout (in progress), 2b detailed parts + DXF
 - [ ] Phase 3 — pneumatics
 - [ ] Phase 4 — PLC automation and safety logic
 - [ ] Phase 5 — BOM and costing

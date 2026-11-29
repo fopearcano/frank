@@ -17,6 +17,7 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import calc_bed_and_extraction  # noqa: E402
 import calc_blade_tension  # noqa: E402
 import calc_cutting_head  # noqa: E402
 import calc_feed_drive  # noqa: E402
@@ -41,7 +42,7 @@ def _jsonable(o):
 def summary(rep: Report, res: dict) -> None:
     c, f, pn, b = res["cutting"], res["feed"], res["pneumatics"], res["blade"]
     t, hd = pn["tensioner"], pn["hold_down"]
-    rep.h2("5. Summary of Phase 1 selections")
+    rep.h2("6. Summary of Phase 1 selections")
     rep.table(["Item", "Selection / result"], [
         ["Blade", f"M42 bi-metal {DESIGN_BLADE.key} mm (also 27x0.9), {DESIGN_BLADE.tpi}, "
                   f"L = {b['blade_length']*1e3:.0f} mm"],
@@ -69,6 +70,12 @@ def summary(rep: Report, res: dict) -> None:
         ["Hold-down cylinders", f"{hd['n_cyl']} x ISO 15552 Ø{hd['bore']*1e3:.0f}/{hd['rod']*1e3:.0f} x "
                                 f"{hd['stroke']*1e3:.0f}, {hd['p_op']/1e5:.1f} bar operating"],
         ["Air demand", f"{pn['air']['q_total']/1e3:.2f} m3/min FAD"],
+        ["Bed height adjustment", f"{res['bed_adjust']['jacks']} x {res['bed_adjust']['screw']}, stroke "
+                                  f"{res['bed_adjust']['stroke']*1e3:.0f} mm, handwheel 1:"
+                                  f"{res['bed_adjust']['handwheel_reduction']:g} "
+                                  f"({res['bed_adjust']['handwheel_force']:.0f} N)"],
+        ["Extraction", f"{res['extraction']['airflow']*3600:.0f} m3/h, outlet "
+                       f"Ø{res['extraction']['outlet_d']*1e3:.0f} mm"],
     ])
 
 
@@ -87,6 +94,7 @@ def main() -> int:
     calc_blade_tension.run_load_checks(rep, res)
     calc_pneumatics.run(rep, res)
     calc_feed_drive.run(rep, res)
+    calc_bed_and_extraction.run(rep, res)
     summary(rep, res)
 
     out = HERE / "results"
