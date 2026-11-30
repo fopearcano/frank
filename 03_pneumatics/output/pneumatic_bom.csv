@@ -1,37 +1,37 @@
-Tag,Circuit,Description,Specification,Qty,Connection,Setting,I/O,Notes,Supplier,Make/Buy
-0S1,0 Supply / safety exhaust,"Pressure switch, supply low","adjustable, PNP 24 V DC",1,G1/4,OFF below 5 bar,DI,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-0V0,0 Supply / safety exhaust,Main pressure regulator with gauge,"0.5-10 bar, relieving",1,G1/2 (DN15 distribution),5.5 bar,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-0V1,0 Supply / safety exhaust,"Safety exhaust valve with soft start, redundant, internally monitored","Cat. 4 / PL e capable, 2 x 24 V DC coils, 2 monitoring outputs, exhaust QN >= 2500 NL/min",1,G1/2 (DN15 distribution),,"2 x F-DO, 1-2 x DI (monitoring)",supplies circuits 2-5 (not the tensioner),"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-0Z1,0 Supply / safety exhaust,"Main shut-off valve, manual, lockable, exhausting (3/2)","padlockable in OFF, downstream exhausted when OFF (EN ISO 4414, EN ISO 14118)",1,G1/2 (DN15 distribution),,,energy isolation for maintenance,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-0Z2,0 Supply / safety exhaust,Filter / water separator with automatic drain,"5 µm, metal bowl guard",1,G1/2 (DN15 distribution),,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-0Z3,0 Supply / safety exhaust,"Silencer, safety-valve exhaust","high-flow, G1/2",1,G1/2,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-0Z4,0 Supply / safety exhaust,Valve terminal,"8 positions, 2 pressure zones (hold-down / auxiliary), 24 V DC, PROFINET or multipin",1,G1/2 supply,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1A1,1 Blade tensioner,Cylinder ISO 15552 Ø160/40 x 125,"double acting, adjustable cushioning both ends, magnetic piston, rod clevis + rear trunnion/flange",1,G3/8,,,acts through the 1:2.5 lever on the idler carriage,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1S1,1 Blade tensioner,"Pressure transducer, blade tension","0-10 bar, 4-20 mA, 0.5 % FS",1,G1/4,,AI,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1S2,1 Blade tensioner,"Linear position sensor, tension carriage","50 mm stroke, 4-20 mA (blade stretch/wear, blade break)",1,,,AI,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1S3,1 Blade tensioner,"Safety position switch, carriage over-travel (blade break)","positive opening, 2 NC",1,,,F-DI,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1V1,1 Blade tensioner,Check valve,cracking <= 0.2 bar,1,G3/8,,,keeps tension if supply pressure drops,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1V2,1 Blade tensioner,"Precision pressure regulator, self-relieving, reverse-flow function","0.5-6 bar, hysteresis <= 0.02 bar, lockable knob",1,G3/8,1.8-3.9 bar per blade (table),,replaces the proportional regulator of D-09: no pressure loss on power failure,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1V3,1 Blade tensioner,"Solenoid valve 5/2 monostable, dual-pressure supply (ports 3/5)","24 V DC, de-energised = TENSION (fail-safe), energised = RELEASE; manual override locked",1,G1/4,,DO,stand-alone (not on the valve terminal),"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1V4,1 Blade tensioner,"Pressure regulator, carriage release",0.5-6 bar,1,G1/4,2 bar,,retracts carriage with 3.8 kN for blade change,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1V5,1 Blade tensioner,"One-way flow control, meter-out, rod side",limits carriage speed after a blade break,1,G1/4,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1V6,1 Blade tensioner,"Tension circuit shut-off, manual, lockable, exhausting (3/2)",exhausts reservoir and tension cylinder for blade change / maintenance,1,G3/8,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1Z1,1 Blade tensioner,Air reservoir 10 L,"simple pressure vessel Dir. 2014/29/EU (CE), PS 11 bar (PS x V = 110 bar L), drain valve",1,G3/8,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1Z2,1 Blade tensioner,"Pressure gauge Ø63, class 1.0",0-10 bar,1,G1/4,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-1Z3,1 Blade tensioner,Silencer,G1/4,1,G1/4,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2A1-2A8,2 Hold-down rollers,Cylinder ISO 15552 Ø40/16 x 125 with guide unit (2 per roller),"double acting, cushioning, magnetic piston, FENG-type guide unit",8,G1/4,,,axle block on the guide yoke,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2S1-2S4,2 Hold-down rollers,"Cylinder sensor, roller UP (1 per roller)","PNP 24 V DC, M8",4,,,4 x DI,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2V1,2 Hold-down rollers,"Pressure regulator, hold-down zone of the valve terminal","0.5-6 bar, relieving, gauge",1,G1/2,3.9 bar (2.5-4.5),,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2V2,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 1","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2V3,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 2","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2V4,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 3","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2V5,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 4","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2V6-2V13,2 Hold-down rollers,"One-way flow control, meter-out (2 per roller)","push-in, on the valve outlets",8,tube 8/6,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-2Z1,2 Hold-down rollers,"Silencer, valve terminal exhaust",G3/8,1,G3/8,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-3V1,3 Micro-mist,"Solenoid valve 2/2 NC (on valve terminal), micro-mist",QN >= 216 NL/min,1,,,DO,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-3Z1,3 Micro-mist,"Minimum-quantity lubrication unit (MQL), external mixing","oil reservoir 1 L with level switch, 2 outlets, adjustable oil and air",1,G1/4,,DI (oil level),"nozzles aimed at the band only, never at the tyres","e.g. Camozzi, Metal Work, Festo, SMC",Buy
-3Z2-3Z3,3 Micro-mist,"MQL nozzle, flexible arm","blade entry, above / below",2,,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-4V1,4 Blow-off,"Pressure regulator, blow-off",0.5-6 bar,1,G1/4,3 bar,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-4V2,4 Blow-off,"Solenoid valve 2/2 NC (on valve terminal), blow-off","QN >= 232 NL/min, pulsed",1,,,DO,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-4Z1-4Z2,4 Blow-off,"Flat jet nozzle, wheel tyres / guides",safety nozzle EN ISO 4414,2,,,,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
-5V1-5V2,5 FD-01 provision (future),Spare 5/3 positions + blanking plates on the valve terminal (FD-01),reserved for the future turnover flipper,2,,,4 x DO spare,,"e.g. Camozzi, Metal Work, Festo, SMC",Buy
+Tag,Circuit,Description,Specification,Qty,Connection,Setting,I/O,Notes,Supplier,Reference series,Make/Buy
+0S1,0 Supply / safety exhaust,"Pressure switch, supply low","adjustable, PNP 24 V DC",1,G1/4,OFF below 5 bar,DI,,Festo,"SPAN pressure sensor, PNP output",Buy
+0V0,0 Supply / safety exhaust,Main pressure regulator with gauge,"0.5-10 bar, relieving",1,G1/2 (DN15 distribution),5.5 bar,,,Festo,MS6-LR regulator + MA gauge,Buy
+0V1,0 Supply / safety exhaust,"Safety exhaust valve with soft start, redundant, internally monitored","Cat. 4 / PL e capable, 2 x 24 V DC coils, 2 monitoring outputs, exhaust QN >= 2500 NL/min",1,G1/2 (DN15 distribution),,"2 x F-DO, 1-2 x DI (monitoring)",supplies circuits 2-5 (not the tensioner),Festo,"MS6-SV-E safety valve (soft start, PL e)",Buy
+0Z1,0 Supply / safety exhaust,"Main shut-off valve, manual, lockable, exhausting (3/2)","padlockable in OFF, downstream exhausted when OFF (EN ISO 4414, EN ISO 14118)",1,G1/2 (DN15 distribution),,,energy isolation for maintenance,Festo,"MS6-EM1 on-off valve, lockable",Buy
+0Z2,0 Supply / safety exhaust,Filter / water separator with automatic drain,"5 µm, metal bowl guard",1,G1/2 (DN15 distribution),,,,Festo,"MS6-LF filter, auto drain",Buy
+0Z3,0 Supply / safety exhaust,"Silencer, safety-valve exhaust","high-flow, G1/2",1,G1/2,,,,Festo,U-1/2 silencer,Buy
+0Z4,0 Supply / safety exhaust,Valve terminal,"8 positions, 2 pressure zones (hold-down / auxiliary), 24 V DC, PROFINET or multipin",1,G1/2 supply,,,,Festo,"VTUG valve terminal, VUVG-14 valves",Buy
+1A1,1 Blade tensioner,Cylinder ISO 15552 Ø160/40 x 125,"double acting, adjustable cushioning both ends, magnetic piston, rod clevis + rear trunnion/flange",1,G3/8,,,acts through the 1:2.5 lever on the idler carriage,Festo,DSBG-160-125-PPVA-N3,Buy
+1S1,1 Blade tensioner,"Pressure transducer, blade tension","0-10 bar, 4-20 mA, 0.5 % FS",1,G1/4,,AI,,Festo,"SPAN, 4-20 mA analogue variant",Buy
+1S2,1 Blade tensioner,"Linear position sensor, tension carriage","50 mm stroke, 4-20 mA (blade stretch/wear, blade break)",1,,,AI,,electrical supplier,"linear transducer 50 mm, 4-20 mA (e.g. Gefran)",Buy
+1S3,1 Blade tensioner,"Safety position switch, carriage over-travel (blade break)","positive opening, 2 NC",1,,,F-DI,,electrical supplier,"safety position switch (e.g. Pizzato, Schmersal)",Buy
+1V1,1 Blade tensioner,Check valve,cracking <= 0.2 bar,1,G3/8,,,keeps tension if supply pressure drops,Festo,H non-return valve,Buy
+1V2,1 Blade tensioner,"Precision pressure regulator, self-relieving, reverse-flow function","0.5-6 bar, hysteresis <= 0.02 bar, lockable knob",1,G3/8,1.8-3.9 bar per blade (table),,replaces the proportional regulator of D-09: no pressure loss on power failure,Festo,"LRP precision regulator, lockable",Buy
+1V3,1 Blade tensioner,"Solenoid valve 5/2 monostable, dual-pressure supply (ports 3/5)","24 V DC, de-energised = TENSION (fail-safe), energised = RELEASE; manual override locked",1,G1/4,,DO,stand-alone (not on the valve terminal),Festo,"VUVG-L14 M52 in-line (reversible operation, to confirm)",Buy
+1V4,1 Blade tensioner,"Pressure regulator, carriage release",0.5-6 bar,1,G1/4,2 bar,,retracts carriage with 3.8 kN for blade change,Festo,MS4-LR regulator,Buy
+1V5,1 Blade tensioner,"One-way flow control, meter-out, rod side",limits carriage speed after a blade break,1,G1/4,,,,Festo,GRLA exhaust flow control,Buy
+1V6,1 Blade tensioner,"Tension circuit shut-off, manual, lockable, exhausting (3/2)",exhausts reservoir and tension cylinder for blade change / maintenance,1,G3/8,,,,Festo,"MS4-EM1 on-off valve, lockable",Buy
+1Z1,1 Blade tensioner,Air reservoir 10 L,"simple pressure vessel Dir. 2014/29/EU (CE), PS 11 bar (PS x V = 110 bar L), drain valve",1,G3/8,,,,Festo,CRVZS-10 air reservoir,Buy
+1Z2,1 Blade tensioner,"Pressure gauge Ø63, class 1.0",0-10 bar,1,G1/4,,,,Festo,MA-63 gauge,Buy
+1Z3,1 Blade tensioner,Silencer,G1/4,1,G1/4,,,,Festo,U-1/4 silencer,Buy
+2A1-2A8,2 Hold-down rollers,Cylinder ISO 15552 Ø40/16 x 125 with guide unit (2 per roller),"double acting, cushioning, magnetic piston, FENG-type guide unit",8,G1/4,,,axle block on the guide yoke,Festo,DSBC-40-125-PPVA-N3 + FENG-40-125-KF,Buy
+2S1-2S4,2 Hold-down rollers,"Cylinder sensor, roller UP (1 per roller)","PNP 24 V DC, M8",4,,,4 x DI,,Festo,"SMT-8M-A, PNP, M8",Buy
+2V1,2 Hold-down rollers,"Pressure regulator, hold-down zone of the valve terminal","0.5-6 bar, relieving, gauge",1,G1/2,3.9 bar (2.5-4.5),,,Festo,MS6-LR regulator + gauge,Buy
+2V2,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 1","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,Festo,VUVG-14 M53E on VTUG,Buy
+2V3,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 2","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,Festo,VUVG-14 M53E on VTUG,Buy
+2V4,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 3","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,Festo,VUVG-14 M53E on VTUG,Buy
+2V5,2 Hold-down rollers,"Solenoid valve 5/3 exhaust centre (APB), roller 4","on valve terminal, 24 V DC, QN >= 381 NL/min",1,,,2 x DO,,Festo,VUVG-14 M53E on VTUG,Buy
+2V6-2V13,2 Hold-down rollers,"One-way flow control, meter-out (2 per roller)","push-in, on the valve outlets",8,tube 8/6,,,,Festo,GR-QS-8 in-line flow control,Buy
+2Z1,2 Hold-down rollers,"Silencer, valve terminal exhaust",G3/8,1,G3/8,,,,Festo,U-3/8 silencer,Buy
+3V1,3 Micro-mist,"Solenoid valve 2/2 NC (on valve terminal), micro-mist",QN >= 216 NL/min,1,,,DO,,Festo,VUVG-14 3/2 NC on VTUG (used as 2/2),Buy
+3Z1,3 Micro-mist,"Minimum-quantity lubrication unit (MQL), external mixing","oil reservoir 1 L with level switch, 2 outlets, adjustable oil and air",1,G1/4,,DI (oil level),"nozzles aimed at the band only, never at the tyres",MQL specialist,"e.g. Dropsa Vectolub, Unist",Buy
+3Z2-3Z3,3 Micro-mist,"MQL nozzle, flexible arm","blade entry, above / below",2,,,,,MQL specialist,nozzles supplied with 3Z1,Buy
+4V1,4 Blow-off,"Pressure regulator, blow-off",0.5-6 bar,1,G1/4,3 bar,,,Festo,MS4-LR regulator,Buy
+4V2,4 Blow-off,"Solenoid valve 2/2 NC (on valve terminal), blow-off","QN >= 232 NL/min, pulsed",1,,,DO,,Festo,VUVG-14 3/2 NC on VTUG (used as 2/2),Buy
+4Z1-4Z2,4 Blow-off,"Flat jet nozzle, wheel tyres / guides",safety nozzle EN ISO 4414,2,,,,,blow-off nozzles,safety flat nozzle (e.g. Silvent),Buy
+5V1-5V2,5 FD-01 provision (future),Spare 5/3 positions + blanking plates on the valve terminal (FD-01),reserved for the future turnover flipper,2,,,4 x DO spare,,Festo,VTUG blanking plates (spare positions),Buy

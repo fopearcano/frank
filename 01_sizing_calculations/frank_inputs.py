@@ -333,6 +333,8 @@ FLIPPER = FlipperProvision()
 # =============================================================================
 @dataclass(frozen=True)
 class PneumaticCircuitSpec:
+    supplier: str = "Festo"               # D-18: single pneumatic supplier (owner delegated, 2026-11-30)
+    supplier_alt: str = "SMC"             # priced alternative for Phase 5
     main_regulator_bar: float = 5.5       # main regulator after the FRL (supply 6-8 bar)
     supply_low_bar: float = 5.0           # pressure switch: below -> controlled stop
     tension_release_bar: float = 2.0      # rod-side pressure retracting the carriage (blade change)

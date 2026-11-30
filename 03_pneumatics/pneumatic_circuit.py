@@ -25,7 +25,47 @@ import frank_inputs as FI  # noqa: E402
 RES = json.loads((ROOT / "01_sizing_calculations" / "results" / "sizing_results.json").read_text())
 PC = FI.PNEU_CIRCUIT
 P_ATM = FI.P_ATM_BAR
-BRANDS = "e.g. Camozzi, Metal Work, Festo, SMC"
+SUPPLIER = PC.supplier
+ELEC = "electrical supplier"
+# Reference series per tag (D-18). Final part numbers from the supplier configurator (open point 14).
+REFS = {
+    "0Z1": (SUPPLIER, "MS6-EM1 on-off valve, lockable"),
+    "0Z2": (SUPPLIER, "MS6-LF filter, auto drain"),
+    "0V0": (SUPPLIER, "MS6-LR regulator + MA gauge"),
+    "0S1": (SUPPLIER, "SPAN pressure sensor, PNP output"),
+    "0V1": (SUPPLIER, "MS6-SV-E safety valve (soft start, PL e)"),
+    "0Z3": (SUPPLIER, "U-1/2 silencer"),
+    "0Z4": (SUPPLIER, "VTUG valve terminal, VUVG-14 valves"),
+    "1V6": (SUPPLIER, "MS4-EM1 on-off valve, lockable"),
+    "1V1": (SUPPLIER, "H non-return valve"),
+    "1Z1": (SUPPLIER, "CRVZS-10 air reservoir"),
+    "1V2": (SUPPLIER, "LRP precision regulator, lockable"),
+    "1Z2": (SUPPLIER, "MA-63 gauge"),
+    "1S1": (SUPPLIER, "SPAN, 4-20 mA analogue variant"),
+    "1V4": (SUPPLIER, "MS4-LR regulator"),
+    "1V3": (SUPPLIER, "VUVG-L14 M52 in-line (reversible operation, to confirm)"),
+    "1V5": (SUPPLIER, "GRLA exhaust flow control"),
+    "1Z3": (SUPPLIER, "U-1/4 silencer"),
+    "1A1": (SUPPLIER, "DSBG-160-125-PPVA-N3"),
+    "1S2": (ELEC, "linear transducer 50 mm, 4-20 mA (e.g. Gefran)"),
+    "1S3": (ELEC, "safety position switch (e.g. Pizzato, Schmersal)"),
+    "2V1": (SUPPLIER, "MS6-LR regulator + gauge"),
+    "2V2": (SUPPLIER, "VUVG-14 M53E on VTUG"),
+    "2V3": (SUPPLIER, "VUVG-14 M53E on VTUG"),
+    "2V4": (SUPPLIER, "VUVG-14 M53E on VTUG"),
+    "2V5": (SUPPLIER, "VUVG-14 M53E on VTUG"),
+    "2V6-2V13": (SUPPLIER, "GR-QS-8 in-line flow control"),
+    "2A1-2A8": (SUPPLIER, "DSBC-40-125-PPVA-N3 + FENG-40-125-KF"),
+    "2S1-2S4": (SUPPLIER, "SMT-8M-A, PNP, M8"),
+    "2Z1": (SUPPLIER, "U-3/8 silencer"),
+    "3V1": (SUPPLIER, "VUVG-14 3/2 NC on VTUG (used as 2/2)"),
+    "3Z1": ("MQL specialist", "e.g. Dropsa Vectolub, Unist"),
+    "3Z2-3Z3": ("MQL specialist", "nozzles supplied with 3Z1"),
+    "4V1": (SUPPLIER, "MS4-LR regulator"),
+    "4V2": (SUPPLIER, "VUVG-14 3/2 NC on VTUG (used as 2/2)"),
+    "4Z1-4Z2": ("blow-off nozzles", "safety flat nozzle (e.g. Silvent)"),
+    "5V1-5V2": (SUPPLIER, "VTUG blanking plates (spare positions)"),
+}
 
 
 @dataclass
@@ -305,10 +345,31 @@ def report(sz: dict, comps, io) -> str:
           "at the band only (tyre traction).",
           "- **FD-01 provision (5):** 2 spare 5/3 positions with blanking plates.", "",
           "## Design change vs. Phase 1", "",
-          "- **D-17:** the blade tension is set with a manual precision regulator instead of a "
-          "proportional one (D-09). Many proportional regulators vent on loss of control voltage; the "
-          "manual regulator after the check valve and reservoir keeps the tension without electronics. "
-          "The PLC still checks the tension (1S1) against the window of the blade selected on the HMI.", "",
+          "- **D-17 (proposed):** the blade tension is set with a manual precision regulator instead of "
+          "the proportional regulator of D-09.",
+          "  - *Why:* after an E-stop the flywheels keep 16 kJ and need up to 8 s (SS1) to stop. A "
+          "proportional regulator follows its PLC setpoint: when the PLC output drops (E-stop, PLC STOP, "
+          "24 V loss) it lowers the pressure or vents, and many types vent on loss of supply voltage. A "
+          "slack band on wheels still turning at up to 22 m/s can run off the wheels or break.",
+          "  - *Solution:* check valve 1V1 + 10 L reservoir 1Z1 + manual self-relieving precision "
+          "regulator 1V2 + 5/2 valve 1V3 spring-returned to TENSION. No electrical signal is needed to "
+          "keep the tension; with the supply lost it is held for about "
+          f"{sz['t_hold_min']:.0f} min.",
+          "  - *Operation:* the pneumatic cylinder gives a constant force, so blade stretch and wear are "
+          "compensated automatically. The knob is set (and locked) only when the blade type changes, "
+          f"reading the table on the HMI ({sz['tension_p_min']:.1f}-{sz['tension_p_max']:.1f} bar). "
+          "The PLC compares 1S1 with the window of the blade selected on the HMI and does not start the "
+          "blade if it is outside.",
+          "  - *Alternative rejected:* proportional regulator + pilot-operated check valve locking the "
+          "cylinder: more parts, the trapped air drifts with leakage and temperature, and the setting "
+          "still depends on the PLC.", "",
+          f"## Supplier (D-18)", "",
+          f"Single pneumatic supplier **{SUPPLIER}** (choice delegated by the owner): the FENG guide units "
+          "already in the CAD (D-16) are Festo; one source gives the safety valve with PL e data for the "
+          f"SISTEMA verification (Phase 4), the precision regulator and the valve terminal. "
+          f"{PC.supplier_alt} is the priced alternative in Phase 5. Reference series are in the BOM; final "
+          "part numbers come from the supplier configurator. Not from the pneumatic supplier: MQL unit, "
+          "blow-off nozzles, 1S2 position transducer and 1S3 safety switch (electrical supplier).", "",
           "## Sizing", "",
           "| Item | Value | Basis |", "|---|---|---|",
           f"| Hold-down roller (2 cyl.) peak flow | {sz['q_roller']:.0f} NL/min | stroke in {PC.hd_stroke_time:g} s "

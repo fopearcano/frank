@@ -46,7 +46,8 @@ def main() -> int:
         rows.append({"Tag": c.tag, "Circuit": CIRCUITS[c.circuit], "Description": c.description,
                      "Specification": c.spec, "Qty": c.qty, "Connection": c.connection,
                      "Setting": c.setting, "I/O": c.io, "Notes": c.notes,
-                     "Supplier": PCIRC.BRANDS, "Make/Buy": "Buy"})
+                     "Supplier": PCIRC.REFS[c.tag][0], "Reference series": PCIRC.REFS[c.tag][1],
+                     "Make/Buy": "Buy"})
     bom = pd.DataFrame(rows)
     bom.to_csv(OUT / "pneumatic_bom.csv", index=False)
     iodf = pd.DataFrame([vars(p) for p in io]).rename(columns={
@@ -70,7 +71,7 @@ def main() -> int:
     # ---- report + json
     (OUT / "pneumatics_report.md").write_text(PCIRC.report(sz, comps, io), encoding="utf-8")
     (OUT / "pneumatics_results.json").write_text(json.dumps(
-        {"sizing": sz, "n_components": len(comps), "n_items": int(bom["Qty"].sum()),
+        {"sizing": sz, "supplier": PCIRC.SUPPLIER, "n_components": len(comps), "n_items": int(bom["Qty"].sum()),
          "io_count": {k: sum(1 for p in io if p.address_hint == k) for k in ("DI", "DO", "AI", "F-DI", "F-DO")}},
         indent=2), encoding="utf-8")
     print(f"components: {len(comps)} lines, {int(bom['Qty'].sum())} items; I/O points: {len(io)}")

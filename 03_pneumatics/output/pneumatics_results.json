@@ -27,6 +27,7 @@
     "tension_p_min": 1.8361540843686515,
     "tension_p_max": 3.875677615824343
   },
+  "supplier": "Festo",
   "n_components": 36,
   "n_items": 56,
   "io_count": {
