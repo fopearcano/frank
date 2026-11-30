@@ -80,7 +80,10 @@ safety relays: ≈ 20,000 EUR net purchases on estimates (capacity 9,066) → �
 Reference standards (to be confirmed in the risk assessment): EN ISO 12100, EN ISO 13849-1/-2,
 EN 60204-1, EN ISO 13850, EN ISO 13857, EN ISO 14120, EN ISO 14118, EN ISO 4414,
 EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 19085-1
-(woodworking band saws, by analogy).
+(woodworking band saws, by analogy). **Redesign research 2026-11-30:** EN 1807-1 was withdrawn from the
+OJ on 02.02.2025; EN ISO 19085-16 excludes horizontal band saws; no harmonised standard covers FRANK;
+classification under Dir. Annex IV / Reg. Annex I Part B item 4.1 is ambiguous (notified body if
+listed) — see `docs/redesign/conformity_route_research_2026-11-30.md`.
 
 ## 2. Repository structure
 

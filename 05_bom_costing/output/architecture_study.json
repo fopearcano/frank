@@ -27,7 +27,8 @@
         "margin": -45089.865600000005,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -61,7 +62,8 @@
         "margin": -41429.865600000005,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -95,7 +97,8 @@
         "margin": -40697.865600000005,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -131,7 +134,8 @@
         "margin": -32185.096000000005,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": false
@@ -165,7 +169,8 @@
         "margin": -41590.271199999996,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -199,7 +204,8 @@
         "margin": -43186.6656,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -233,7 +239,8 @@
         "margin": -34347.765600000006,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -267,7 +274,8 @@
         "margin": -43845.4656,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": true
@@ -307,7 +315,8 @@
         "margin": -14515.201600000004,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": false
@@ -347,7 +356,8 @@
         "margin": -13783.201600000004,
         "capacity_net": 9065.573770491803,
         "missing": [
-          "site: electrical supply adjustment (not assessed)"
+          "site: electrical supply adjustment (not assessed)",
+          "conformity: notified body (Module G) if classified Annex I Part B item 4 - no public price; compliance figure = workbook assumption"
         ],
         "complete": false,
         "needs_compressed_air": false

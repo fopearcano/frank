@@ -100,7 +100,32 @@ sorting 8 boards + 3 sticks (T-A) or 8 + 3 + 9 pieces (T-B), bin changes, batch 
 jams. **No manual time is measured yet**: the throughput model with these elements and a time-study
 protocol are delivered in phase 2; until then 60 pallets/h is not demonstrated.
 
-## 7. Recorded checks
+## 7. Conformity route (preliminary research, primary sources)
+
+Full note: `docs/redesign/conformity_route_research_2026-11-30.md`.
+
+- Own use is not exempt: the owner is the manufacturer (Dir. 2006/42/EC Art. 2(i); Reg. (EU)
+  2023/1230 Art. 3(18)(b), recital 35); technical file, conformity assessment, declaration, Italian
+  instructions and CE marking before the first productive use; D.Lgs. 81/2008 artt. 70-71-73 on top.
+- Regime by date of first use: Directive / D.Lgs. 17/2010 until 19.01.2027, Regulation from
+  20.01.2027 (Art. 52(1) protects only products placed on the market). Plan to the Regulation unless
+  productive use before 20.01.2027 is certain.
+- Classification **ambiguous**: band saws "with manual loading and/or unloading … fixed or
+  reciprocating-movement bed or support" (Dir. Annex IV item 4.1 = Reg. Annex I Part B item 4.1).
+  No harmonised standard covers a horizontal band-saw pallet dismantler (EN ISO 19085-16 excludes
+  horizontal band saws; **EN 1807-1 withdrawn from the OJ on 02.02.2025**; EN 1807-2 = log band
+  saws). If item 4 applies, a **notified body is mandatory** (Reg. Module G unit verification);
+  otherwise internal control (Module A).
+- Design finding: the infeed tunnel (1000 mm) is shorter than the oversized pallet (1200 mm): about
+  200 mm of pallet can be touched while it is in the blade, which supports the "manual loading"
+  reading. Design option: infeed guarding longer than the longest pallet (≥ 1300 mm + margin).
+- No public notified-body price exists: the 2,000 EUR compliance assumption of the workbook does
+  not cover that case; the conformity row stays MISSING until quotes. Noise emission must be
+  measured on the machine (EHSR 1.7.4.2(u)).
+- **Owner decision needed:** conservative route (notified body, Module G) or design route
+  (lengthened infeed guarding + documented Guide §388 reasoning, optionally an authority / NB opinion).
+
+## 8. Recorded checks
 
 `check_consistency.py` (repository root): budget workbook hash and recomputation, stale results,
 trip-flap check, bed mass sizing vs CAD, cutting-motor references in CAD / PLC / costing, safety data,

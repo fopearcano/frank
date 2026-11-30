@@ -241,7 +241,9 @@ def totals(lines: list[dict], bud: dict, needs_air: bool) -> dict:
     return dict(groups=g, net=net, documented_net=doc, gross=gross, site=site, site_net=site_net,
                 compliance_gross=comp, reserve_gross=res, total_gross=total,
                 margin=bud["inputs"]["cap_gross"] - total, capacity_net=bud["recomputed"]["purchase_capacity_net"],
-                missing=missing + ["site: electrical supply adjustment (not assessed)"],
+                missing=missing + ["site: electrical supply adjustment (not assessed)",
+                                   "conformity: notified body (Module G) if classified Annex I Part B item 4 - "
+                                   "no public price; compliance figure = workbook assumption"],
                 complete=False, needs_compressed_air=needs_air)
 
 
