@@ -3,7 +3,7 @@ F-DO,0V1-Y1,"Safety exhaust valve, channel 1",24 V DC,0V1
 F-DO,0V1-Y2,"Safety exhaust valve, channel 2",24 V DC,0V1
 DI,0V1-S1,Safety exhaust valve monitoring (switched),PNP,0V1
 DI,0S1,Supply pressure OK,PNP,0S1
-DO,1V3-Y1,"Tension carriage RELEASE (blade change only, blade stopped)",24 V DC,1V3
+F-DO,1V3-Y1,"Tension carriage RELEASE (blade change only, blade in STO)",24 V DC,1V3
 AI,1S1,Blade tension pressure,4-20 mA,1S1
 AI,1S2,Tension carriage position,4-20 mA,1S2
 F-DI,1S3,Carriage over-travel / blade break (2 NC),2 x 24 V DC,1S3

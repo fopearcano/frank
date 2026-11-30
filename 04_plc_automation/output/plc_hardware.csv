@@ -1,0 +1,25 @@
+tag,item,spec,qty
+-KF1,Siemens S7-1200 F-CPU,"CPU 1215FC DC/DC/DC (14 DI, 10 DQ, 2 AI, 6 HSC, 2 PROFINET ports, Safety Advanced)",1
+-KF1,SM 1221 DI 16 x 24 V DC,slot 2,1
+-KF1,SM 1221 DI 16 x 24 V DC,slot 3,1
+-KF1,SM 1231 AI 4 x 13 bit (4-20 mA),slot 4,1
+-KF1,SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors),slot 5,1
+-KF1,SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors),slot 6,1
+-KF1,SM 1226 F-DQ 4 x 24 V DC (PM switching),slot 7,1
+-KF1,SM 1226 F-DQ 4 x 24 V DC (PM switching),slot 8,1
+-PF2,"HMI panel 7"" PROFINET (KTP700 Basic PN class)","alarms, blade table, settings",1
+-KF3,"PROFINET switch, unmanaged 4-port (CSM 1277 class)",,1
+-TA1,SINAMICS G120: CU240E-2 PN-F + PM240-2,"18.5 kW high-overload rating, integrated brake chopper + braking resistor, Safety Integrated STO/SS1 via PROFIsafe",1
+-TA2,SINAMICS G120: CU240E-2 PN-F + PM240-2,"1.5 kW, STO via PROFIsafe",1
+-BG10,Incremental encoder HTL 24 V,"1024 ppr A/B, on the idler sprocket shaft",1
+-BG11,Laser distance sensor 4-20 mA,"0-250 mm above the conveyor, response <= 5 ms",1
+-BG12/-BG13,Inductive sensor PNP M18 + target disc,"60 targets per revolution, >= 1 kHz",2
+-BG1/-BG2,"Interlock with guard locking (power to unlock), 2 OSSD","EN ISO 14119 type 2/4, PL d, with escape release",2
+-BG3,Trip flap at the infeed lintel with 2 positive-opening switches,EN ISO 14119 / EN ISO 13856-2 practice (to add in CAD),1
+-BG5,"Position switch, nail drawer",,1
+-BF1,"Differential pressure switch, extraction duct",airflow OK,1
+-SF1..-SF4,"Emergency stop, 2 NC, positive opening",EN ISO 13850,4
+-SF10..-SF17,Push buttons / key selector / illuminated buttons,"infeed, outfeed stations",8
+-PF1,Stack light red / amber / green + buzzer,,1
+-KF2,"Interface relay, extraction unit",,1
+-GF1,24 V DC power supply 10 A (SITOP class),,1

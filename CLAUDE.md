@@ -59,7 +59,7 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
 | `01_sizing_calculations/` | Python sizing scripts: cutting power, torque, blade speed, tension, feed drive, cylinders. Output in `results/` |
 | `02_parametric_cad/` | build123d / CadQuery scripts exporting .STEP and .DXF |
 | `03_pneumatics/` | Pneumatic circuit (ISO 1219 diagram SVG/DXF/PNG), sizing, BOM, I/O list, safety functions |
-| `04_plc_automation/` | I/O list, safety logic, IEC 61131-3 Structured Text |
+| `04_plc_automation/` | S7-1200 F program (SCL), I/O list, control hardware, safety functions + PL verification, SCL test benches |
 | `05_bom_costing/` | Scripts generating the full BOM (.xlsx / .csv) with cost estimates |
 | `06_ce_documentation/` | Risk assessment, technical file, operator manual (in Italian) |
 
@@ -99,8 +99,8 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   1.8–3.9 bar (manual since D-17), dedicated 10 L reservoir behind a check valve, pressure
   transducer and carriage position sensor (blade break).
 - **D-10 Hold-down:** 4 PU rollers Ø150 (2 infeed, 2 outfeed), 8 x ISO 15552 Ø40/16 x 125,
-  3.9 bar operating (max 4.5 bar); rollers pre-positioned by the PLC from the infeed height
-  measurement.
+  3.9 bar operating (max 4.5 bar); rollers lowered / raised by the PLC from the pallet tracking
+  (D-21; the cylinders have no intermediate position).
 - **D-11 Air demand:** ≈ 0.24 m3/min FAD (hold-down 44, micro-mist 120, blow-off 50 NL/min).
 - **D-12 Bed height adjustment (owner-approved, from the reference machine):** blade fixed; the
   conveyor bed moves on 6 self-locking Tr 30x6 screw jacks (3 pairs, the middle pair next to the
@@ -118,7 +118,7 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   retracted at 165 mm pallets -> portal beams RHS 80x40x4 at Z 1399–1479, tunnel roof Z 1490;
   tension lever = 2 x 15 mm S355 plates 80 wide, pivot on top (pin Ø25), cylinder at the bottom;
   wheel housings = 3 mm press-brake wrapper + back plate + hinged door (interlocked).
-- **D-17 Blade-tension regulator (Phase 3, proposed, awaiting owner approval):** manual self-relieving precision regulator (set per
+- **D-17 Blade-tension regulator (Phase 3, approved by the owner 2026-11-30):** manual self-relieving precision regulator (set per
   blade from the HMI table) behind check valve + 10 L reservoir replaces the proportional regulator
   of D-09: tension held on power / supply loss without electronics (26 min hold time); the PLC
   monitors it (1S1 window per blade). Release for blade change by a dual-pressure 5/2 valve
@@ -129,6 +129,22 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   in Phase 5. Not Festo: MQL unit, blow-off nozzles, 1S2 transducer and 1S3 safety switch
   (electrical supplier). Reference series per tag in `pneumatic_circuit.REFS`; final part numbers
   from the Festo configurator.
+- **D-19 Control architecture (Phase 4):** S7-1200 F CPU 1215FC + 2 SM 1221 DI16, SM 1231 AI4,
+  2 SM 1226 F-DI, 2 SM 1226 F-DQ; PROFINET / PROFIsafe; 2 x SINAMICS G120 CU240E-2 PN-F (telegram
+  352 + 30; cutting PM240-2 18.5 kW HO with brake chopper, SS1 delay 10.8 s; feed 1.5 kW, STO);
+  valve terminal 0Z4 on PROFINET; HMI 7". OB30 10 ms runs the whole standard program.
+- **D-20 Guarding / safety functions (Phase 4):** SF-01 E-stop (4 stations, stop cat. 1), SF-02
+  wheel-housing doors interlocked, SF-03 guard locking (power to unlock) released 21 s after STO
+  (1.2 x worst-case run-down: SS1 10.8 s + motor brake 6.5 s from 22 m/s), SF-04 **new trip flap at
+  the infeed tunnel lintel** (crushing between pallet and lintel; >= 82 mm travel after switching;
+  to add in CAD), SF-05 blade break 1S3, SF-06 tension release 1V3 on an F-DQ only after STO +
+  21 s. PL_r d (SF-05 c), preliminary verification PL d for all (PFHd 0.5-2.2e-7, limited by the
+  drives' PL d). Unlock / release requests from the panel command a safe stop (STO) first.
+- **D-21 Pallet detection and tracking (Phase 4):** laser height sensor at X -1.10 m on the centre
+  line (presence > 30 mm with 150 mm gap bridging, height 100-165 mm check, length 0.70-1.30 m
+  check), conveyor encoder 1024 ppr x4 on the idler sprocket; the tracked leading edge drives the
+  entry feed and the hold-down rollers (lowered 80 mm past the axis, raised before the trailing
+  edge with feed x stroke-time anticipation).
 
 ## 3c. Pneumatics (Phase 3, see `03_pneumatics/output/pneumatics_report.md`, Dwg FR-PN-001)
 
@@ -146,6 +162,19 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   -> SS1); PSF-3 tension held during stopping (design measure); PSF-4 energy isolation 0Z1 / 1V6
   (lock-out).
 - Tags per ISO 1219-2 (`<circuit><A|V|S|Z><n>`), identical in the drawing, BOM and I/O list.
+
+## 3d. PLC automation and safety (Phase 4, see `04_plc_automation/output/plc_report.md`)
+
+- Program in `04_plc_automation/src/*.scl` (TIA external sources); all parameters in the generated
+  `DB_Params` (`plc_gen.py`), never typed in the SCL. Modes MANUAL / AUTO / BLADE CHANGE (key
+  selector); states 0 / 10 warning / 20 run-up / 30 run / 35 feed hold / 36-37 jam / 40 cycle stop /
+  50 blade stop / 90-91 fault.
+- The SCL is executed by `scl_sim.py` in Python benches: the feed load control reproduces Phase 1
+  (same dips / traction, capacity 243 / 206 / 135 pallets/h with the real gap ramps, x1.25:
+  >= 93); 10 sequence scenarios pass (auto cycle, E-stop, jam, slip, tension lost, blade change,
+  height fault, gap bridging, feed hold, manual jog).
+- I/O: 26 DI, 7 DQ, 3 AI, 3 HSC, 9 F-DI pairs, 5 F-DQ, 14 valve coils on PROFINET; 25 alarms.
+  Electrical tags IEC 81346-2 (-SF, -BG, -BF, -PF, -TA, -MA, -KF); pneumatic tags from Phase 3.
 
 ## 3b. Layout (Phase 2a, see `02_parametric_cad/output/layout_report.md`)
 
@@ -198,6 +227,12 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
     chosen supplier; tension-circuit leakage (0.5 NL/min) and hold-down stroke time (0.5 s) are
     ASSUMPTIONS to verify at commissioning; 1Z1 reservoir (10 L x 11 bar) under the simple pressure
     vessels Directive 2014/29/EU, supplied with its declaration.
+15. Phase 4: final PL verification in SISTEMA with manufacturer data (component values in
+    `frank_inputs.SAFETY_COMPONENTS` are typical); F-program to code in F-FBD; compile the SCL in
+    TIA Portal (only executed in `scl_sim`); G120 telegram 352 layout to confirm with the firmware;
+    CAD to add: infeed trip flap, encoder / wheel-target / height-sensor brackets.
+16. With cutting energy x1.25 the minimum blade speed is 85.8 % of the set value, close to the stall
+    threshold 85 %: lower `LOAD_CONTROL.jam_speed` to 0.80 if the cutting test confirms the energies.
 
 ## 5. Future developments (optional modules, foreseen by the manufacturer)
 
@@ -221,8 +256,9 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
       reviewed and approved by the owner 2026-11-29
 - [x] Phase 2 — parametric 3D CAD: 2a general layout approved 2026-11-29; 2b detailed make
       parts + DXF + cut lists approved 2026-11-30
-- [ ] Phase 3 — pneumatics: circuit, ISO 1219 diagram FR-PN-001, BOM, I/O list done (awaiting
-      owner review)
-- [ ] Phase 4 — PLC automation and safety logic
+- [x] Phase 3 — pneumatics: circuit, ISO 1219 diagram FR-PN-001, BOM, I/O list — approved by the
+      owner 2026-11-30 (D-17 approved, supplier choice delegated: D-18)
+- [ ] Phase 4 — PLC automation and safety logic: SCL program, I/O list, hardware, safety functions,
+      verification done (awaiting owner review)
 - [ ] Phase 5 — BOM and costing
 - [ ] Phase 6 — CE documentation (Italian)

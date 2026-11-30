@@ -1,0 +1,68 @@
+// FRANK - hold-down rollers 1-4 (2 guided cylinders each, 5/3 exhaust-centre valves 2V2-2V5).
+// Y1 = DOWN (press), Y2 = UP (hold raised). Without air (0V1 exhausted) both coils are off and the
+// rollers rest on the pallet / bed. Supervision with the UP sensors 2S1-2S4.
+FUNCTION_BLOCK "FB_HoldDown"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Ts : Real;
+      Auto : Bool;                        // rollers follow the pallet tracking
+      PalletUnder : Array[1..4] of Bool;  // from FB_PalletTracking
+      ManualDown : Bool;                  // manual mode: all rollers down
+      AirOn : Bool;                       // circuits 2-5 pressurised (0V1 switched)
+      SensorUp : Array[1..4] of Bool;     // 2S1-2S4
+      Reset : Bool;
+   END_VAR
+
+   VAR_OUTPUT
+      Down : Array[1..4] of Bool;         // 2V2-2V5 Y1
+      Up : Array[1..4] of Bool;           // 2V2-2V5 Y2
+      AllUp : Bool;
+      Fault : Bool;
+      FaultRoller : Int;
+   END_VAR
+
+   VAR
+      TMove : Array[1..4] of Real;
+      WantOld : Array[1..4] of Bool;
+   END_VAR
+
+   VAR_TEMP
+      k : Int;
+      want : Bool;
+   END_VAR
+
+BEGIN
+   IF #Reset THEN
+      #Fault := FALSE;
+      #FaultRoller := 0;
+   END_IF;
+   #AllUp := TRUE;
+   FOR #k := 1 TO 4 DO
+      IF #Auto THEN
+         #want := #PalletUnder[#k];
+      ELSE
+         #want := #ManualDown;
+      END_IF;
+      IF NOT #AirOn THEN
+         #Down[#k] := FALSE;
+         #Up[#k] := FALSE;
+         #TMove[#k] := 0.0;
+      ELSE
+         #Down[#k] := #want;
+         #Up[#k] := NOT #want;
+         IF #want <> #WantOld[#k] THEN
+            #TMove[#k] := 0.0;
+         ELSE
+            #TMove[#k] := #TMove[#k] + #Ts;
+         END_IF;
+         // a roller must leave / reach its UP position within 3 stroke times
+         IF #TMove[#k] > 3.0 * "DB_Params".Track.StrokeTime AND (#want = #SensorUp[#k]) THEN
+            #Fault := TRUE;
+            #FaultRoller := #k;
+         END_IF;
+      END_IF;
+      #WantOld[#k] := #want;
+      #AllUp := #AllUp AND #SensorUp[#k];
+   END_FOR;
+END_FUNCTION_BLOCK

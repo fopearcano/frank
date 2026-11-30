@@ -1,0 +1,202 @@
+// FRANK - feed load control (decision D-08), PLC port of the controller verified in Phase 1
+// (01_sizing_calculations/cutting_model.simulate_pass). Called every OB30 cycle (Ts).
+// The cutting-motor active power from the VFD is PT1-filtered; an integral law moves the feed
+// towards the power setpoint with rate limits; fixed entry feed for the first EntryLength of a
+// pass; load learning (severity c = P_cut / v^n -> sustainable feed) caps the feed across block
+// gaps; pre-stall guard on the filtered blade speed. Parameters: "DB_Params".FeedCtrl.
+FUNCTION_BLOCK "FB_FeedLoadControl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Ts : Real;              // [s] cycle time
+      Enable : Bool;          // automatic feeding (FALSE = feed stopped)
+      PassActive : Bool;      // a pallet is in the approach / cut zone
+      PassId : Int;           // id of that pallet: a new id starts a new pass (learning reset)
+      S : Real;               // [m] leading edge of that pallet past the blade (< 0 before the blade)
+      PMotor : Real;          // [W] cutting-motor active power from the VFD
+      BladeSpeed : Real;      // [m/s] actual blade speed
+      BladeSpeedSet : Real;   // [m/s] blade speed setpoint
+      Reset : Bool;           // acknowledge a jam
+   END_VAR
+
+   VAR_OUTPUT
+      FeedRef : Real;         // [m/s] feed speed reference
+      Guard : Bool;           // pre-stall guard active
+      Learnt : Bool;          // sustainable feed learnt in this pass
+      VSust : Real;           // [m/s] learnt sustainable feed
+      PFilt : Real;           // [W] filtered motor power
+      PIdle : Real;           // [W] idle power (auto-tare)
+      Overload : Bool;        // warning: feed held at minimum
+      Jam : Bool;             // jam / stall: feed stopped (latched until Reset)
+   END_VAR
+
+   VAR
+      V : Real;               // [m/s] feed reference (state)
+      PF : Real;              // [W] filtered motor power
+      VF : Real;              // [m/s] filtered feed
+      WF : Real;              // [m/s] filtered blade speed
+      TIn : Real;             // [s] time in the cut (learning gate)
+      VEst : Real;            // [m/s] learnt sustainable feed
+      HaveEst : Bool;
+      GuardSeen : Bool;
+      LastId : Int := -1;
+      SEntryEnd : Real;       // [m] end of the entry stretch (pass start or resume point)
+      TOver : Real;
+      TJam : Real;
+      TGap : Real;
+      WasEnabled : Bool;
+      Init : Bool;
+   END_VAR
+
+   VAR_TEMP
+      k : Real;
+      pSet : Real;
+      inCut : Bool;
+      pCutF : Real;
+      vCap : Real;
+      dv : Real;
+   END_VAR
+
+BEGIN
+   REGION Init
+      IF NOT #Init THEN
+         #PIdle := "DB_Params".FeedCtrl.PIdle;
+         #PF := #PIdle;
+         #WF := #BladeSpeedSet;
+         #Init := TRUE;
+      END_IF;
+   END_REGION
+
+   REGION Filters
+      // PT1 filters (Euler), as in the Phase 1 simulation
+      #k := MIN(IN1 := #Ts / "DB_Params".FeedCtrl.TauFilter, IN2 := 1.0);
+      #PF := #PF + (#PMotor - #PF) * #k;
+      #VF := #VF + (#V - #VF) * #k;
+      #WF := #WF + (#BladeSpeed - #WF) * #k;
+      #PFilt := #PF;
+      #pSet := "DB_Params".FeedCtrl.Setpoint * "DB_Params".Cut.Pn;
+   END_REGION
+
+   REGION Protection
+      // overload warning: feed held at minimum until the power is back under the setpoint
+      IF #PF > "DB_Params".FeedCtrl.OverloadLevel * "DB_Params".Cut.Pn THEN
+         #TOver := #TOver + #Ts;
+      ELSE
+         #TOver := 0.0;
+      END_IF;
+      IF #TOver >= "DB_Params".FeedCtrl.OverloadTime THEN
+         #Overload := TRUE;
+      ELSIF #PF < #pSet THEN
+         #Overload := FALSE;
+      END_IF;
+      // jam / stall (latched)
+      IF #PF > "DB_Params".FeedCtrl.JamLevel * "DB_Params".Cut.Pn THEN
+         #TJam := #TJam + #Ts;
+      ELSE
+         #TJam := 0.0;
+      END_IF;
+      IF #Enable AND (#TJam >= "DB_Params".FeedCtrl.JamTime
+         OR (#PassActive AND #BladeSpeed < "DB_Params".FeedCtrl.JamSpeed * #BladeSpeedSet)) THEN
+         #Jam := TRUE;
+      END_IF;
+      IF #Reset THEN
+         #Jam := FALSE;
+         #TJam := 0.0;
+      END_IF;
+   END_REGION
+
+   REGION Disabled
+      IF NOT #Enable OR #Jam THEN
+         #V := 0.0;
+         #FeedRef := 0.0;
+         #Guard := FALSE;
+         #WasEnabled := FALSE;
+         RETURN;
+      END_IF;
+   END_REGION
+
+   REGION PassStart
+      IF #PassActive AND #PassId <> #LastId THEN
+         // new pass: forget the learnt load, entry feed for EntryLength
+         #LastId := #PassId;
+         #HaveEst := FALSE;
+         #GuardSeen := FALSE;
+         #TIn := 0.0;
+         #SEntryEnd := "DB_Params".FeedCtrl.EntryLength;
+      ELSIF NOT #WasEnabled AND #PassActive AND #S > 0.0 THEN
+         // resume inside a cut (feed hold, jam): entry feed again from here
+         #HaveEst := FALSE;
+         #GuardSeen := FALSE;
+         #TIn := 0.0;
+         #SEntryEnd := #S + "DB_Params".FeedCtrl.EntryLength;
+         #V := "DB_Params".FeedCtrl.VEntry;
+      END_IF;
+      #WasEnabled := TRUE;
+   END_REGION
+
+   IF NOT #PassActive THEN
+      REGION Gap
+         // gap between pallets: transport at maximum feed; tare the idle power
+         #V := #V + LIMIT(MN := -"DB_Params".FeedCtrl.ADec * #Ts,
+                          IN := "DB_Params".FeedCtrl.VMax - #V,
+                          MX := "DB_Params".FeedCtrl.AAcc * #Ts);
+         #Guard := FALSE;
+         #TGap := #TGap + #Ts;
+         IF #TGap > 1.0 AND #BladeSpeed > (1.0 - "DB_Params".Cut.SpeedTol) * #BladeSpeedSet THEN
+            #PIdle := #PIdle + (#PF - #PIdle) * #Ts / "DB_Params".FeedCtrl.IdleTau;
+         END_IF;
+      END_REGION
+   ELSE
+      #TGap := 0.0;
+      REGION Learning
+         // in the cut (instantaneous power gate) with settled filters: severity c = P_cut,f / v_f^n
+         // gives the sustainable feed v = ((P_set - P_idle) / c)^(1/n), frozen across block gaps
+         #inCut := #PMotor - #PIdle > "DB_Params".FeedCtrl.LearnThreshold * (#pSet - #PIdle);
+         IF #inCut THEN
+            #TIn := #TIn + #Ts;
+         ELSE
+            #TIn := 0.0;
+         END_IF;
+         #pCutF := #PF - #PIdle;
+         IF #TIn >= "DB_Params".FeedCtrl.LearnSettle * "DB_Params".FeedCtrl.TauFilter
+            AND #pCutF > 0.0 AND #VF > 0.001 THEN
+            #VEst := ((#pSet - #PIdle) / (#pCutF / #VF ** "DB_Params".FeedCtrl.Exponent))
+                     ** (1.0 / "DB_Params".FeedCtrl.Exponent);
+            #HaveEst := TRUE;
+         END_IF;
+         #Learnt := #HaveEst;
+         #VSust := #VEst;
+      END_REGION
+
+      REGION Control
+         #Guard := #WF < (1.0 - "DB_Params".FeedCtrl.SpeedGuard) * #BladeSpeedSet;
+         IF #Guard THEN
+            #GuardSeen := TRUE;
+         END_IF;
+         IF #Guard OR #GuardSeen OR #S >= #SEntryEnd THEN
+            #vCap := "DB_Params".FeedCtrl.VMax;
+            IF #HaveEst THEN
+               #vCap := MIN(IN1 := "DB_Params".FeedCtrl.VMax, IN2 := "DB_Params".FeedCtrl.MemoryFactor * #VEst);
+            END_IF;
+            IF #Guard THEN
+               #dv := -"DB_Params".FeedCtrl.ADec * #Ts;
+            ELSE
+               #dv := "DB_Params".FeedCtrl.Ki * (#pSet - #PF) / #pSet * #Ts;
+            END_IF;
+            #dv := LIMIT(MN := -"DB_Params".FeedCtrl.ADec * #Ts, IN := #dv, MX := "DB_Params".FeedCtrl.AAcc * #Ts);
+            #V := MIN(IN1 := MAX(IN1 := #V + #dv, IN2 := "DB_Params".FeedCtrl.VMin),
+                      IN2 := MAX(IN1 := #vCap, IN2 := "DB_Params".FeedCtrl.VMin));
+            IF #Overload THEN
+               #V := "DB_Params".FeedCtrl.VMin;
+            END_IF;
+         ELSE
+            // approach and entry stretch: entry feed (deceleration / acceleration limited)
+            #V := #V + LIMIT(MN := -"DB_Params".FeedCtrl.ADec * #Ts,
+                             IN := "DB_Params".FeedCtrl.VEntry - #V,
+                             MX := "DB_Params".FeedCtrl.AAcc * #Ts);
+         END_IF;
+      END_REGION
+   END_IF;
+
+   #FeedRef := #V;
+END_FUNCTION_BLOCK

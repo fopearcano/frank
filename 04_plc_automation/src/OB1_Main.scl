@@ -1,0 +1,7 @@
+// FRANK - main cycle: HMI alarm words. The machine control runs in OB30 (10 ms).
+ORGANIZATION_BLOCK "OB1_Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+   "FC_AlarmPack"();
+END_ORGANIZATION_BLOCK

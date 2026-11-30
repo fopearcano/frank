@@ -1,0 +1,209 @@
+// FRANK - pallet tracking on the feed conveyor.
+// A laser height sensor at X = SensorX (centre line) detects each pallet (height > PresenceHeight,
+// gaps shorter than GapBridge belong to the same pallet) and measures its height; the conveyor
+// encoder (HSC, idler sprocket) moves every tracked pallet. Positions X are relative to the blade
+// (X = 0, feed +X). Outputs: the pass at the blade for the feed control, the hold-down requests,
+// plausibility faults.
+TYPE "UDT_Pallet"
+VERSION : 0.1
+   STRUCT
+      Active : Bool;
+      Id : Int;
+      XLe : Real;      // [m] leading edge
+      XTe : Real;      // [m] trailing edge (valid when TeKnown)
+      TeKnown : Bool;
+      Height : Real;   // [m] max measured height
+      Done : Bool;     // pass completed (trailing edge past the blade)
+   END_STRUCT;
+END_TYPE
+
+FUNCTION_BLOCK "FB_PalletTracking"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      EncCount : DInt;        // HSC count of the conveyor encoder (x4)
+      Height : Real;          // [m] height sensor
+      FeedVel : Real;         // [m/s] actual feed speed (roller anticipation)
+      Clear : Bool;           // forget all pallets (manual clearing of the conveyor)
+      Reset : Bool;           // acknowledge plausibility faults
+   END_VAR
+
+   VAR_OUTPUT
+      PassActive : Bool;      // the pallet at the blade is in the approach / cut zone
+      PassId : Int;
+      S : Real;               // [m] its leading edge past the blade
+      PassLength : Real;      // [m] its length (0 = not measured yet)
+      CutZoneClear : Bool;    // nothing in the blade (cycle stop)
+      Under : Array[1..4] of Bool;   // hold-down roller k must press
+      PassesDone : DInt;
+      LastHeight : Real;      // [m] last measured pallet
+      LastLength : Real;      // [m]
+      HeightFault : Bool;
+      LengthFault : Bool;
+      Overflow : Bool;
+   END_VAR
+
+   VAR
+      Slot : Array[0..5] of "UDT_Pallet";
+      LastCount : DInt;
+      Init : Bool;
+      Open : Int := -1;       // slot of the pallet passing the sensor
+      ClearDist : Real;       // [m] travel since the sensor became clear
+      NextId : Int := 1;
+   END_VAR
+
+   VAR_TEMP
+      i : Int;
+      k : Int;
+      dx : Real;
+      best : Int;
+      len : Real;
+      present : Bool;
+      under : Bool;
+   END_VAR
+
+BEGIN
+   REGION Init
+      IF NOT #Init OR #Clear THEN
+         #LastCount := #EncCount;
+         FOR #i := 0 TO 5 DO
+            #Slot[#i].Active := FALSE;
+         END_FOR;
+         #Open := -1;
+         #ClearDist := 0.0;
+         #Init := TRUE;
+      END_IF;
+      IF #Reset THEN
+         #HeightFault := FALSE;
+         #LengthFault := FALSE;
+         #Overflow := FALSE;
+      END_IF;
+   END_REGION
+
+   REGION Move
+      #dx := DINT_TO_REAL(#EncCount - #LastCount) * "DB_Params".Track.MetrePerCount;
+      #LastCount := #EncCount;
+      FOR #i := 0 TO 5 DO
+         IF #Slot[#i].Active THEN
+            #Slot[#i].XLe := #Slot[#i].XLe + #dx;
+            IF #Slot[#i].TeKnown THEN
+               #Slot[#i].XTe := #Slot[#i].XTe + #dx;
+               IF NOT #Slot[#i].Done AND #Slot[#i].XTe > 0.0 THEN
+                  #Slot[#i].Done := TRUE;
+                  #PassesDone := #PassesDone + 1;
+               END_IF;
+               IF #Slot[#i].XTe > "DB_Params".Track.ExitX THEN
+                  #Slot[#i].Active := FALSE;
+               END_IF;
+            END_IF;
+         END_IF;
+      END_FOR;
+   END_REGION
+
+   REGION Detect
+      #present := #Height > "DB_Params".Track.PresenceHeight;
+      IF #present THEN
+         #ClearDist := 0.0;
+         IF #Open < 0 THEN
+            #k := -1;
+            FOR #i := 0 TO 5 DO
+               IF NOT #Slot[#i].Active AND #k < 0 THEN
+                  #k := #i;
+               END_IF;
+            END_FOR;
+            IF #k >= 0 THEN
+               #Slot[#k].Active := TRUE;
+               #Slot[#k].Id := #NextId;
+               #Slot[#k].XLe := "DB_Params".Track.SensorX;
+               #Slot[#k].XTe := 0.0;
+               #Slot[#k].TeKnown := FALSE;
+               #Slot[#k].Height := 0.0;
+               #Slot[#k].Done := FALSE;
+               #Open := #k;
+               #NextId := #NextId MOD 30000 + 1;
+            ELSE
+               #Overflow := TRUE;
+            END_IF;
+         END_IF;
+         IF #Open >= 0 THEN
+            #Slot[#Open].Height := MAX(IN1 := #Slot[#Open].Height, IN2 := #Height);
+         END_IF;
+      ELSIF #Open >= 0 THEN
+         #ClearDist := #ClearDist + #dx;
+         IF #ClearDist >= "DB_Params".Track.GapBridge THEN
+            // trailing edge = where the sensor became clear
+            #Slot[#Open].XTe := "DB_Params".Track.SensorX + #ClearDist;
+            #Slot[#Open].TeKnown := TRUE;
+            #len := #Slot[#Open].XLe - #Slot[#Open].XTe;
+            #LastLength := #len;
+            #LastHeight := #Slot[#Open].Height;
+            IF #LastHeight < "DB_Params".Track.HeightMin OR #LastHeight > "DB_Params".Track.HeightMax THEN
+               #HeightFault := TRUE;
+            END_IF;
+            IF #len < "DB_Params".Track.LengthMin OR #len > "DB_Params".Track.LengthMax THEN
+               #LengthFault := TRUE;
+            END_IF;
+            #Open := -1;
+         END_IF;
+      END_IF;
+   END_REGION
+
+   REGION Pass
+      // pass at the blade = the not-completed pallet furthest along the feed
+      #best := -1;
+      FOR #i := 0 TO 5 DO
+         IF #Slot[#i].Active AND NOT #Slot[#i].Done THEN
+            IF #best < 0 THEN
+               #best := #i;
+            ELSIF #Slot[#i].XLe > #Slot[#best].XLe THEN
+               #best := #i;
+            END_IF;
+         END_IF;
+      END_FOR;
+      IF #best >= 0 THEN
+         #S := #Slot[#best].XLe;
+         #PassId := #Slot[#best].Id;
+         #PassActive := #S >= -"DB_Params".Track.ApproachDist;
+         IF #Slot[#best].TeKnown THEN
+            #PassLength := #Slot[#best].XLe - #Slot[#best].XTe;
+         ELSE
+            #PassLength := 0.0;
+         END_IF;
+      ELSE
+         #S := -10.0;
+         #PassId := 0;
+         #PassActive := FALSE;
+         #PassLength := 0.0;
+      END_IF;
+      #CutZoneClear := TRUE;
+      FOR #i := 0 TO 5 DO
+         IF #Slot[#i].Active THEN
+            IF (NOT #Slot[#i].Done AND #Slot[#i].XLe >= -"DB_Params".Track.StopMargin)
+               OR (#Slot[#i].Done AND #Slot[#i].XTe < "DB_Params".Track.CycleStopClearance) THEN
+               #CutZoneClear := FALSE;
+            END_IF;
+         END_IF;
+      END_FOR;
+   END_REGION
+
+   REGION HoldDown
+      // roller k presses while a pallet is under it; it rises before the trailing edge arrives
+      // (anticipation = feed speed x stroke time)
+      FOR #k := 1 TO 4 DO
+         #under := FALSE;
+         FOR #i := 0 TO 5 DO
+            IF #Slot[#i].Active THEN
+               IF #Slot[#i].XLe >= "DB_Params".Track.RollerX[#k] + "DB_Params".Track.RollerOn THEN
+                  IF NOT #Slot[#i].TeKnown THEN
+                     #under := TRUE;
+                  ELSIF #Slot[#i].XTe < "DB_Params".Track.RollerX[#k] - "DB_Params".Track.RollerOff
+                        - MAX(IN1 := #FeedVel, IN2 := 0.0) * "DB_Params".Track.StrokeTime THEN
+                     #under := TRUE;
+                  END_IF;
+               END_IF;
+            END_IF;
+         END_FOR;
+         #Under[#k] := #under;
+      END_FOR;
+   END_REGION
+END_FUNCTION_BLOCK

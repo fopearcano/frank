@@ -1,0 +1,69 @@
+// FRANK - blade tension monitoring and release request (D-09, D-17).
+// The tension is set by hand on the precision regulator 1V2 (table on the HMI). The PLC checks
+// pressure 1S1 and carriage position 1S2 against the window of the blade selected on the HMI.
+// RELEASE (1V3) is only a request: the F-program switches 1V3 through an F-DQ only with the
+// cutting drive in STO after the worst-case run-down time.
+FUNCTION_BLOCK "FB_BladeTension"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Ts : Real;
+      BladeType : Int;        // 0 = first blade of the table, 1 = second (DB_Params.Tension)
+      Pressure : Real;        // [bar] 1S1
+      Carriage : Real;        // [mm] 1S2
+      BladeChange : Bool;     // blade-change mode, machine stopped
+      ReleaseBtn : Bool;      // HMI: release tension
+      TensionBtn : Bool;      // HMI: apply tension
+   END_VAR
+
+   VAR_OUTPUT
+      TensionOK : Bool;
+      ReleaseReq : Bool;      // request to the F-program (1V3)
+      PMin : Real;
+      PNom : Real;
+      PMax : Real;
+      PressureLow : Bool;
+      PressureHigh : Bool;
+      CarriageOut : Bool;
+      Released : Bool;        // carriage retracted
+   END_VAR
+
+   VAR
+      TOk : Real;
+      Rel : Bool;
+   END_VAR
+
+   VAR_TEMP
+      bt : Int;
+      inWin : Bool;
+   END_VAR
+
+BEGIN
+   #bt := LIMIT(MN := 0, IN := #BladeType, MX := 1);
+   #PMin := "DB_Params".Tension.PMin[#bt];
+   #PNom := "DB_Params".Tension.PNom[#bt];
+   #PMax := "DB_Params".Tension.PMax[#bt];
+
+   IF #BladeChange AND #ReleaseBtn THEN
+      #Rel := TRUE;
+   END_IF;
+   IF #TensionBtn OR NOT #BladeChange THEN
+      #Rel := FALSE;
+   END_IF;
+   #ReleaseReq := #Rel;
+
+   #inWin := #Pressure >= #PMin AND #Pressure <= #PMax
+             AND #Carriage >= "DB_Params".Tension.CarMin AND #Carriage <= "DB_Params".Tension.CarMax
+             AND NOT #Rel;
+   IF #inWin THEN
+      #TOk := MIN(IN1 := #TOk + #Ts, IN2 := "DB_Params".Tension.Settle);
+   ELSE
+      #TOk := 0.0;
+   END_IF;
+   #TensionOK := #TOk >= "DB_Params".Tension.Settle;
+
+   #PressureLow := NOT #Rel AND #Pressure < #PMin;
+   #PressureHigh := #Pressure > #PMax;
+   #CarriageOut := NOT #Rel AND (#Carriage < "DB_Params".Tension.CarMin OR #Carriage > "DB_Params".Tension.CarMax);
+   #Released := #Carriage <= "DB_Params".Tension.CarRelease;
+END_FUNCTION_BLOCK

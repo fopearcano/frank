@@ -215,7 +215,9 @@ def components(sz: dict) -> list[Component]:
                   f"{sz['f_release']/1e3:.1f} kN for blade change"),
         Component("1V3", 1, "valve_52_dual", "Solenoid valve 5/2 monostable, dual-pressure supply (ports 3/5)",
                   "24 V DC, de-energised = TENSION (fail-safe), energised = RELEASE; manual override "
-                  "locked", 1, "G1/4", io="DO", notes="stand-alone (not on the valve terminal)"),
+                  "locked", 1, "G1/4", io="F-DO (PM switching, SF-06)",
+                  notes="stand-alone (not on the valve terminal); switched by the F-program only with the "
+                        "cutting drive in STO for the worst-case run-down time"),
         Component("1V5", 1, "flow_control", "One-way flow control, meter-out, rod side",
                   "limits carriage speed after a blade break", 1, "G1/4"),
         Component("1Z3", 1, "silencer", "Silencer", "G1/4", 1, "G1/4"),
@@ -280,7 +282,7 @@ def io_points(comps: list[Component]) -> list[IOPoint]:
         IOPoint("F-DO", "0V1-Y2", "Safety exhaust valve, channel 2", "24 V DC", "0V1"),
         IOPoint("DI", "0V1-S1", "Safety exhaust valve monitoring (switched)", "PNP", "0V1"),
         IOPoint("DI", "0S1", "Supply pressure OK", "PNP", "0S1"),
-        IOPoint("DO", "1V3-Y1", "Tension carriage RELEASE (blade change only, blade stopped)", "24 V DC", "1V3"),
+        IOPoint("F-DO", "1V3-Y1", "Tension carriage RELEASE (blade change only, blade in STO)", "24 V DC", "1V3"),
         IOPoint("AI", "1S1", "Blade tension pressure", "4-20 mA", "1S1"),
         IOPoint("AI", "1S2", "Tension carriage position", "4-20 mA", "1S2"),
         IOPoint("F-DI", "1S3", "Carriage over-travel / blade break (2 NC)", "2 x 24 V DC", "1S3"),
@@ -300,8 +302,8 @@ def io_points(comps: list[Component]) -> list[IOPoint]:
 
 SAFETY_FUNCTIONS = [
     ("PSF-1", "Safe exhaust of circuits 2-5 (hold-down, mist, blow-off, FD-01)",
-     "E-stop (after SS1 of the blade), unlocking of interlocked guards (tunnel inspection doors, wheel-"
-     "housing doors), maintenance mode, supply-low",
+     "E-stop (after SS1 of the blade), wheel-housing doors not closed and locked, blade break, valve "
+     "feedback fault (Phase 4: SF-01, SF-02, SF-05)",
      "0V1 redundant monitored safety valve, 2 x F-DO from the safety PLC, monitoring feedback",
      "PL d, Cat. 3 (valve Cat. 4 capable)"),
     ("PSF-2", "Blade tension monitoring and blade-break detection",

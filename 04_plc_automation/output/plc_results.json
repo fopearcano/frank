@@ -1,0 +1,120 @@
+{
+  "io_used": {
+    "DI": 26,
+    "DQ": 7,
+    "AI": 3,
+    "FDI": 9,
+    "FDQ": 5
+  },
+  "io_capacity": {
+    "DI": 42,
+    "DQ": 10,
+    "AI": 4,
+    "FDI": 16,
+    "FDQ": 8
+  },
+  "modules": [
+    "SM 1221 DI 16 x 24 V DC",
+    "SM 1221 DI 16 x 24 V DC",
+    "SM 1231 AI 4 x 13 bit (4-20 mA)",
+    "SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors)",
+    "SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors)",
+    "SM 1226 F-DQ 4 x 24 V DC (PM switching)",
+    "SM 1226 F-DQ 4 x 24 V DC (PM switching)"
+  ],
+  "rundown": {
+    "t_ss1": 10.777777777777779,
+    "t_ramp_max": 9.777777777777779,
+    "t_brake": 6.51851851851852,
+    "t_worst": 17.296296296296298,
+    "t_unlock": 21.0,
+    "omega_motor_max": 183.33333333333337,
+    "flap_response": 0.1,
+    "flap_stop_distance": 0.040927624872579005,
+    "flap_overtravel_min": 0.08185524974515801
+  },
+  "safety": [
+    {
+      "id": "SF-01",
+      "plr": "d",
+      "pl": "d",
+      "pfh": 2.2229674782635892e-07,
+      "ok": true
+    },
+    {
+      "id": "SF-02",
+      "plr": "d",
+      "pl": "d",
+      "pfh": 2.2228122349408895e-07,
+      "ok": true
+    },
+    {
+      "id": "SF-03",
+      "plr": "d",
+      "pl": "d",
+      "pfh": 1.1214123272033527e-07,
+      "ok": true
+    },
+    {
+      "id": "SF-04",
+      "plr": "d",
+      "pl": "d",
+      "pfh": 1.6214744245324327e-07,
+      "ok": true
+    },
+    {
+      "id": "SF-05",
+      "plr": "c",
+      "pl": "d",
+      "pfh": 1.640010477262776e-07,
+      "ok": true
+    },
+    {
+      "id": "SF-06",
+      "plr": "d",
+      "pl": "d",
+      "pfh": 5.3e-08,
+      "ok": true
+    }
+  ],
+  "feed_capacity": {
+    "DLC-A@x1": {
+      "ref": 251.1,
+      "plc": 243.5
+    },
+    "DLC-B@x1": {
+      "ref": 215.1,
+      "plc": 205.7
+    },
+    "DLC-C@x1": {
+      "ref": 141.4,
+      "plc": 135.5
+    },
+    "DLC-A@x1.25": {
+      "ref": 248.6,
+      "plc": 241.1
+    },
+    "DLC-B@x1.25": {
+      "ref": 182.3,
+      "plc": 172.6
+    },
+    "DLC-C@x1.25": {
+      "ref": 96.8,
+      "plc": 93.0
+    }
+  },
+  "feed_all_ok_nominal": true,
+  "sequence_tests": {
+    "passed": 10,
+    "total": 10
+  },
+  "tags_unused": [
+    "IW_Cut_MELD",
+    "IW_Feed_MELD",
+    "I_5S6",
+    "I_5S7",
+    "I_5S8"
+  ],
+  "n_alarms": 26,
+  "n_params": 81
+}

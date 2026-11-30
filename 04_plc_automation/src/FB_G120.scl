@@ -1,0 +1,70 @@
+// FRANK - SINAMICS G120 (CU240E-2 PN-F) on PROFINET, SIEMENS telegram 352
+// (PLC -> drive: STW1, NSOLL_A, 4 PCS7 words; drive -> PLC: ZSW1, NIST_A_GLATT, IAIST_GLATT,
+// MIST_GLATT, PIST_GLATT, fault word). Scaling 16#4000 = 100 % of p2000 / p2002 / p2003 / p2004.
+// Safety functions (STO / SS1) are commanded by the F-program over PROFIsafe, not here.
+// Telegram layout to be confirmed against the CU240E-2 list manual of the firmware used.
+FUNCTION_BLOCK "FB_G120"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      On : Bool;              // ON / OFF1 (ramp stop)
+      QuickStop : Bool;       // OFF3 (fast-stop ramp)
+      Coast : Bool;           // OFF2 (pulses off)
+      Ack : Bool;             // fault acknowledge (edge)
+      SpeedRef : Real;        // [rpm] motor speed setpoint (sign = direction)
+      ZSW1 : Word;
+      NIST : Int;
+      IAIST : Int;
+      MIST : Int;
+      PIST : Int;
+      RefSpeed : Real;        // [rpm] p2000
+      RefCurrent : Real;      // [A] p2002
+      RefTorque : Real;       // [Nm] p2003
+      RefPower : Real;        // [W] p2004
+   END_VAR
+
+   VAR_OUTPUT
+      STW1 : Word;
+      NSOLL : Int;
+      Ready : Bool;
+      Running : Bool;
+      Fault : Bool;
+      Warning : Bool;
+      Speed : Real;           // [rpm]
+      Current : Real;         // [A]
+      Torque : Real;          // [Nm]
+      Power : Real;           // [W]
+   END_VAR
+
+   VAR_TEMP
+      w : Word;
+      r : Real;
+   END_VAR
+
+BEGIN
+   #w := 16#047E;                          // OFF1, no OFF2/OFF3, enable operation, ramps, control by PLC
+   IF #On AND NOT #QuickStop AND NOT #Coast THEN
+      #w := #w OR 16#0001;                 // ON
+   END_IF;
+   IF #QuickStop THEN
+      #w := #w AND 16#FFFB;                // bit 2 = 0: OFF3
+   END_IF;
+   IF #Coast THEN
+      #w := #w AND 16#FFFD;                // bit 1 = 0: OFF2
+   END_IF;
+   IF #Ack THEN
+      #w := #w OR 16#0080;                 // bit 7: acknowledge
+   END_IF;
+   #STW1 := #w;
+   #r := LIMIT(MN := -32767.0, IN := #SpeedRef / #RefSpeed * 16384.0, MX := 32767.0);
+   #NSOLL := REAL_TO_INT(#r);
+
+   #Ready := #ZSW1.%X1;
+   #Running := #ZSW1.%X2;
+   #Fault := #ZSW1.%X3;
+   #Warning := #ZSW1.%X7;
+   #Speed := INT_TO_REAL(#NIST) / 16384.0 * #RefSpeed;
+   #Current := INT_TO_REAL(#IAIST) / 16384.0 * #RefCurrent;
+   #Torque := INT_TO_REAL(#MIST) / 16384.0 * #RefTorque;
+   #Power := INT_TO_REAL(#PIST) / 16384.0 * #RefPower;
+END_FUNCTION_BLOCK

@@ -1,0 +1,46 @@
+// FRANK - interface to the HMI panel (KTP700 Basic class). Commands are momentary buttons.
+DATA_BLOCK "DB_HMI"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      Cmd : Struct
+         ReleaseTension : Bool;   // blade-change mode
+         ApplyTension : Bool;
+         RollersDown : Bool;      // manual mode
+         RollersUp : Bool;
+         MistTest : Bool;
+         BlowTest : Bool;
+         CycleStop : Bool;        // finish the pass in the blade, then stop
+         Ack : Bool;
+         UnlockDoors : Bool;
+         ClearTracking : Bool;    // conveyor cleared by hand (stopped)
+      END_STRUCT;
+      Set : Struct
+         BladeType : Int;         // 0 / 1 = row of "DB_Params".Tension (blade table on the HMI)
+         BladeSpeed : Real;       // [m/s] 0 = nominal
+      END_STRUCT;
+      Sts : Struct
+         State : Int;
+         Mode : Int;
+         StartPermit : Bool;
+         FeedSpeed : Real;        // [m/min]
+         CutPower : Real;         // [kW]
+         CutLoad : Real;          // [% P_n] filtered
+         BladeSpeed : Real;       // [m/s]
+         Slip : Real;             // [%]
+         TensionP : Real;         // [bar]
+         TensionPMin : Real;
+         TensionPNom : Real;
+         TensionPMax : Real;
+         TensionOK : Bool;
+         Carriage : Real;         // [mm]
+         PalletHeight : Real;     // [mm] last pallet
+         PalletLength : Real;     // [mm]
+         PassesDone : DInt;
+      END_STRUCT;
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK

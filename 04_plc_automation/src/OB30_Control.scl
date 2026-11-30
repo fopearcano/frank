@@ -1,0 +1,18 @@
+// FRANK - cyclic interrupt OB (set the cycle time to "DB_Params".Aut.PlcCycle = 10 ms in the OB
+// properties). Runs the complete standard machine control.
+ORGANIZATION_BLOCK "OB30_Control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+   "iMachine"(Ts := "DB_Params".Aut.PlcCycle);
+END_ORGANIZATION_BLOCK
+
+DATA_BLOCK "iMachine"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"FB_Machine"
+
+BEGIN
+
+END_DATA_BLOCK

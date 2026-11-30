@@ -1,0 +1,73 @@
+// FRANK - wheel speeds and band-slip / band-break detection.
+// One inductive sensor per wheel (WheelPpr targets per revolution) on HSC inputs; speeds are
+// averaged over Window. Slip = (vA - vB) / vA (A = drive wheel, B = idler wheel).
+FUNCTION_BLOCK "FB_WheelSpeed"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Ts : Real;
+      CountA : DInt;          // HSC drive wheel
+      CountB : DInt;          // HSC idler wheel
+      BladeSpeedSet : Real;   // [m/s]
+      Active : Bool;          // cutting drive running
+      Reset : Bool;
+   END_VAR
+
+   VAR_OUTPUT
+      SpeedA : Real;          // [m/s] band speed on the drive wheel
+      SpeedB : Real;          // [m/s] band speed on the idler wheel
+      Slip : Real;
+      SlipFault : Bool;       // latched
+   END_VAR
+
+   VAR
+      BufA : Array[0..63] of DInt;
+      BufB : Array[0..63] of DInt;
+      Idx : Int;
+      TSlip : Real;
+      Init : Bool;
+   END_VAR
+
+   VAR_TEMP
+      i : Int;
+      n : Int;
+      old : Int;
+      win : Real;
+      circ : Real;
+   END_VAR
+
+BEGIN
+   IF NOT #Init THEN
+      FOR #i := 0 TO 63 DO
+         #BufA[#i] := #CountA;
+         #BufB[#i] := #CountB;
+      END_FOR;
+      #Init := TRUE;
+   END_IF;
+   #n := LIMIT(MN := 1, IN := REAL_TO_INT("DB_Params".Wheels.Window / #Ts), MX := 63);
+   #Idx := (#Idx + 1) MOD 64;
+   #BufA[#Idx] := #CountA;
+   #BufB[#Idx] := #CountB;
+   #old := (#Idx - #n + 64) MOD 64;
+   #win := INT_TO_REAL(#n) * #Ts;
+   #circ := 3.14159265 * "DB_Params".Cut.WheelDiameter;
+   #SpeedA := DINT_TO_REAL(#BufA[#Idx] - #BufA[#old]) / "DB_Params".Wheels.Ppr * #circ / #win;
+   #SpeedB := DINT_TO_REAL(#BufB[#Idx] - #BufB[#old]) / "DB_Params".Wheels.Ppr * #circ / #win;
+
+   IF #Active AND #SpeedA > "DB_Params".Wheels.SlipMinSpeed * #BladeSpeedSet THEN
+      #Slip := (#SpeedA - #SpeedB) / #SpeedA;
+   ELSE
+      #Slip := 0.0;
+   END_IF;
+   IF ABS(#Slip) > "DB_Params".Wheels.SlipLimit THEN
+      #TSlip := #TSlip + #Ts;
+   ELSE
+      #TSlip := 0.0;
+   END_IF;
+   IF #TSlip >= "DB_Params".Wheels.SlipDelay THEN
+      #SlipFault := TRUE;
+   END_IF;
+   IF #Reset AND #TSlip = 0.0 THEN
+      #SlipFault := FALSE;
+   END_IF;
+END_FUNCTION_BLOCK

@@ -1,0 +1,101 @@
+// FRANK - FD-01 pneumatic turnover flipper ("book" type, 2 pages) - FUTURE DEVELOPMENT.
+// Provision only: the block is called by FB_Machine but stays inactive while
+// "DB_Params".Options.FD01 = FALSE. Spare I/O: 5S1-5S5 (5S6-5S8 spare), 5V1/5V2 (two 5/3 valves),
+// safety input 5S9 (flipping-zone protective device, F-program -> "DB_SafetyIf".Sts.FD01ZoneOK).
+// Sequence (preliminary, to be confirmed with the FD-01 design): frame on page A -> page B up ->
+// page A up (frame transfers onto B) -> page A home -> page B home (frame delivered flipped).
+FUNCTION_BLOCK "FB_FD01Flipper"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Ts : Real;
+      Enable : Bool;          // FD-01 installed
+      Auto : Bool;
+      FrameIn : Bool;         // 5S1 frame on page A
+      AHome : Bool;           // 5S2
+      AUp : Bool;             // 5S3
+      BHome : Bool;           // 5S4
+      BUp : Bool;             // 5S5
+      ZoneSafe : Bool;        // flipping zone clear (F-program)
+      Reset : Bool;
+   END_VAR
+
+   VAR_OUTPUT
+      AFlip : Bool;           // 5V1 Y1
+      AReturn : Bool;         // 5V1 Y2
+      BFlip : Bool;           // 5V2 Y1
+      BReturn : Bool;         // 5V2 Y2
+      Busy : Bool;
+      Fault : Bool;
+   END_VAR
+
+   VAR
+      Step : Int;
+      StepOld : Int;
+      T : Real;
+   END_VAR
+
+BEGIN
+   #AFlip := FALSE;
+   #AReturn := FALSE;
+   #BFlip := FALSE;
+   #BReturn := FALSE;
+   IF NOT #Enable THEN
+      #Step := 0;
+      #Fault := FALSE;
+      #Busy := FALSE;
+      RETURN;
+   END_IF;
+   IF #Reset THEN
+      #Fault := FALSE;
+   END_IF;
+   IF NOT #ZoneSafe OR #Fault THEN
+      RETURN;                 // valves in exhaust centre: pages stop
+   END_IF;
+   IF #Step <> #StepOld THEN
+      #T := 0.0;
+   ELSE
+      #T := #T + #Ts;
+   END_IF;
+   #StepOld := #Step;
+   CASE #Step OF
+      0:
+         #AReturn := TRUE;
+         #BReturn := TRUE;
+         IF #Auto AND #FrameIn AND #AHome AND #BHome AND #T >= 1.0 THEN
+            #Step := 10;
+         END_IF;
+      10:
+         #BFlip := TRUE;
+         IF #BUp THEN
+            #Step := 20;
+         END_IF;
+      20:
+         #BFlip := TRUE;
+         #AFlip := TRUE;
+         IF #AUp THEN
+            #Step := 30;
+         END_IF;
+      30:
+         #BFlip := TRUE;
+         #AReturn := TRUE;
+         IF #AHome THEN
+            #Step := 40;
+         END_IF;
+      40:
+         #BReturn := TRUE;
+         IF #BHome THEN
+            #Step := 50;
+         END_IF;
+      50:
+         #AReturn := TRUE;
+         #BReturn := TRUE;
+         IF NOT #FrameIn THEN
+            #Step := 0;
+         END_IF;
+   END_CASE;
+   IF #Step > 0 AND #Step < 50 AND #T > 5.0 THEN
+      #Fault := TRUE;
+   END_IF;
+   #Busy := #Step > 0;
+END_FUNCTION_BLOCK

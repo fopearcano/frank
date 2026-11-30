@@ -44,7 +44,7 @@ Single pneumatic supplier **Festo** (choice delegated by the owner): the FENG gu
 
 | ID | Function | Trigger | Realisation | Target |
 |---|---|---|---|---|
-| PSF-1 | Safe exhaust of circuits 2-5 (hold-down, mist, blow-off, FD-01) | E-stop (after SS1 of the blade), unlocking of interlocked guards (tunnel inspection doors, wheel-housing doors), maintenance mode, supply-low | 0V1 redundant monitored safety valve, 2 x F-DO from the safety PLC, monitoring feedback | PL d, Cat. 3 (valve Cat. 4 capable) |
+| PSF-1 | Safe exhaust of circuits 2-5 (hold-down, mist, blow-off, FD-01) | E-stop (after SS1 of the blade), wheel-housing doors not closed and locked, blade break, valve feedback fault (Phase 4: SF-01, SF-02, SF-05) | 0V1 redundant monitored safety valve, 2 x F-DO from the safety PLC, monitoring feedback | PL d, Cat. 3 (valve Cat. 4 capable) |
 | PSF-2 | Blade tension monitoring and blade-break detection | tension pressure outside the window of the selected blade, carriage over-travel | 1S1 (AI), 1S2 (AI) in the standard PLC; 1S3 positive-opening switch on F-DI -> SS1 of the cutting drive + feed stop | PL c target (1S3 channel), to confirm in the risk assessment |
 | PSF-3 | Tension held during the stopping of the blade | any stop including power or supply failure | 1V1 check valve + 1Z1 reservoir + 1V2 manual self-relieving regulator (no electronics), 1V3 de-energised = TENSION | design measure (no PL), verified at commissioning |
 | PSF-4 | Energy isolation and dissipation (EN ISO 14118, EN ISO 4414) | maintenance, blade change, cleaning | 0Z1 lockable exhausting shut-off (whole machine), 1V6 lockable exhausting shut-off of the tension circuit incl. reservoir; hold-down rollers rest on the bed when exhausted | procedure in the operator manual (lock-out / tag-out) |
@@ -67,7 +67,7 @@ Single pneumatic supplier **Festo** (choice delegated by the owner): the FENG gu
 | Type | Count |
 |---|---|
 | DI | 15 |
-| DO | 15 |
+| DO | 14 |
 | AI | 2 |
 | F-DI | 2 |
-| F-DO | 2 |
+| F-DO | 3 |

@@ -1,0 +1,27 @@
+index,word,bit,name,cls,text
+0,0,0,EStop,Fault,Emergency stop pressed
+1,0,1,SafetyAck,Fault,Safety circuit not acknowledged - press RESET
+2,0,2,DoorOpen,Fault,Wheel-housing door open or not locked
+3,0,3,TripFlap,Fault,Infeed trip flap actuated
+4,0,4,BladeBreak,Fault,Blade break / tension carriage over-travel (1S3)
+5,0,5,AirLow,Fault,Compressed air supply low (0S1)
+6,0,6,ExhaustValve,Fault,Safety exhaust valve 0V1 not switched
+7,0,7,TensionWindow,Fault,Blade tension outside the window of the selected blade (1S1)
+8,0,8,CarriageRange,Fault,Tension carriage outside its working range (1S2)
+9,0,9,BandSlip,Fault,Band slip or blade stopped on the idler wheel
+10,0,10,CutDrive,Fault,Cutting drive fault
+11,0,11,FeedDrive,Fault,Feed drive fault
+12,0,12,Runup,Fault,Blade did not reach the set speed
+13,0,13,Extraction,Fault,Extraction airflow not confirmed or lost
+14,0,14,Jam,Fault,"Feed jam / blade stall - feed reversed, clear the pallet and press RESET"
+15,0,15,HoldDown,Fault,Hold-down roller does not move (2S1-2S4)
+16,1,0,PalletHeight,Fault,Pallet height outside the admissible range
+17,1,1,PalletLength,Fault,Pallet length implausible (stacked or overlapping pallets)
+18,1,2,Tracking,Fault,Too many pallets on the conveyor
+19,1,3,Drawer,Fault,Nail drawer not in place
+20,1,4,FD01,Fault,FD-01 turnover flipper fault
+21,1,5,Overload,Warning,Cutting motor overload - feed at minimum
+22,1,6,OilLow,Warning,MQL oil level low (3Z1)
+23,1,7,FeedHold,Warning,Feed hold from the outfeed station - press START to resume
+24,1,8,Released,Warning,Blade tension released (blade-change mode)
+25,1,9,TensionSet,Warning,Set the blade tension on 1V2 to the value shown for the selected blade

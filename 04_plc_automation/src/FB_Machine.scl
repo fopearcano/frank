@@ -1,0 +1,427 @@
+// FRANK - machine control (standard program), called every OB30 cycle with its instance DB
+// "iMachine". Modes (key selector): 0 MANUAL (jog, hold-down and blow/mist tests, blade off),
+// 1 AUTO, 2 BLADE CHANGE (tension release through the F-program).
+// States: 0 STOPPED, 10 START WARNING + extraction, 20 BLADE RUN-UP, 30 RUN, 35 FEED HOLD,
+// 36 JAM REVERSE, 37 JAM HOLD, 40 CYCLE STOP, 50 BLADE STOP, 90 FAULT STOP, 91 FAULT.
+// The safety functions (E-stop, guard locking, trip flap, blade break, STO/SS1, 0V1, 1V3) are in
+// the F-program; this block only reads their status from "DB_SafetyIf".
+FUNCTION_BLOCK "FB_Machine"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Ts : Real;              // [s] OB30 cycle
+   END_VAR
+
+   VAR
+      Cut : "FB_G120";
+      Feed : "FB_G120";
+      Track : "FB_PalletTracking";
+      Ctrl : "FB_FeedLoadControl";
+      Hold : "FB_HoldDown";
+      Tension : "FB_BladeTension";
+      Wheels : "FB_WheelSpeed";
+      FD01 : "FB_FD01Flipper";
+      State : Int;
+      StateOld : Int;
+      Mode : Int;
+      T : Real;               // [s] time in the current state
+      TExt : Real;            // [s] extraction run-on left
+      TBlow : Real;
+      TTens : Real;
+      TAir : Real;
+      QuickStop : Bool;
+      RollersManDown : Bool;
+      StartOld : Bool;
+      ResetOld : Bool;
+      HoldOld : Bool;
+      JamCount0 : DInt;
+      BladeSet : Real;        // [m/s]
+      FeedV : Real;           // [m/s] feed command
+   END_VAR
+
+   VAR_TEMP
+      startE : Bool;
+      resetE : Bool;
+      holdE : Bool;
+      safetyOK : Bool;
+      pTens : Real;
+      carriage : Real;
+      height : Real;
+      up : Array[1..4] of Bool;
+      stopFault : Bool;
+      holdFault : Bool;
+      quick : Bool;
+      permit : Bool;
+      bladeAct : Real;
+      feedAct : Real;
+      atSpeed : Bool;
+      cutOn : Bool;
+      feedOn : Bool;
+      ctrlEnable : Bool;
+      blading : Bool;
+   END_VAR
+
+   VAR CONSTANT
+      PI : Real := 3.14159265;
+      RAW_MAX : Real := 27648.0;   // S7 analogue nominal range (4-20 mA)
+   END_VAR
+
+BEGIN
+   REGION Inputs
+      #startE := "I_Start" AND NOT #StartOld;
+      #StartOld := "I_Start";
+      #resetE := ("I_Reset" OR "DB_HMI".Cmd.Ack) AND NOT #ResetOld;
+      #ResetOld := "I_Reset" OR "DB_HMI".Cmd.Ack;
+      #holdE := "I_FeedHold" AND NOT #HoldOld;
+      #HoldOld := "I_FeedHold";
+      IF "I_ModeAuto" THEN
+         #Mode := 1;
+      ELSIF "I_ModeBlade" THEN
+         #Mode := 2;
+      ELSE
+         #Mode := 0;
+      END_IF;
+      #safetyOK := "DB_SafetyIf".Sts.SafetyOK;
+      #pTens := LIMIT(MN := 0.0, IN := INT_TO_REAL("IW_1S1_Pressure"), MX := #RAW_MAX) / #RAW_MAX
+                * "DB_Params".AI.PressureSpan;
+      #carriage := LIMIT(MN := 0.0, IN := INT_TO_REAL("IW_1S2_Carriage"), MX := #RAW_MAX) / #RAW_MAX
+                   * "DB_Params".AI.CarriageSpan;
+      #height := LIMIT(MN := 0.0, IN := INT_TO_REAL("IW_Height"), MX := #RAW_MAX) / #RAW_MAX
+                 * "DB_Params".AI.HeightSpan;
+      #up[1] := "I_2S1_Up";
+      #up[2] := "I_2S2_Up";
+      #up[3] := "I_2S3_Up";
+      #up[4] := "I_2S4_Up";
+      // blade speed setpoint from the HMI, limited to the admissible range
+      #BladeSet := "DB_HMI".Set.BladeSpeed;
+      IF #BladeSet < "DB_Params".Cut.BladeSpeedMin OR #BladeSet > "DB_Params".Cut.BladeSpeedMax THEN
+         #BladeSet := "DB_Params".Cut.BladeSpeedNom;
+         "DB_HMI".Set.BladeSpeed := #BladeSet;
+      END_IF;
+      // actual values (drive blocks of the previous cycle)
+      #bladeAct := #Cut.Speed / "DB_Params".Cut.BeltRatio * #PI * "DB_Params".Cut.WheelDiameter / 60.0;
+      #feedAct := #Feed.Speed / "DB_Params".Feed.GearRatio * "DB_Params".Feed.ChainPerRev / 60.0;
+      #atSpeed := ABS(#bladeAct - #BladeSet) <= "DB_Params".Cut.SpeedTol * #BladeSet;
+   END_REGION
+
+   REGION Functions
+      #Wheels(Ts := #Ts,
+              CountA := "ID_WheelA",
+              CountB := "ID_WheelB",
+              BladeSpeedSet := #BladeSet,
+              Active := #Cut.Running,
+              Reset := #resetE);
+      #Track(EncCount := "ID_EncCount",
+             Height := #height,
+             FeedVel := #feedAct,
+             Clear := "DB_HMI".Cmd.ClearTracking AND #State = 0,
+             Reset := #resetE);
+      #Tension(Ts := #Ts,
+               BladeType := "DB_HMI".Set.BladeType,
+               Pressure := #pTens,
+               Carriage := #carriage,
+               BladeChange := #Mode = 2 AND #State = 0,
+               ReleaseBtn := "DB_HMI".Cmd.ReleaseTension,
+               TensionBtn := "DB_HMI".Cmd.ApplyTension);
+      "DB_SafetyIf".Req.ReleaseTension := #Tension.ReleaseReq;
+      "DB_SafetyIf".Req.UnlockDoors := ("I_UnlockReq" OR "DB_HMI".Cmd.UnlockDoors) AND #State = 0;
+   END_REGION
+
+   REGION Alarms
+      #blading := #State >= 20 AND #State <= 40;
+      "DB_Alarms".A.EStop := NOT "DB_SafetyIf".Sts.EStopOK;
+      "DB_Alarms".A.SafetyAck := "DB_SafetyIf".Sts.AckRequired;
+      "DB_Alarms".A.DoorOpen := NOT "DB_SafetyIf".Sts.DoorsLocked;
+      "DB_Alarms".A.TripFlap := NOT "DB_SafetyIf".Sts.TripFlapOK;
+      "DB_Alarms".A.BladeBreak := NOT "DB_SafetyIf".Sts.BladeBreakOK;
+      "DB_Alarms".A.ExhaustValve := "DB_SafetyIf".Sts.ValveFault;
+      "DB_Alarms".A.AirLow := NOT "I_0S1_AirOK";
+      "DB_Alarms".A.Drawer := NOT "I_DrawerIn";
+      "DB_Alarms".A.OilLow := "I_3Z1_OilLow";
+      "DB_Alarms".A.Overload := #Ctrl.Overload;
+      "DB_Alarms".A.Released := #Tension.ReleaseReq;
+      "DB_Alarms".A.TensionSet := #State = 0 AND NOT #Tension.TensionOK AND NOT #Tension.ReleaseReq;
+      "DB_Alarms".A.Jam := #State = 36 OR #State = 37;
+      "DB_Alarms".A.FeedHold := #State = 35;
+      // tension outside the window of the selected blade while the blade runs
+      IF #blading AND (#Tension.PressureLow OR #Tension.PressureHigh) THEN
+         #TTens := #TTens + #Ts;
+      ELSE
+         #TTens := 0.0;
+      END_IF;
+      IF #TTens >= "DB_Params".Tension.LostDelay THEN
+         "DB_Alarms".A.TensionWindow := TRUE;
+      ELSIF #resetE THEN
+         "DB_Alarms".A.TensionWindow := FALSE;
+      END_IF;
+      IF #blading AND #Tension.CarriageOut THEN
+         "DB_Alarms".A.CarriageRange := TRUE;
+      ELSIF #resetE THEN
+         "DB_Alarms".A.CarriageRange := FALSE;
+      END_IF;
+      // extraction airflow lost while the blade runs
+      IF #blading AND NOT "I_Airflow" THEN
+         #TAir := #TAir + #Ts;
+      ELSE
+         #TAir := 0.0;
+      END_IF;
+      IF #TAir >= "DB_Params".Aux.AirflowLostDelay
+         OR (#State = 10 AND #T >= "DB_Params".Aux.ExtractionTimeout) THEN
+         "DB_Alarms".A.Extraction := TRUE;
+      ELSIF #resetE THEN
+         "DB_Alarms".A.Extraction := FALSE;
+      END_IF;
+      IF #State = 20 AND #T >= "DB_Params".Cut.RunupTimeout THEN
+         "DB_Alarms".A.Runup := TRUE;
+      ELSIF #resetE THEN
+         "DB_Alarms".A.Runup := FALSE;
+      END_IF;
+      "DB_Alarms".A.BandSlip := #Wheels.SlipFault;
+      "DB_Alarms".A.CutDrive := #Cut.Fault;
+      "DB_Alarms".A.FeedDrive := #Feed.Fault;
+      "DB_Alarms".A.HoldDown := #Hold.Fault;
+      "DB_Alarms".A.PalletHeight := #Track.HeightFault;
+      "DB_Alarms".A.PalletLength := #Track.LengthFault;
+      "DB_Alarms".A.Tracking := #Track.Overflow;
+      "DB_Alarms".A.FD01 := #FD01.Fault;
+
+      #stopFault := NOT #safetyOK OR "DB_Alarms".A.AirLow OR "DB_Alarms".A.ExhaustValve
+                    OR "DB_Alarms".A.TensionWindow OR "DB_Alarms".A.CarriageRange OR "DB_Alarms".A.BandSlip
+                    OR "DB_Alarms".A.CutDrive OR "DB_Alarms".A.FeedDrive OR "DB_Alarms".A.Runup
+                    OR "DB_Alarms".A.Extraction OR "DB_Alarms".A.HoldDown OR "DB_Alarms".A.Drawer
+                    OR "DB_Alarms".A.FD01;
+      #holdFault := "DB_Alarms".A.PalletHeight OR "DB_Alarms".A.PalletLength OR "DB_Alarms".A.Tracking;
+      #quick := "DB_Alarms".A.BandSlip OR "DB_Alarms".A.TensionWindow OR "DB_Alarms".A.CarriageRange;
+      #permit := #safetyOK AND NOT #stopFault AND NOT #holdFault AND #Tension.TensionOK
+                 AND "I_Stop" AND NOT #Cut.Fault AND NOT #Feed.Fault;
+   END_REGION
+
+   REGION Sequence
+      CASE #State OF
+         0:  // STOPPED
+            IF #Mode = 1 AND #startE AND #permit THEN
+               #State := 10;
+            END_IF;
+         10: // START WARNING (horn) + extraction start
+            IF #T >= "DB_Params".Aux.HornTime AND "I_Airflow" THEN
+               #State := 20;
+            END_IF;
+         20: // BLADE RUN-UP
+            IF #atSpeed THEN
+               #State := 30;
+            END_IF;
+         30: // RUN
+            IF #Ctrl.Jam THEN
+               #JamCount0 := "ID_EncCount";
+               #State := 36;
+            ELSIF #holdE OR #holdFault THEN
+               #State := 35;
+            ELSIF "DB_HMI".Cmd.CycleStop THEN
+               #State := 40;
+            END_IF;
+         35: // FEED HOLD (blade running)
+            IF (#startE OR #holdE) AND NOT #holdFault THEN
+               #State := 30;
+            END_IF;
+         36: // JAM: reverse the feed by JamReverse
+            IF DINT_TO_REAL(#JamCount0 - "ID_EncCount") * "DB_Params".Track.MetrePerCount
+               >= "DB_Params".FeedCtrl.JamReverse OR #T >= 5.0 THEN
+               #State := 37;
+            END_IF;
+         37: // JAM HOLD: operator clears the pallet, RESET resumes with the entry feed
+            IF #resetE THEN
+               #State := 30;
+            END_IF;
+         40: // CYCLE STOP: finish the pass in the blade
+            IF #Track.CutZoneClear THEN
+               #State := 50;
+            END_IF;
+         50: // BLADE STOP (OFF1 ramp)
+            IF NOT #Cut.Running AND #bladeAct < 0.1 THEN
+               #State := 0;
+            END_IF;
+         90: // FAULT STOP
+            IF NOT #Cut.Running AND #bladeAct < 0.1 THEN
+               #State := 91;
+            END_IF;
+         91: // FAULT: wait for RESET with the cause removed
+            IF #resetE AND NOT #stopFault THEN
+               #State := 0;
+            END_IF;
+      ELSE
+         #State := 90;
+      END_CASE;
+      // stop requests valid in every running state
+      IF #State >= 10 AND #State <= 50 THEN
+         IF #stopFault THEN
+            #QuickStop := #quick;
+            #State := 90;
+         ELSIF (NOT "I_Stop" OR #Mode <> 1) AND #State <> 50 THEN
+            #State := 50;
+         END_IF;
+      END_IF;
+      IF #State <> #StateOld THEN
+         #T := 0.0;
+         IF #State <> 90 THEN
+            #QuickStop := FALSE;
+         END_IF;
+      ELSE
+         #T := #T + #Ts;
+      END_IF;
+      #StateOld := #State;
+   END_REGION
+
+   REGION CuttingDrive
+      #cutOn := #State >= 20 AND #State <= 40;
+      #Cut(On := #cutOn,
+           QuickStop := #State = 90 AND #QuickStop,
+           Coast := FALSE,
+           Ack := #resetE,
+           SpeedRef := #BladeSet / (#PI * "DB_Params".Cut.WheelDiameter) * 60.0 * "DB_Params".Cut.BeltRatio,
+           ZSW1 := "IW_Cut_ZSW1",
+           NIST := "IW_Cut_NIST",
+           IAIST := "IW_Cut_IAIST",
+           MIST := "IW_Cut_MIST",
+           PIST := "IW_Cut_PIST",
+           RefSpeed := "DB_Params".Cut.RefSpeed,
+           RefCurrent := "DB_Params".Cut.RefCurrent,
+           RefTorque := "DB_Params".Cut.RefTorque,
+           RefPower := "DB_Params".Cut.RefPower);
+      "QW_Cut_STW1" := #Cut.STW1;
+      "QW_Cut_NSOLL" := #Cut.NSOLL;
+   END_REGION
+
+   REGION FeedDrive
+      #ctrlEnable := #State = 30 OR #State = 40;
+      #Ctrl(Ts := #Ts,
+            Enable := #ctrlEnable,
+            PassActive := #Track.PassActive,
+            PassId := #Track.PassId,
+            S := #Track.S,
+            PMotor := #Cut.Power,
+            BladeSpeed := #bladeAct,
+            BladeSpeedSet := #BladeSet,
+            Reset := #resetE AND #State = 30);
+      #FeedV := 0.0;
+      IF #ctrlEnable THEN
+         #FeedV := #Ctrl.FeedRef;
+      ELSIF #State = 36 THEN
+         #FeedV := -"DB_Params".Feed.VJog;
+      ELSIF #State = 0 AND #Mode = 0 AND #safetyOK THEN
+         IF "I_JogFwd" AND NOT "I_JogRev" THEN
+            #FeedV := "DB_Params".Feed.VJog;
+         ELSIF "I_JogRev" AND NOT "I_JogFwd" THEN
+            #FeedV := -"DB_Params".Feed.VJog;
+         END_IF;
+      END_IF;
+      #feedOn := (#State >= 20 AND #State <= 40) OR #FeedV <> 0.0;
+      #Feed(On := #feedOn,
+            QuickStop := FALSE,
+            Coast := FALSE,
+            Ack := #resetE,
+            SpeedRef := #FeedV / "DB_Params".Feed.ChainPerRev * 60.0 * "DB_Params".Feed.GearRatio,
+            ZSW1 := "IW_Feed_ZSW1",
+            NIST := "IW_Feed_NIST",
+            IAIST := "IW_Feed_IAIST",
+            MIST := "IW_Feed_MIST",
+            PIST := "IW_Feed_PIST",
+            RefSpeed := "DB_Params".Feed.RefSpeed,
+            RefCurrent := "DB_Params".Feed.RefCurrent,
+            RefTorque := "DB_Params".Feed.RefTorque,
+            RefPower := "DB_Params".Feed.RefPower);
+      "QW_Feed_STW1" := #Feed.STW1;
+      "QW_Feed_NSOLL" := #Feed.NSOLL;
+   END_REGION
+
+   REGION HoldDown
+      IF #Mode = 0 AND #State = 0 THEN
+         IF "DB_HMI".Cmd.RollersDown THEN
+            #RollersManDown := TRUE;
+         ELSIF "DB_HMI".Cmd.RollersUp THEN
+            #RollersManDown := FALSE;
+         END_IF;
+      ELSE
+         #RollersManDown := FALSE;
+      END_IF;
+      #Hold(Ts := #Ts,
+            Auto := #Mode = 1 OR #State <> 0,
+            PalletUnder := #Track.Under,
+            ManualDown := #RollersManDown,
+            AirOn := "I_0V1_Mon",
+            SensorUp := #up,
+            Reset := #resetE);
+      "Q_2V2_Y1" := #Hold.Down[1];
+      "Q_2V2_Y2" := #Hold.Up[1];
+      "Q_2V3_Y1" := #Hold.Down[2];
+      "Q_2V3_Y2" := #Hold.Up[2];
+      "Q_2V4_Y1" := #Hold.Down[3];
+      "Q_2V4_Y2" := #Hold.Up[3];
+      "Q_2V5_Y1" := #Hold.Down[4];
+      "Q_2V5_Y2" := #Hold.Up[4];
+   END_REGION
+
+   REGION Auxiliaries
+      // micro-mist while the blade cuts at speed; blow-off pulses
+      "Q_3V1_Y1" := ((#State = 30 OR #State = 35 OR #State = 40) AND #atSpeed)
+                    OR (#Mode = 0 AND #State = 0 AND "DB_HMI".Cmd.MistTest);
+      IF #State = 30 OR #State = 40 THEN
+         #TBlow := #TBlow + #Ts;
+         IF #TBlow >= "DB_Params".Aux.BlowInterval THEN
+            #TBlow := 0.0;
+         END_IF;
+      ELSE
+         #TBlow := 0.0;
+      END_IF;
+      "Q_4V2_Y1" := ((#State = 30 OR #State = 40) AND #TBlow < "DB_Params".Aux.BlowPulse)
+                    OR (#Mode = 0 AND #State = 0 AND "DB_HMI".Cmd.BlowTest);
+      // extraction: from the start warning until the run-on after the blade has stopped
+      IF (#State >= 10 AND #State <= 50) OR #State = 90 OR #Cut.Running THEN
+         #TExt := "DB_Params".Aux.ExtractionRunon;
+      ELSE
+         #TExt := MAX(IN1 := #TExt - #Ts, IN2 := 0.0);
+      END_IF;
+      "Q_ExtractionOn" := #TExt > 0.0;
+      // FD-01 turnover flipper (future development, disabled unless installed)
+      #FD01(Ts := #Ts,
+            Enable := "DB_Params".Options.FD01,
+            Auto := #State = 30 OR #State = 35 OR #State = 40,
+            FrameIn := "I_5S1",
+            AHome := "I_5S2",
+            AUp := "I_5S3",
+            BHome := "I_5S4",
+            BUp := "I_5S5",
+            ZoneSafe := "DB_SafetyIf".Sts.FD01ZoneOK,
+            Reset := #resetE);
+      "Q_5V1_Y1" := #FD01.AFlip;
+      "Q_5V1_Y2" := #FD01.AReturn;
+      "Q_5V2_Y1" := #FD01.BFlip;
+      "Q_5V2_Y2" := #FD01.BReturn;
+   END_REGION
+
+   REGION Indication
+      "Q_LampGreen" := #State = 30 OR #State = 40;
+      "Q_LampAmber" := #State = 10 OR #State = 20 OR #State = 35 OR #State = 36 OR #State = 37
+                       OR #State = 50 OR #Mode = 2 OR "DB_Alarms".A.Overload OR "DB_Alarms".A.OilLow;
+      "Q_LampRed" := #State = 90 OR #State = 91 OR NOT #safetyOK;
+      "Q_Horn" := #State = 10;
+      "Q_LampStart" := (#State = 0 AND #Mode = 1 AND #permit) OR #State = 35;
+      "Q_LampReset" := "DB_SafetyIf".Sts.AckRequired OR #State = 91 OR #State = 37;
+      "DB_HMI".Sts.State := #State;
+      "DB_HMI".Sts.Mode := #Mode;
+      "DB_HMI".Sts.StartPermit := #permit;
+      "DB_HMI".Sts.FeedSpeed := #feedAct * 60.0;
+      "DB_HMI".Sts.CutPower := #Cut.Power / 1000.0;
+      "DB_HMI".Sts.CutLoad := #Ctrl.PFilt / "DB_Params".Cut.Pn * 100.0;
+      "DB_HMI".Sts.BladeSpeed := #bladeAct;
+      "DB_HMI".Sts.Slip := #Wheels.Slip * 100.0;
+      "DB_HMI".Sts.TensionP := #pTens;
+      "DB_HMI".Sts.TensionPMin := #Tension.PMin;
+      "DB_HMI".Sts.TensionPNom := #Tension.PNom;
+      "DB_HMI".Sts.TensionPMax := #Tension.PMax;
+      "DB_HMI".Sts.TensionOK := #Tension.TensionOK;
+      "DB_HMI".Sts.Carriage := #carriage;
+      "DB_HMI".Sts.PalletHeight := #Track.LastHeight * 1000.0;
+      "DB_HMI".Sts.PalletLength := #Track.LastLength * 1000.0;
+      "DB_HMI".Sts.PassesDone := #Track.PassesDone;
+   END_REGION
+END_FUNCTION_BLOCK

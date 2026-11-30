@@ -85,7 +85,15 @@
       "learn_threshold": 0.3,
       "learn_settle": 2.0,
       "power_feed_exponent": 0.7,
-      "speed_guard": 0.08
+      "speed_guard": 0.08,
+      "p_idle_motor": 1250.0,
+      "overload_level": 1.2,
+      "overload_time": 2.0,
+      "jam_level": 1.45,
+      "jam_time": 0.5,
+      "jam_speed": 0.85,
+      "jam_reverse": 0.05,
+      "slip_limit": 0.03
     },
     "target_pph": 70.0,
     "saw_capacity": {
@@ -172,7 +180,19 @@
       "f_cyl_max": 7402.886597938146,
       "ok": true,
       "carriage_stroke": 0.040171680907838424,
-      "reservoir_dp_rel": 0.022327042340931948
+      "reservoir_dp_rel": 0.022327042340931948,
+      "setpoints_bar": {
+        "27x0.9": {
+          "min": 1.8361540843686515,
+          "nom": 2.2033849012423814,
+          "max": 2.5181541728484365
+        },
+        "34x1.1": {
+          "min": 2.826014928205249,
+          "nom": 3.5527044811723143,
+          "max": 3.875677615824343
+        }
+      }
     },
     "hold_down": {
       "bore": 0.04,

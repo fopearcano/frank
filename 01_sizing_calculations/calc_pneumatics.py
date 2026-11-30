@@ -86,7 +86,12 @@ def _tensioner(rep, res) -> dict:
         "sensor (blade-break detection) feed the safety logic.",
         "Blade break: carriage runs to its cushioned end stop; one-way flow control limits speed.",
     ])
-    sel.update(carriage_stroke=s_carr, reservoir_dp_rel=dp_rel)
+    setpoints = {b.key: {lab: 2 * sig * b.width * b.thickness
+                         / (sel["ratio"] * PNEU.tension_lever_efficiency)
+                         / (area(sel["bore"]) * PNEU.eta_static) / BAR
+                         for lab, sig in (("min", b.sigma_min), ("nom", b.sigma_nom), ("max", b.sigma_max))}
+                 for b in BLADES}
+    sel.update(carriage_stroke=s_carr, reservoir_dp_rel=dp_rel, setpoints_bar=setpoints)
     return sel
 
 

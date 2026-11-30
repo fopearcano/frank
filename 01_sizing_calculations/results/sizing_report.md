@@ -150,7 +150,7 @@ C3 result of all passes versus the entry feed: 2, 3, 4, 5, 6, 7, 8, 9 (fail), 10
 | Pre-stall guard | filtered blade speed < 92 % -> feed deceleration at -1.0 m/s2 (active also during entry) |
 | Overload warning | > 120 % P_n for 2 s -> feed to minimum |
 | Jam / stall | > 145 % P_n for 0.5 s OR blade speed < 85 % -> feed stop + reverse 50 mm |
-| Band slip / breakage | speed sensors on both wheels, deviation > 3 % -> SS1 |
+| Band slip / breakage | speed sensors on both wheels, deviation > 3 % -> blade stop |
 
 ### 2.9 Sensitivity to the specific cutting energy (selected motor)
 

@@ -1,0 +1,33 @@
+// FRANK - interface between the F-program (safety, F-FBD) and the standard program.
+// Sts is written ONLY by the F-program; Req is written by the standard program and used by the
+// F-program as a request condition (never as the only condition of a safe state change).
+DATA_BLOCK "DB_SafetyIf"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      Sts : Struct
+         SafetyOK : Bool;         // all safety functions healthy and acknowledged: STO deselected
+         EStopOK : Bool;
+         DoorsLocked : Bool;      // both wheel-housing doors closed and locked
+         TripFlapOK : Bool;
+         BladeBreakOK : Bool;     // 1S3
+         ExhaustOn : Bool;        // 0V1 commanded ON (circuits 2-5 pressurised)
+         ValveFault : Bool;       // 0V1 feedback discrepancy
+         CutSTO : Bool;           // cutting drive in STO
+         FeedSTO : Bool;
+         ReleasePermitted : Bool; // cutting drive in STO for the worst-case run-down time
+         ReleaseOn : Bool;        // 1V3 switched (F-DQ)
+         UnlockPermitted : Bool;  // guard locking may be released
+         AckRequired : Bool;      // RESET needed (ACK_GL)
+         FD01ZoneOK : Bool;       // FD-01 flipping zone (spare safety input 5S9)
+      END_STRUCT;
+      Req : Struct
+         ReleaseTension : Bool;   // from FB_BladeTension
+         UnlockDoors : Bool;
+      END_STRUCT;
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK

@@ -224,6 +224,13 @@ class LoadControlSpec:
     learn_settle: float = 2.0      # learning starts after learn_settle x tau_filter in the cut
     power_feed_exponent: float = 0.7  # P_cut ~ v_feed^0.7 (1 - size-effect exponent)
     speed_guard: float = 0.08      # filtered blade-speed drop forcing max feed deceleration (pre-stall guard)
+    overload_level: float = 1.20   # [x P_n] overload warning -> feed to minimum ...
+    overload_time: float = 2.0     # [s] ... when exceeded for this time
+    jam_level: float = 1.45        # [x P_n] jam / stall -> feed stop + reverse ...
+    jam_time: float = 0.5          # [s] ... when exceeded for this time
+    jam_speed: float = 0.85        # blade speed fraction treated as stall (immediate)
+    jam_reverse: float = 0.05      # [m] feed reverse after a jam
+    slip_limit: float = 0.03       # relative speed deviation between the wheels -> blade stop
 
 
 LOAD_CONTROL = LoadControlSpec()
@@ -357,6 +364,100 @@ class PneumaticCircuitSpec:
 
 
 PNEU_CIRCUIT = PneumaticCircuitSpec()
+
+
+# =============================================================================
+# Automation (Phase 4): PLC timing, sensors, sequences
+# =============================================================================
+@dataclass(frozen=True)
+class AutomationSpec:
+    plc_cycle: float = 0.010             # [s] cyclic interrupt OB30 running the machine control
+    power_delay: float = 0.012           # [s] ASSUMPTION drive power value -> PLC (smoothing + PROFINET)
+    cut_ref_speed_rpm: float = 1800.0    # cutting VFD reference speed p2000 (> motor speed at 22 m/s)
+    feed_ref_speed_rpm: float = 1500.0   # feed VFD reference speed p2000
+    encoder_ppr: int = 1024              # ASSUMPTION conveyor encoder on the idler (tail) sprocket shaft
+    encoder_quad: int = 4                # HSC A/B quadrature evaluation (x4)
+    cut_ramp_up: float = 15.0            # [s] cutting VFD ramp-up 0 -> nominal (belt life, sizing 2.7)
+    feed_ramp_time: float = 0.10         # [s] ASSUMPTION feed VFD ramp 0 <-> 15 m/min (p1120 / p1121)
+    ss1_margin: float = 1.0              # [s] SS1 delay (p9652) = OFF3 ramp from max speed + margin
+    wheel_ppr: int = 60                  # ASSUMPTION targets per revolution on each wheel hub disc
+    wheel_window: float = 0.20           # [s] averaging window of the wheel speeds
+    slip_delay: float = 0.30             # [s] slip / band-break detection delay
+    slip_min_speed: float = 0.5          # slip check active above this fraction of the set blade speed
+    sensor_x: float = -1.10              # [m] infeed laser height sensor (X from the blade), centre line
+    presence_height: float = 0.030       # [m] measured height above this = pallet present
+    gap_bridge: float = 0.15             # [m] gaps shorter than this belong to the same pallet
+                                         #     (pallet-to-pallet gap >= pusher pitch - 1.2 m = 0.22 m)
+    length_range: tuple = (0.70, 1.30)   # [m] plausible pallet length along the feed
+    exit_x: float = 1.60                 # [m] pallet leaves the tracking (past the outfeed rollers)
+    approach_margin: float = 0.05        # [m] entry feed reached this far before the blade
+    roller_on_offset: float = 0.08       # [m] roller lowers when the leading edge is past its axis by this
+    roller_off_offset: float = 0.08      # [m] roller rises before the trailing edge reaches its axis - this
+    height_tolerance: float = 0.010      # [m] plausibility band around the 100-165 mm pallet height
+    extraction_timeout: float = 10.0     # [s] airflow must be confirmed within this time
+    extraction_runon: float = 30.0       # [s] extraction keeps running after the blade stops
+    blade_speed_tol: float = 0.02        # 'at speed' band
+    runup_timeout_factor: float = 1.5    # x run-up time from the sizing
+    blow_interval: float = 30.0          # [s] ASSUMPTION blow-off pulse interval while running
+    blow_pulse: float = 0.5              # [s]
+    cycle_stop_clearance: float = 0.10   # [m] cycle stop: trailing edge past the blade before stopping
+    jog_feed: float = 2.0 / 60.0         # [m/s] manual hold-to-run feed
+    tension_settle: float = 2.0          # [s] tension pressure stable before 'tension OK'
+    carriage_window_mm: tuple = (5.0, 35.0)   # ASSUMPTION working range of the tension carriage (40 mm stroke)
+    carriage_release_mm: float = 2.0     # carriage retracted (blade change) below this
+    start_warning: float = 3.0           # [s] horn before the blade starts
+    tension_lost_delay: float = 0.5      # [s] tension outside the window while running -> stop
+    airflow_lost_delay: float = 2.0      # [s] extraction airflow lost while running -> stop
+    idle_tau: float = 5.0                # [s] idle-power tare filter (blade running, no pallet)
+    ai_span_pressure_bar: float = 10.0   # 1S1 0-10 bar = 4-20 mA
+    ai_span_carriage_mm: float = 50.0    # 1S2 0-50 mm = 4-20 mA
+    ai_span_height: float = 0.25         # [m] height sensor taught 0-250 mm above the conveyor = 4-20 mA
+    fd01_installed: bool = False         # FD-01 turnover flipper (future development)
+
+
+AUTOMATION = AutomationSpec()
+
+
+# =============================================================================
+# Functional safety (Phase 4): operating profile and component data for the PL verification
+# (EN ISO 13849-1). Typical values - replace with the manufacturers' SISTEMA libraries.
+# =============================================================================
+@dataclass(frozen=True)
+class SafetySpec:
+    days_per_year: int = 230             # ASSUMPTION operating profile
+    hours_per_day: float = 16.0          # ASSUMPTION 2 shifts
+    mission_time_years: float = 20.0     # EN ISO 13849-1 default
+    beta_ccf: float = 0.05               # ASSUMPTION common-cause factor (CCF score >= 65)
+    mttfd_cap_years: float = 100.0       # cap per channel (Cat. 2/3)
+    guard_lock_margin: float = 1.2       # guard-lock release delay = margin x worst-case run-down
+    # demands per day [1/day] - ASSUMPTION
+    demands: tuple = (("estop", 1.0), ("door", 6.0), ("trip_flap", 2.0), ("blade_break", 0.01),
+                      ("exhaust", 10.0), ("release", 2.0))
+
+
+SAFETY = SafetySpec()
+
+# Component reliability data. kind: B10d [cycles] or PFHd [1/h] (certified subsystem).
+# ASSUMPTION: EN ISO 13849-1 Annex C typical values / typical manufacturer data.
+SAFETY_COMPONENTS = {
+    "estop":       dict(kind="B10d", value=1.0e5, dc=0.99, demand="estop",
+                        note="E-stop device, 2 NC (EN ISO 13849-1 Table C.1)"),
+    "door_lock":   dict(kind="B10d", value=2.0e6, dc=0.99, demand="door",
+                        note="interlock with guard locking, 2 channels (Table C.1)"),
+    "trip_switch": dict(kind="B10d", value=2.0e7, dc=0.99, demand="trip_flap",
+                        note="position switch, positive opening (Table C.1)"),
+    "break_switch": dict(kind="B10d", value=2.0e7, dc=0.99, demand="blade_break",
+                         note="1S3 position switch, positive opening, 2 NC (Table C.1)"),
+    "safety_valve": dict(kind="B10d", value=2.0e6, dc=0.99, demand="exhaust",
+                         note="0V1 redundant monitored safety valve (manufacturer data to confirm)"),
+    "release_valve": dict(kind="B10d", value=2.0e7, dc=0.0, demand="release",
+                          note="1V3 5/2 valve (Table C.1 pneumatic components)"),
+    "f_cpu":       dict(kind="PFHd", value=2.0e-9, note="S7-1200 F-CPU (Siemens data to confirm)"),
+    "f_di":        dict(kind="PFHd", value=1.0e-9, note="SM 1226 F-DI (Siemens data to confirm)"),
+    "f_dq":        dict(kind="PFHd", value=1.0e-9, note="SM 1226 F-DQ (Siemens data to confirm)"),
+    "drive_sto":   dict(kind="PFHd", value=5.0e-8, pl="d",
+                        note="SINAMICS G120 Safety Integrated STO/SS1 via PROFIsafe, PL d (to confirm)"),
+}
 
 
 # =============================================================================

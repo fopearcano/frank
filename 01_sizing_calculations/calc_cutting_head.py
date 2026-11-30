@@ -312,9 +312,12 @@ def run(rep, res) -> None:
                           f"{lc.memory_factor} x v_sust held across block gaps, reset per pass"],
         ["Pre-stall guard", f"filtered blade speed < {100-lc.speed_guard*100:.0f} % -> feed "
                             f"deceleration at -{lc.a_dec} m/s2 (active also during entry)"],
-        ["Overload warning", "> 120 % P_n for 2 s -> feed to minimum"],
-        ["Jam / stall", "> 145 % P_n for 0.5 s OR blade speed < 85 % -> feed stop + reverse 50 mm"],
-        ["Band slip / breakage", "speed sensors on both wheels, deviation > 3 % -> SS1"],
+        ["Overload warning", f"> {lc.overload_level*100:.0f} % P_n for {lc.overload_time:g} s -> feed to "
+                             "minimum"],
+        ["Jam / stall", f"> {lc.jam_level*100:.0f} % P_n for {lc.jam_time:g} s OR blade speed < "
+                        f"{lc.jam_speed*100:.0f} % -> feed stop + reverse {lc.jam_reverse*1e3:.0f} mm"],
+        ["Band slip / breakage", f"speed sensors on both wheels, deviation > {lc.slip_limit*100:.0f} % -> "
+                                 "blade stop"],
     ])
 
     # ------------------------------------------------------------------ 2.9 sensitivity
@@ -342,7 +345,10 @@ def run(rep, res) -> None:
                           tau_filter=lc.tau_filter, ki=lc.ki, a_dec=lc.a_dec, a_acc=lc.a_acc,
                           memory_factor=lc.memory_factor, learn_threshold=lc.learn_threshold,
                           learn_settle=lc.learn_settle, power_feed_exponent=lc.power_feed_exponent,
-                          speed_guard=lc.speed_guard),
+                          speed_guard=lc.speed_guard, p_idle_motor=_p_idle_motor(),
+                          overload_level=lc.overload_level, overload_time=lc.overload_time,
+                          jam_level=lc.jam_level, jam_time=lc.jam_time, jam_speed=lc.jam_speed,
+                          jam_reverse=lc.jam_reverse, slip_limit=lc.slip_limit),
         target_pph=TARGET_PPH,
         saw_capacity={p.key: sel["cases"][p.key]["pph"] for p in DESIGN_LOAD_CASES},
         rms_power={p.key: sel["cases"][p.key]["rms_power"] for p in DESIGN_LOAD_CASES},
