@@ -46,6 +46,12 @@
   "lowered": 0
  },
  "sweep_obstructions": 0,
+ "trip_flap_check": {
+  "swing_mm": 140.0,
+  "required_mm": 81.855249745158,
+  "clearance_mm": 45.0,
+  "status": "OK"
+ },
  "structural_checks": [
   {
    "check": "Tension lever TN-01 (2 x 15 x 80, S355), net section at rod pin",

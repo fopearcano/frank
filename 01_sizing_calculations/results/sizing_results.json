@@ -301,5 +301,263 @@
         "v": 20.88908628081126
       }
     }
+  },
+  "separation": {
+    "DLC-A": {
+      "components": 20,
+      "nails_top": 39,
+      "nails_bottom": 39,
+      "2 passes (top, bottom)": {
+        "pieces": 11,
+        "separated": [
+          "D1",
+          "D2",
+          "D3",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "joined": [
+          [
+            "B11",
+            "B21",
+            "B31",
+            "S1"
+          ],
+          [
+            "B12",
+            "B22",
+            "B32",
+            "S2"
+          ],
+          [
+            "B13",
+            "B23",
+            "B33",
+            "S3"
+          ]
+        ],
+        "deck_boards_free": 8,
+        "deck_boards_total": 8,
+        "all_separated": false
+      },
+      "3 passes (top, bottom, core)": {
+        "pieces": 20,
+        "separated": [
+          "B11",
+          "B12",
+          "B13",
+          "B21",
+          "B22",
+          "B23",
+          "B31",
+          "B32",
+          "B33",
+          "D1",
+          "D2",
+          "D3",
+          "S1",
+          "S2",
+          "S3",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "joined": [],
+        "deck_boards_free": 8,
+        "deck_boards_total": 8,
+        "all_separated": true
+      },
+      "nail_stubs_per_deck_board": {
+        "T1": 9,
+        "T2": 6,
+        "T3": 9,
+        "T4": 6,
+        "T5": 9,
+        "D1": 12,
+        "D2": 15,
+        "D3": 12
+      }
+    },
+    "DLC-B": {
+      "components": 20,
+      "nails_top": 39,
+      "nails_bottom": 39,
+      "2 passes (top, bottom)": {
+        "pieces": 11,
+        "separated": [
+          "D1",
+          "D2",
+          "D3",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "joined": [
+          [
+            "B11",
+            "B21",
+            "B31",
+            "S1"
+          ],
+          [
+            "B12",
+            "B22",
+            "B32",
+            "S2"
+          ],
+          [
+            "B13",
+            "B23",
+            "B33",
+            "S3"
+          ]
+        ],
+        "deck_boards_free": 8,
+        "deck_boards_total": 8,
+        "all_separated": false
+      },
+      "3 passes (top, bottom, core)": {
+        "pieces": 20,
+        "separated": [
+          "B11",
+          "B12",
+          "B13",
+          "B21",
+          "B22",
+          "B23",
+          "B31",
+          "B32",
+          "B33",
+          "D1",
+          "D2",
+          "D3",
+          "S1",
+          "S2",
+          "S3",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "joined": [],
+        "deck_boards_free": 8,
+        "deck_boards_total": 8,
+        "all_separated": true
+      },
+      "nail_stubs_per_deck_board": {
+        "T1": 9,
+        "T2": 6,
+        "T3": 9,
+        "T4": 6,
+        "T5": 9,
+        "D1": 12,
+        "D2": 15,
+        "D3": 12
+      }
+    },
+    "DLC-C": {
+      "components": 26,
+      "nails_top": 84,
+      "nails_bottom": 60,
+      "2 passes (top, bottom)": {
+        "pieces": 14,
+        "separated": [
+          "D1",
+          "D2",
+          "D3",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "joined": [
+          [
+            "B11",
+            "B21",
+            "B31",
+            "S1"
+          ],
+          [
+            "B12",
+            "B22",
+            "B32",
+            "S2"
+          ],
+          [
+            "B13",
+            "B23",
+            "B33",
+            "S3"
+          ],
+          [
+            "B14",
+            "B24",
+            "B34",
+            "S4"
+          ]
+        ],
+        "deck_boards_free": 10,
+        "deck_boards_total": 10,
+        "all_separated": false
+      },
+      "3 passes (top, bottom, core)": {
+        "pieces": 26,
+        "separated": [
+          "B11",
+          "B12",
+          "B13",
+          "B14",
+          "B21",
+          "B22",
+          "B23",
+          "B24",
+          "B31",
+          "B32",
+          "B33",
+          "B34",
+          "D1",
+          "D2",
+          "D3",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "joined": [],
+        "deck_boards_free": 10,
+        "deck_boards_total": 10,
+        "all_separated": true
+      },
+      "nail_stubs_per_deck_board": {
+        "T1": 12,
+        "T2": 12,
+        "T3": 12,
+        "T4": 12,
+        "T5": 12,
+        "T6": 12,
+        "T7": 12,
+        "D1": 20,
+        "D2": 20,
+        "D3": 20
+      }
+    }
   }
 }

@@ -1,4 +1,8 @@
 {
+  "source_sha256": {
+    "01_sizing_calculations/frank_inputs.py": "c20ddab25674a64910bf168e1b33f6bae2efff2be86e979284e6f5c2609bc503",
+    "01_sizing_calculations/results/sizing_results.json": "cc4c5ebb545f6ca0429b718d2aa8d0a48af73a5e6569d755cbc154e833c64b74"
+  },
   "io_used": {
     "DI": 26,
     "DQ": 7,

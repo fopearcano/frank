@@ -321,3 +321,20 @@ Checks: continuous torque at controlled feed within the self-ventilated thermal 
 | Air demand | 0.24 m3/min FAD |
 | Bed height adjustment | 6 x Tr 30x6, stroke 30 mm, handwheel 1:2 (66 N) |
 | Extraction | 2178 m3/h, outlet Ø180 mm |
+
+## 7. Pallet component separation (redesign audit)
+
+Topology check (`calc_separation.py`): components = top deck boards T, stringer boards S, blocks B, bottom deck boards D; nails from the pallet model. Each pass severs the nails of its cut plane only; the nail shanks that continue from the stringer board into the blocks keep S and B joined until a cut at the S | B interface.
+
+| DLC | Sequence | Components | Pieces out | Deck boards free | Still joined |
+|---|---|---|---|---|---|
+| DLC-A | 2 passes (top, bottom) | 20 | 11 | 8/8 | B11+B21+B31+S1; B12+B22+B32+S2; B13+B23+B33+S3 |
+| DLC-A | 3 passes (top, bottom, core) | 20 | 20 | 8/8 | none |
+| DLC-B | 2 passes (top, bottom) | 20 | 11 | 8/8 | B11+B21+B31+S1; B12+B22+B32+S2; B13+B23+B33+S3 |
+| DLC-B | 3 passes (top, bottom, core) | 20 | 20 | 8/8 | none |
+| DLC-C | 2 passes (top, bottom) | 26 | 14 | 10/10 | B11+B21+B31+S1; B12+B22+B32+S2; B13+B23+B33+S3; B14+B24+B34+S4 |
+| DLC-C | 3 passes (top, bottom, core) | 26 | 26 | 10/10 | none |
+
+- Two passes free every deck board (top and bottom) but leave one stringer-block stick per stringer line (stringer board + its blocks joined by the top-deck nail shanks).
+- Full separation of stringer boards and blocks needs a third cut at the stringer | block interface (or another operation); it adds handling per pallet and must be counted in the line throughput.
+- Recovered deck boards keep the nail stubs cut flush with the kerf (count per board in the results); the kerf lies in the stringer board / block, so the boards themselves are not scored.

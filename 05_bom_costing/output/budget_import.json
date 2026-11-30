@@ -1,0 +1,679 @@
+{
+  "provenance": {
+    "file": "FRANK_budget_riprogettazione.xlsx",
+    "path": "05_bom_costing/input/FRANK_budget_riprogettazione.xlsx",
+    "sha256": "9abdc9185919e8e88bd97ee3dd5c57ce8be7f2648a331378202e0ba4fe6b4b22",
+    "bytes": 12949,
+    "sheets": [
+      "Budget",
+      "Attuale"
+    ],
+    "formulas": 52,
+    "workbook_created": "2026-11-30 19:36:38.792661",
+    "workbook_modified": "2026-11-30 19:36:38.792661",
+    "imported_at": "2026-11-30T19:36:38",
+    "method": "openpyxl formulas + cached values, recomputed in budget_import.recompute"
+  },
+  "scalars": {
+    "cap_gross": {
+      "cell": "Budget!C5",
+      "value": 15000,
+      "formula": null,
+      "label": "Tetto complessivo, IVA inclusa",
+      "cls": "constraint"
+    },
+    "reserve_gross": {
+      "cell": "Budget!C6",
+      "value": 1500,
+      "formula": null,
+      "label": "Riserva imprevisti, gi\u00e0 lorda",
+      "cls": "assumption"
+    },
+    "vat_rate": {
+      "cell": "Budget!C7",
+      "value": 0.22,
+      "formula": null,
+      "label": "IVA di riferimento per la capienza",
+      "cls": "assumption"
+    },
+    "compliance_net": {
+      "cell": "Budget!C8",
+      "value": 2000,
+      "formula": null,
+      "label": "Ipotesi conformit\u00e0 e prove, netto",
+      "cls": "assumption"
+    },
+    "compliance_gross": {
+      "cell": "Budget!C9",
+      "value": 2440,
+      "formula": "=C8*(1+C7)",
+      "label": "Ipotesi conformit\u00e0 e prove, lordo",
+      "cls": "derived"
+    },
+    "purchase_capacity_net": {
+      "cell": "Budget!C10",
+      "value": 9065.573770491803,
+      "formula": "=(C5-C6-C9)/(1+C7)",
+      "label": "Capienza per acquisti, al netto IVA",
+      "cls": "derived"
+    },
+    "offers_total_gross": {
+      "cell": "Budget!C12",
+      "value": "Da quotare",
+      "formula": "=IF(AND(COUNTIFS(I18:I23,\"Quotata\")=ROWS(I18:I23),I28=\"Quotata\",COUNTIFS(I33:I35,\"Quotata\")=ROWS(I33:I35)),SUM(G18:G23,G28,G33:G35),\"Da quotare\")",
+      "label": "Totale offerte lorde complete",
+      "cls": "derived"
+    },
+    "offers_plus_reserve": {
+      "cell": "Budget!C13",
+      "value": "Da quotare",
+      "formula": "=IF(ISNUMBER(C12),SUM(C12,C6),\"Da quotare\")",
+      "label": "Totale offerte lorde + riserva",
+      "cls": "derived"
+    },
+    "offers_margin": {
+      "cell": "Budget!C14",
+      "value": "Da quotare",
+      "formula": "=IF(ISNUMBER(C13),C5-C13,\"Da quotare\")",
+      "label": "Margine rispetto al tetto lordo",
+      "cls": "derived"
+    },
+    "items_to_quote": {
+      "cell": "Budget!C15",
+      "value": 10,
+      "formula": "=COUNTIFS(I18:I23,\"Da quotare\")+COUNTIFS(I28,\"Da quotare\")+COUNTIFS(I33:I35,\"Da quotare\")",
+      "label": "Voci da quotare",
+      "cls": "derived"
+    },
+    "previous_alloc_total_net": {
+      "cell": "Budget!C24",
+      "value": 11000,
+      "formula": "=SUM(C18:C23)",
+      "label": "Totale della precedente allocazione netta",
+      "cls": "historical"
+    },
+    "previous_total_gross": {
+      "cell": "Budget!C44",
+      "value": 17360,
+      "formula": "=SUM(C41:C43)",
+      "label": "Totale lordo del riferimento precedente",
+      "cls": "historical"
+    },
+    "previous_margin": {
+      "cell": "Budget!C45",
+      "value": -2360,
+      "formula": "=C5-C44",
+      "label": "Margine rispetto al tetto lordo",
+      "cls": "historical"
+    }
+  },
+  "inputs": {
+    "cap_gross": 15000,
+    "reserve_gross": 1500,
+    "vat_rate": 0.22,
+    "compliance_net": 2000
+  },
+  "recomputed": {
+    "compliance_gross": 2440.0,
+    "purchase_capacity_net": 9065.573770491803,
+    "offers_total_gross": "Da quotare",
+    "offers_plus_reserve": "Da quotare",
+    "offers_margin": "Da quotare",
+    "items_to_quote": 10,
+    "previous_alloc_total_net": 11000,
+    "previous_total_gross": 17360.0,
+    "previous_margin": -2360.0,
+    "previous_capacity_gap_net": -1934.4262295081971
+  },
+  "groups": {
+    "frame_guards_tables": {
+      "label": "Telaio, ripari, tunnel, rulliere e materiali",
+      "row": 18,
+      "previous_net": 2000,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Materiali e parti da acquistare.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "cutting_group": {
+      "label": "Gruppo taglio completo e frenatura",
+      "row": 19,
+      "previous_net": 3500,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Motore, freno, volani, guide e tensionamento.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "feed": {
+      "label": "Avanzamento meccanico motorizzato",
+      "row": 20,
+      "previous_net": 1200,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Motoriduttore, catene, pignoni e guide.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "hold_down_height": {
+      "label": "Pressori e regolazione quota",
+      "row": 21,
+      "previous_net": 800,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Architettura ancora da definire.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "control_safety": {
+      "label": "Quadro, azionamenti, sicurezza e cablaggi",
+      "row": 22,
+      "previous_net": 3000,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Inverter, resistenza, interblocchi e sensori.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "extraction_consumables": {
+      "label": "Raccordi aspirazione e consumabili",
+      "row": 23,
+      "previous_net": 500,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Accessori e servizi esterni indispensabili.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    }
+  },
+  "compliance": {
+    "label": "Percorso di conformit\u00e0, prove e documentazione",
+    "row": 28,
+    "offer_net": null,
+    "vat_pct": 0.22,
+    "coverage": null,
+    "cached_vat_eur": "Da quotare",
+    "cached_offer_gross": "Da quotare",
+    "cached_status": "Da quotare",
+    "note": "Offerta per l\u2019intero percorso effettivamente necessario.",
+    "data_state": "MISSING",
+    "assumption_net": 2000,
+    "vat_eur": "Da quotare",
+    "offer_gross": "Da quotare",
+    "status": "Da quotare"
+  },
+  "site": {
+    "site_extraction": {
+      "label": "Aspirazione esterna",
+      "row": 33,
+      "previous_net": null,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Nessuna disponibilit\u00e0 gi\u00e0 esistente \u00e8 presunta.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "site_compressed_air": {
+      "label": "Compressore e distribuzione aria",
+      "row": 34,
+      "previous_net": null,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Verificare necessit\u00e0 e perimetro della fornitura.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    },
+    "site_electrical": {
+      "label": "Adeguamento della rete elettrica",
+      "row": 35,
+      "previous_net": null,
+      "offer_net": null,
+      "vat_pct": 0.22,
+      "coverage": null,
+      "cached_vat_eur": "Da quotare",
+      "cached_offer_gross": "Da quotare",
+      "cached_status": "Da quotare",
+      "note": "Verificare potenza e interventi effettivamente richiesti.",
+      "data_state": "MISSING",
+      "vat_eur": "Da quotare",
+      "offer_gross": "Da quotare",
+      "status": "Da quotare"
+    }
+  },
+  "historical": {
+    "make_material": {
+      "cell": "Attuale!C6",
+      "value": 3597,
+      "formula": null
+    },
+    "make_processing": {
+      "cell": "Attuale!C7",
+      "value": 2806,
+      "formula": null
+    },
+    "services": {
+      "cell": "Attuale!C8",
+      "value": 600,
+      "formula": null
+    },
+    "fabrication": {
+      "cell": "Attuale!C9",
+      "value": 2695,
+      "formula": null
+    },
+    "painting": {
+      "cell": "Attuale!C10",
+      "value": 1269,
+      "formula": null
+    },
+    "cots_mech": {
+      "cell": "Attuale!C11",
+      "value": 12900,
+      "formula": null
+    },
+    "pneumatics": {
+      "cell": "Attuale!C12",
+      "value": 10059,
+      "formula": null
+    },
+    "electrical": {
+      "cell": "Attuale!C13",
+      "value": 16390,
+      "formula": null
+    },
+    "labour": {
+      "cell": "Attuale!C14",
+      "value": 14820,
+      "formula": null
+    },
+    "direct": {
+      "cell": "Attuale!C15",
+      "value": 65136,
+      "formula": "=SUM(C6:C14)"
+    },
+    "contingency_rate": {
+      "cell": "Attuale!C16",
+      "value": 0.1,
+      "formula": null
+    },
+    "contingency": {
+      "cell": "Attuale!C17",
+      "value": 6514,
+      "formula": "=ROUND(C15*C16,0)"
+    },
+    "manufacturing_cost": {
+      "cell": "Attuale!C18",
+      "value": 71650,
+      "formula": "=SUM(C15,C17)"
+    },
+    "list_price": {
+      "cell": "Attuale!C19",
+      "value": 103892,
+      "formula": null
+    },
+    "oneoff_ce_file": {
+      "cell": "Attuale!C25",
+      "value": 4800,
+      "formula": null
+    },
+    "oneoff_cutting_test": {
+      "cell": "Attuale!C26",
+      "value": 1500,
+      "formula": null
+    },
+    "oneoff_noise": {
+      "cell": "Attuale!C27",
+      "value": 1500,
+      "formula": null
+    },
+    "oneoff_tia": {
+      "cell": "Attuale!C28",
+      "value": 1800,
+      "formula": null
+    },
+    "oneoff_total": {
+      "cell": "Attuale!C29",
+      "value": 9600,
+      "formula": "=SUM(C25:C28)"
+    },
+    "notified_body_conditional": {
+      "cell": "Attuale!C30",
+      "value": 8000,
+      "formula": null
+    }
+  },
+  "checks": [
+    {
+      "item": "Budget!C9 compliance_gross",
+      "cached": 2440,
+      "recomputed": 2440.0,
+      "ok": true
+    },
+    {
+      "item": "Budget!C10 purchase_capacity_net",
+      "cached": 9065.573770491803,
+      "recomputed": 9065.573770491803,
+      "ok": true
+    },
+    {
+      "item": "Budget!C12 offers_total_gross",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!C13 offers_plus_reserve",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!C14 offers_margin",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!C15 items_to_quote",
+      "cached": 10,
+      "recomputed": 10,
+      "ok": true
+    },
+    {
+      "item": "Budget!C24 previous_alloc_total_net",
+      "cached": 11000,
+      "recomputed": 11000,
+      "ok": true
+    },
+    {
+      "item": "Budget!C44 previous_total_gross",
+      "cached": 17360,
+      "recomputed": 17360.0,
+      "ok": true
+    },
+    {
+      "item": "Budget!C45 previous_margin",
+      "cached": -2360,
+      "recomputed": -2360.0,
+      "ok": true
+    },
+    {
+      "item": "Budget!F18 vat_eur frame_guards_tables",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G18 offer_gross frame_guards_tables",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I18 status frame_guards_tables",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F19 vat_eur cutting_group",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G19 offer_gross cutting_group",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I19 status cutting_group",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F20 vat_eur feed",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G20 offer_gross feed",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I20 status feed",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F21 vat_eur hold_down_height",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G21 offer_gross hold_down_height",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I21 status hold_down_height",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F22 vat_eur control_safety",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G22 offer_gross control_safety",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I22 status control_safety",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F23 vat_eur extraction_consumables",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G23 offer_gross extraction_consumables",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I23 status extraction_consumables",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F28 vat_eur compliance_route",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G28 offer_gross compliance_route",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I28 status compliance_route",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F33 vat_eur site_extraction",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G33 offer_gross site_extraction",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I33 status site_extraction",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F34 vat_eur site_compressed_air",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G34 offer_gross site_compressed_air",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I34 status site_compressed_air",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!F35 vat_eur site_electrical",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!G35 offer_gross site_electrical",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!I35 status site_electrical",
+      "cached": "Da quotare",
+      "recomputed": "Da quotare",
+      "ok": true
+    },
+    {
+      "item": "Budget!C46 previous_capacity_gap_net",
+      "cached": -1934.4262295081971,
+      "recomputed": -1934.4262295081971,
+      "ok": true
+    },
+    {
+      "item": "Attuale direct (sum)",
+      "cached": 65136,
+      "recomputed": 65136,
+      "ok": true
+    },
+    {
+      "item": "Attuale contingency (rounded)",
+      "cached": 6514,
+      "recomputed": 6514,
+      "ok": true
+    },
+    {
+      "item": "Attuale manufacturing cost",
+      "cached": 71650,
+      "recomputed": 71650,
+      "ok": true
+    },
+    {
+      "item": "Attuale direct vs repo bom_results.json",
+      "cached": 65136,
+      "recomputed": 65136,
+      "ok": true
+    },
+    {
+      "item": "Attuale manufacturing cost vs repo",
+      "cached": 71650,
+      "recomputed": 71650,
+      "ok": true
+    }
+  ],
+  "all_checks_ok": true,
+  "missing_offers": [
+    "Telaio, ripari, tunnel, rulliere e materiali",
+    "Gruppo taglio completo e frenatura",
+    "Avanzamento meccanico motorizzato",
+    "Pressori e regolazione quota",
+    "Quadro, azionamenti, sicurezza e cablaggi",
+    "Raccordi aspirazione e consumabili",
+    "Percorso di conformit\u00e0, prove e documentazione",
+    "Aspirazione esterna",
+    "Compressore e distribuzione aria",
+    "Adeguamento della rete elettrica"
+  ]
+}

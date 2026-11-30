@@ -143,6 +143,23 @@ def export_views(machine: Compound, with_pallets: Compound) -> list:
     return written
 
 
+def trip_flap_requirement():
+    """Required free swing of the trip flap from the Phase 4 results [mm].
+    Returns (value, status); value None when the result is missing or stale (never a false pass)."""
+    import hashlib
+    path = ROOT / "04_plc_automation" / "output" / "plc_results.json"
+    if not path.exists():
+        return None, "NOT VERIFIED (plc_results.json missing: run 04_plc_automation/run_plc.py)"
+    data = json.loads(path.read_text())
+    src = data.get("source_sha256")
+    if not src:
+        return None, "NOT VERIFIED (plc_results.json without source hashes: rerun run_plc.py)"
+    for f, h in src.items():
+        if hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != h:
+            return None, f"NOT VERIFIED (plc_results.json stale vs {f}: rerun run_plc.py)"
+    return data["rundown"]["flap_overtravel_min"] * 1e3, "OK"
+
+
 def main() -> int:
     t0 = time.time()
     OUT.mkdir(exist_ok=True)
@@ -171,8 +188,7 @@ def main() -> int:
     flap_len = L.trip_flap_top_z - L.tunnel_open_z[1]
     flap_clear = L.tunnel_open_z[1] - (L.z_bed_nom + L.pallet_h_max)
     flap_swing = min(flap_len, (min(L.roller_x) - L.roller_d / 2) - (L.tunnel_x[0] + L.sheet_t + L.trip_flap_t))
-    plc_res = ROOT / "04_plc_automation" / "output" / "plc_results.json"
-    flap_req = json.loads(plc_res.read_text())["rundown"]["flap_overtravel_min"] * 1e3 if plc_res.exists() else 0.0
+    flap_req, flap_status = trip_flap_requirement()
 
     # ------------------------------------------------------------------ manufacturing (2b)
     parts = em.collect(subs)
@@ -242,7 +258,8 @@ def main() -> int:
         f"| Tunnel opening height vs max pallet {L.pallet_h_max:.0f} mm | {opening:.0f} mm | {ok(opening > L.pallet_h_max + 30)} |",
         f"| Trip flap (SF-04): clearance over the highest pallet | {flap_clear:.0f} mm (>= 20) | {ok(flap_clear >= 20)} |",
         f"| Trip flap: free swing of the lower edge into the tunnel (Phase 4 stopping distance x 2 = "
-        f"{flap_req:.0f} mm) | {flap_swing:.0f} mm | {ok(flap_swing >= flap_req)} |",
+        f"{'n/a' if flap_req is None else f'{flap_req:.0f}'} mm) | {flap_swing:.0f} mm | "
+        f"{flap_status if flap_req is None else ok(flap_swing >= flap_req)} |",
         f"| FD-01 floor area for the future turnover flipper kept free (X {L.flipper_zone[0]:.0f}-"
         f"{L.flipper_zone[1]:.0f}, Y {L.flipper_zone[2]:.0f}-{L.flipper_zone[3]:.0f}) | {len(fz_hits)} parts inside | "
         f"{ok(not fz_hits)} |",
@@ -292,6 +309,9 @@ def main() -> int:
         bed_travel=[bed_lo, bed_hi], pusher_margin=pusher_margin, safety_distance=[d_in, d_out],
         clashes=dict(nominal=len(clash_nom), raised=len(clash_hi), lowered=len(clash_lo)),
         sweep_obstructions=len(sweep),
+        trip_flap_check=dict(swing_mm=flap_swing, required_mm=flap_req, clearance_mm=flap_clear,
+                             status=flap_status if flap_req is None else
+                             ("OK" if flap_swing >= flap_req else "FAIL")),
         structural_checks=[dict(check=a, result=b, allowable=c, ok=bool(d)) for a, b, c, d in checks],
         make_part_numbers=len(parts),
         parts=[dict(group=p.group, label=p.label, material=p.material, mass=p.mass, make=p.make)

@@ -1,0 +1,284 @@
+{
+  "created": "2026-11-30T19:45:10",
+  "git_head": "7a3e8ddf37316808e6d55ab02059d66606a7d61f",
+  "reference_commit": "7a3e8ddf37316808e6d55ab02059d66606a7d61f",
+  "sources": {
+    "sizing": {
+      "path": "01_sizing_calculations/results/sizing_results.json",
+      "sha256": "cc4c5ebb545f6ca0429b718d2aa8d0a48af73a5e6569d755cbc154e833c64b74"
+    },
+    "layout": {
+      "path": "02_parametric_cad/output/layout_results.json",
+      "sha256": "ce491e6797c16d1696b395038e024fa0cf49ab41b076aefc4f529629bf9374de"
+    },
+    "pneumatics": {
+      "path": "03_pneumatics/output/pneumatics_results.json",
+      "sha256": "2d99e77690b53b822f42c9f7a28c649938e797b5485dca5cce99c56a202e83af"
+    },
+    "plc": {
+      "path": "04_plc_automation/output/plc_results.json",
+      "sha256": "8984760ac119cbd67c3fa6cf5c3375f039efd7227b7195c568722dc77e765d0d"
+    },
+    "bom": {
+      "path": "05_bom_costing/output/bom_results.json",
+      "sha256": "17531f1543cdbb6725b3aa8f40948480a45688beba5093fb54728511a4cb27d0"
+    },
+    "budget": {
+      "path": "05_bom_costing/output/budget_import.json",
+      "sha256": "fee7831551488872da882aae8c642adda1f0badb02c7e1dcb9b250df2900b2bf"
+    }
+  },
+  "requirements": {
+    "target_pph": 70.0,
+    "passes": 2,
+    "operators": 2,
+    "design_load_cases": [
+      "DLC-A",
+      "DLC-B",
+      "DLC-C"
+    ]
+  },
+  "cutting": {
+    "motor_kW": 18.5,
+    "frame": "IEC 180M",
+    "saw_capacity_pph": {
+      "DLC-A": 251.07031705450245,
+      "DLC-B": 215.07604364609102,
+      "DLC-C": 141.4160707247493
+    },
+    "rms_power_W": {
+      "DLC-A": 7964.485597989425,
+      "DLC-B": 12766.89144530568,
+      "DLC-C": 15085.91309588349
+    },
+    "inertia_wheel_kgm2": 9.035,
+    "kinetic_energy_J": 16263.0,
+    "braking_time_s": 8.0,
+    "brake_torque_motor_Nm": 40.6575,
+    "load_control": {
+      "setpoint": 1.0,
+      "v_entry": 0.13333333333333333,
+      "entry_length": 0.15,
+      "tau_filter": 0.15,
+      "ki": 0.2,
+      "a_dec": 1.0,
+      "a_acc": 0.15,
+      "memory_factor": 1.3,
+      "learn_threshold": 0.3,
+      "learn_settle": 2.0,
+      "power_feed_exponent": 0.7,
+      "speed_guard": 0.08,
+      "p_idle_motor": 1250.0,
+      "overload_level": 1.2,
+      "overload_time": 2.0,
+      "jam_level": 1.45,
+      "jam_time": 0.5,
+      "jam_speed": 0.85,
+      "jam_reverse": 0.05,
+      "slip_limit": 0.03
+    }
+  },
+  "feed": {
+    "motor_kW": 1.5,
+    "gear_ratio": 40.0
+  },
+  "tension": {
+    "bore_m": 0.16,
+    "setpoints_bar": {
+      "27x0.9": {
+        "min": 1.8361540843686515,
+        "nom": 2.2033849012423814,
+        "max": 2.5181541728484365
+      },
+      "34x1.1": {
+        "min": 2.826014928205249,
+        "nom": 3.5527044811723143,
+        "max": 3.875677615824343
+      }
+    }
+  },
+  "hold_down": {
+    "n_cyl": 8,
+    "roller_force_req_N": 1216.0324615311174
+  },
+  "bed": {
+    "jacks": 6,
+    "bed_mass_sizing_kg": 600.0,
+    "bed_mass_cad_kg": 621.0067653587297
+  },
+  "separation": {
+    "DLC-A": {
+      "2 passes (top, bottom)": {
+        "pieces": 11,
+        "all_separated": false
+      },
+      "3 passes (top, bottom, core)": {
+        "pieces": 20,
+        "all_separated": true
+      }
+    },
+    "DLC-B": {
+      "2 passes (top, bottom)": {
+        "pieces": 11,
+        "all_separated": false
+      },
+      "3 passes (top, bottom, core)": {
+        "pieces": 20,
+        "all_separated": true
+      }
+    },
+    "DLC-C": {
+      "2 passes (top, bottom)": {
+        "pieces": 14,
+        "all_separated": false
+      },
+      "3 passes (top, bottom, core)": {
+        "pieces": 26,
+        "all_separated": true
+      }
+    }
+  },
+  "layout": {
+    "mass_total_kg": 2842.5120033677963,
+    "mass_make_kg": 1713.778571290698,
+    "envelope_mm": [
+      7700.0,
+      4400.0,
+      2000.0
+    ],
+    "clashes": {
+      "nominal": 0,
+      "raised": 0,
+      "lowered": 0
+    },
+    "sweep_obstructions": 0,
+    "trip_flap_check": {
+      "swing_mm": 140.0,
+      "required_mm": 81.855249745158,
+      "clearance_mm": 45.0,
+      "status": "OK"
+    }
+  },
+  "pneumatics": {
+    "q_avg_NL_min": 237.39040537210428,
+    "q_peak_NL_min": 585.6776633465743,
+    "n_components": 36,
+    "io": {
+      "DI": 15,
+      "DO": 14,
+      "AI": 2,
+      "F-DI": 2,
+      "F-DO": 3
+    }
+  },
+  "plc": {
+    "io_used": {
+      "DI": 26,
+      "DQ": 7,
+      "AI": 3,
+      "FDI": 9,
+      "FDQ": 5
+    },
+    "modules": [
+      "SM 1221 DI 16 x 24 V DC",
+      "SM 1221 DI 16 x 24 V DC",
+      "SM 1231 AI 4 x 13 bit (4-20 mA)",
+      "SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors)",
+      "SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors)",
+      "SM 1226 F-DQ 4 x 24 V DC (PM switching)",
+      "SM 1226 F-DQ 4 x 24 V DC (PM switching)"
+    ],
+    "safety": [
+      {
+        "id": "SF-01",
+        "plr": "d",
+        "pl": "d",
+        "pfh": 2.2229674782635892e-07,
+        "ok": true
+      },
+      {
+        "id": "SF-02",
+        "plr": "d",
+        "pl": "d",
+        "pfh": 2.2228122349408895e-07,
+        "ok": true
+      },
+      {
+        "id": "SF-03",
+        "plr": "d",
+        "pl": "d",
+        "pfh": 1.1214123272033527e-07,
+        "ok": true
+      },
+      {
+        "id": "SF-04",
+        "plr": "d",
+        "pl": "d",
+        "pfh": 1.6214744245324327e-07,
+        "ok": true
+      },
+      {
+        "id": "SF-05",
+        "plr": "c",
+        "pl": "d",
+        "pfh": 1.640010477262776e-07,
+        "ok": true
+      },
+      {
+        "id": "SF-06",
+        "plr": "d",
+        "pl": "d",
+        "pfh": 5.3e-08,
+        "ok": true
+      }
+    ],
+    "feed_capacity": {
+      "DLC-A@x1": {
+        "ref": 251.1,
+        "plc": 243.5
+      },
+      "DLC-B@x1": {
+        "ref": 215.1,
+        "plc": 205.7
+      },
+      "DLC-C@x1": {
+        "ref": 141.4,
+        "plc": 135.5
+      },
+      "DLC-A@x1.25": {
+        "ref": 248.6,
+        "plc": 241.1
+      },
+      "DLC-B@x1.25": {
+        "ref": 182.3,
+        "plc": 172.6
+      },
+      "DLC-C@x1.25": {
+        "ref": 96.8,
+        "plc": 93.0
+      }
+    },
+    "sequence_tests": {
+      "passed": 10,
+      "total": 10
+    },
+    "t_unlock_s": 21.0
+  },
+  "cost": {
+    "categories": {
+      "Make parts: material": 3597,
+      "Make parts: laser, bending, saw, machining": 2806,
+      "Make parts: services (PU coating)": 600,
+      "Fabrication (fit-up, welding, sheet-metal assembly)": 2695,
+      "Blasting and painting": 1269,
+      "Mechanical COTS": 12900,
+      "Pneumatics (Festo + MQL)": 10059,
+      "Electrical and automation": 16390,
+      "Labour: assembly, wiring, commissioning": 14820
+    },
+    "direct": 65136,
+    "manufacturing_cost": 71650,
+    "one_off": 9600,
+    "perimeter": "labour included, VAT excluded (Phase 5)"
+  }
+}

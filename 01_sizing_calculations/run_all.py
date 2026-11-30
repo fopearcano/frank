@@ -23,6 +23,7 @@ import calc_cutting_head  # noqa: E402
 import calc_feed_drive  # noqa: E402
 import calc_pneumatics  # noqa: E402
 import calc_process  # noqa: E402
+import calc_separation  # noqa: E402
 from frank_inputs import DESIGN_BLADE, HEAD, PROCESS, TARGET_PPH  # noqa: E402
 from report import Report  # noqa: E402
 
@@ -96,6 +97,7 @@ def main() -> int:
     calc_feed_drive.run(rep, res)
     calc_bed_and_extraction.run(rep, res)
     summary(rep, res)
+    calc_separation.run(rep, res)
 
     out = HERE / "results"
     out.mkdir(exist_ok=True)

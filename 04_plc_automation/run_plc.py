@@ -89,6 +89,16 @@ def drive_params(rd: dict) -> list[list]:
     ]
 
 
+SOURCES = ("01_sizing_calculations/frank_inputs.py", "01_sizing_calculations/results/sizing_results.json")
+
+
+def source_hashes() -> dict:
+    """Hashes of the inputs the Phase 4 results depend on (stale-result detection downstream)."""
+    import hashlib
+    root = HERE.parent
+    return {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in SOURCES}
+
+
 def scl_tag_check(sigs) -> dict:
     used = set()
     for f in glob.glob(str(HERE / "src" / "*.scl")):
@@ -168,6 +178,7 @@ def main() -> int:
 
     # ---- results json
     summary = dict(
+        source_sha256=source_hashes(),
         io_used=alloc["used"], io_capacity=alloc["capacity"],
         modules=[m["name"] for m in alloc["modules"]], rundown=rd,
         safety=[dict(id=v["id"], plr=v["plr"], pl=v["pl"], pfh=v["pfh"], ok=v["ok"]) for v in ver],

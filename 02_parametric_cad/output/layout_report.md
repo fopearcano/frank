@@ -1,6 +1,6 @@
 # FRANK - Machine Model Report (Phase 2a layout + 2b detailed parts)
 
-Generated 2026-11-30 by `02_parametric_cad/build_layout.py` in 35 s. Geometry in mm; X = feed, Y = across (band), Z = up, origin on the floor at the blade tooth line / machine centre.
+Generated 2026-11-30 by `02_parametric_cad/build_layout.py` in 48 s. Geometry in mm; X = feed, Y = across (band), Z = up, origin on the floor at the blade tooth line / machine centre.
 
 ## Key levels and positions
 
