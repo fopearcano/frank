@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 
-from frank_inputs import (BLADE_27, BLADE_34, BLADES, C_VERT, G, ISO15552_BORES,
+from frank_inputs import (BLADE_27, BLADE_34, BLADES, C_VERT, FLIPPER, G, ISO15552_BORES, TARGET_PPH,
                           ISO15552_STROKES, P_ATM_BAR, PNEU, PROCESS)
 
 BAR = 1e5
@@ -162,9 +162,17 @@ def _air(rep, res, tens, hd) -> dict:
         ["Blade tensioner", q_tens, "4 strokes/h (blade changes, start-ups)"],
         ["Total incl. leakage", q_tot, f"x{PNEU.leakage_factor}"],
     ])
+    f = FLIPPER
+    v_cyc = (2 * area(f.bore) - area(f.rod)) * f.stroke * (f.p_bar + P_ATM_BAR) / P_ATM_BAR
+    q_fd = f.cylinders * v_cyc * PNEU.dead_volume_factor * TARGET_PPH / 60 * 1e3 * PNEU.leakage_factor
+    rep.p(f"Provision for the future turnover flipper FD-01 (not installed): {f.cylinders} x ISO 15552 "
+          f"Ø{f.bore*1e3:.0f} x {f.stroke*1e3:.0f}, 1 flip per pallet -> +{q_fd:.0f} NL/min; with FD-01 "
+          f"the demand becomes {(q_tot + q_fd)/1e3:.2f} m3/min. Keep {f.spare_valves} spare valve positions "
+          "on the valve terminal.")
     rep.p(f"Air demand ≈ **{q_tot/1e3:.2f} m3/min FAD** -> ~{p_comp:.1f} kW of compressor power "
           f"at 7-8 bar (existing workshop line 6-8 bar).")
-    return dict(q_hold_down=q_hd, q_mist=q_mist, q_blow=q_blow, q_total=q_tot, compressor_kW=p_comp)
+    return dict(q_hold_down=q_hd, q_mist=q_mist, q_blow=q_blow, q_total=q_tot, compressor_kW=p_comp,
+                q_flipper_provision=q_fd)
 
 
 def run(rep, res) -> None:

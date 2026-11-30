@@ -68,7 +68,9 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
 - **D-00 Throughput (2026-11-29):** manual machine (option A), max 70 pallets/h, 2 passes
   confirmed by the owner. Saw capacity required >= 70 x 1.25 = 87.5 pallets/h for every DLC, and
   >= 70 pallets/h with cutting energy x1.25 (robustness). Pallets are slid on roller tables at
-  850 mm (never lifted); turnover aid between passes; DLC-C (75 kg) needs a mechanical aid.
+  850 mm (never lifted). Frames are flipped by hand between the passes (no flipper in the base
+  machine, see FD-01): frames > 25 kg (hardwood 800x1200 ≈ 26 kg, oversized ≈ 54 kg) are flipped
+  by two persons per the operator manual; EPAL softwood frames ≈ 17 kg by one person.
 - **D-01 Process:** single cutting head, 2 passes per pallet: pallet upside down (top deck on
   the conveyor) to release the top deck, then flipped for the bottom deck. Pusher pitch 1422 mm
   (56 links 16B); crew 2 operators (infeed: load/flip/re-feed; outfeed: sorting).
@@ -154,19 +156,34 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
    photos + video: same principle as FRANK but hand-fed into an exposed blade (not acceptable
    under 2023/1230), manual screw tension, no extraction, motor visually ~7.5–11 kW. Adopted:
    screw-jack height adjustment (D-12), chip hopper (D-13), side staging roller table.
-9. Turnover aid between passes and frame-return path (roller table) to be defined in Phase 2;
-   manual-handling assessment (EN 1005-2, ISO 11228-1/-2) in the risk assessment.
+9. Manual flipping between passes: manual-handling assessment (EN 1005-2, ISO 11228-1/-2) in the
+   risk assessment; two-person handling for frames > 25 kg in the operator manual.
 10. Extraction pressure loss and hood geometry to confirm in Phase 2 (hardwood dust OEL 2 mg/m3,
     Directive 2004/37/EC); wet pallets may need 28 m/s duct velocity (EN 12779).
-11. Turnover aid: concept decision pending with the owner (manual flip of light frames vs.
-    pneumatic two-page "book" flipper at the outfeed); envelope reserved at the outfeed corner.
+11. Turnover flipper moved to future development FD-01 (owner decision 2026-11-30).
 12. Phase 2b gives DXF flats, cut lists and turned-part profiles; dimensioned 2D production
     drawings with tolerances / weld symbols are still to do. Extraction hoses (housings ->
     manifold) and strip curtains are routed/fitted at installation.
 13. Press-brake K-factor 0.33 with r_i = t is assumed: check against the shop's tooling and
     adjust `parts_lib.K_FACTOR` before cutting.
 
-## 5. Phase status
+## 5. Future developments (optional modules, foreseen by the manufacturer)
+
+- **FD-01 Pneumatic turnover flipper ("book" type, 2 pages)** — not installed in the base machine
+  (owner decision 2026-11-30). Concept: 2 hinged pages, each turned 90° by an ISO 15552 Ø125 x 200
+  cylinder through a lever; frame slid onto page A at the outfeed, flipped, delivered towards the
+  frame-return table. Preliminary cost estimate (±30 %): EUR 6,000–9,000 (fabrication
+  2,000–3,000; pneumatics 1,200–1,800; sensors/wiring 400–700; safeguarding of the flipping zone
+  PL d 1,200–2,000; engineering, PLC, CE file update 1,000–1,500).
+  Provisions built into the base machine now: floor area X 3450–4950 / Y -800–1750 kept free
+  (`layout_params.flipper_zone`, checked by `build_layout.py`); +80 NL/min air capacity
+  (demand 0.24 -> 0.32 m3/min); 2 spare 5/3 positions on the valve terminal; 8 DI / 4 DO spare +
+  1 safety input on the PLC; space in the cabinet; PLC program with an optional FD-01 module.
+  CE: describe FD-01 as an optional module in the risk assessment and technical file from the
+  start, so that fitting it later is a modification foreseen by the manufacturer and not a
+  "substantial modification" (Regulation (EU) 2023/1230, Art. 3).
+
+## 6. Phase status
 
 - [x] Phase 1 — repository, environment, sizing calculations (`01_sizing_calculations/`) —
       reviewed and approved by the owner 2026-11-29

@@ -1,6 +1,6 @@
 # FRANK - Machine Model Report (Phase 2a layout + 2b detailed parts)
 
-Generated 2026-11-29 by `02_parametric_cad/build_layout.py` in 46 s. Geometry in mm; X = feed, Y = across (band), Z = up, origin on the floor at the blade tooth line / machine centre.
+Generated 2026-11-30 by `02_parametric_cad/build_layout.py` in 35 s. Geometry in mm; X = feed, Y = across (band), Z = up, origin on the floor at the blade tooth line / machine centre.
 
 ## Key levels and positions
 
@@ -17,7 +17,7 @@ Generated 2026-11-29 by `02_parametric_cad/build_layout.py` in 46 s. Geometry in
 
 ## Overall envelope and masses
 
-Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x H). Parts: 342. Estimated mass **2948 kg** (make 1712 kg, COTS 1235 kg). Moving conveyor bed incl. feed drive: **621 kg** (sizing assumed 600 kg).
+Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x H). Parts: 341. Estimated mass **2840 kg** (make 1712 kg, COTS 1128 kg). Moving conveyor bed incl. feed drive: **621 kg** (sizing assumed 600 kg).
 
 | Sub-assembly | Parts | Mass [kg] |
 |---|---|---|
@@ -35,7 +35,7 @@ Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x
 | hold_down | 82 | 352 |
 | guards | 7 | 143 |
 | extraction | 16 | 40 |
-| handling | 65 | 346 |
+| handling | 64 | 239 |
 | electrical | 4 | 213 |
 
 ## Design checks
@@ -50,6 +50,7 @@ Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x
 | Safety distance infeed opening -> blade (EN ISO 13857, e = 215 > 120 mm) | 1000 mm >= 850 | OK |
 | Safety distance outfeed opening -> blade back edge | 1291 mm >= 850 | OK |
 | Tunnel opening height vs max pallet 165 mm | 215 mm | OK |
+| FD-01 floor area for the future turnover flipper kept free (X 3450-4950, Y -800-1750) | 0 parts inside | OK |
 
 ## Structural checks
 

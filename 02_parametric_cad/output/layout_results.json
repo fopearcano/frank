@@ -4,7 +4,7 @@
   4400.0,
   2000.0
  ],
- "mass_total": 2947.7865431530868,
+ "mass_total": 2840.084543153087,
  "mass_make": 1712.3511110759885,
  "mass_bed_moving": 621.0067653587297,
  "masses": {
@@ -22,10 +22,10 @@
   "hold_down": 351.6954612233655,
   "guards": 142.78098060278182,
   "extraction": 40.3855612182068,
-  "handling": 346.2417042749729,
+  "handling": 238.5397042749729,
   "electrical": 212.54829800000002
  },
- "n_parts": 342,
+ "n_parts": 341,
  "z_bed_nom": 850.0,
  "z_blade": 872.85,
  "z_wheel": 572.3000000000001,
@@ -2462,13 +2462,6 @@
    "material": "steel",
    "mass": 1.8124079999999998,
    "make": true
-  },
-  {
-   "group": "handling",
-   "label": "turnover_aid_envelope_CONCEPT_PENDING",
-   "material": "steel",
-   "mass": 107.70200000000001,
-   "make": false
   },
   {
    "group": "electrical",

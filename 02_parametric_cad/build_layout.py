@@ -156,6 +156,10 @@ def main() -> int:
     clash_hi = interference(subs, bed_hi)
     clash_lo = interference(subs, bed_lo)
     sweep = pallet_sweep(subs)
+    fz = box(*L.flipper_zone)
+    fzb = fz.bounding_box()
+    fz_hits = [p.label for sa in subs for p in sa.parts
+               if _bb_overlap(p.shape.bounding_box(), fzb, 0.01) and (p.shape & fz).volume > VOL_TOL]
     blade_bottom = L.z_blade - L.blade_t / 2
     pusher_top_thin = (L.z_blade - L.kerf / 2 - L.board_t_min) + L.pusher[2]
     pusher_margin = blade_bottom - pusher_top_thin
@@ -230,6 +234,9 @@ def main() -> int:
         f"| Safety distance infeed opening -> blade (EN ISO 13857, e = {opening:.0f} > 120 mm) | {d_in:.0f} mm >= {sd_req:.0f} | {ok(d_in >= sd_req)} |",
         f"| Safety distance outfeed opening -> blade back edge | {d_out:.0f} mm >= {sd_req:.0f} | {ok(d_out >= sd_req)} |",
         f"| Tunnel opening height vs max pallet {L.pallet_h_max:.0f} mm | {opening:.0f} mm | {ok(opening > L.pallet_h_max + 30)} |",
+        f"| FD-01 floor area for the future turnover flipper kept free (X {L.flipper_zone[0]:.0f}-"
+        f"{L.flipper_zone[1]:.0f}, Y {L.flipper_zone[2]:.0f}-{L.flipper_zone[3]:.0f}) | {len(fz_hits)} parts inside | "
+        f"{ok(not fz_hits)} |",
         "",
     ]
     n_cat = make_df.groupby("category")["qty"].sum().to_dict() if len(make_df) else {}

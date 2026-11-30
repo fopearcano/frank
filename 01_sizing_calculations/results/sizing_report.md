@@ -1,6 +1,6 @@
 # FRANK - Phase 1 Sizing Report
 
-Generated 2026-11-29 by `01_sizing_calculations/run_all.py`. All inputs: `frank_inputs.py` (values tagged ASSUMPTION must be confirmed). Process basis: manual machine, max 70 pallets/h, 2 passes per pallet (top deck, then bottom deck after flipping), pusher pitch 1422 mm, feed 2-15 m/min.
+Generated 2026-11-30 by `01_sizing_calculations/run_all.py`. All inputs: `frank_inputs.py` (values tagged ASSUMPTION must be confirmed). Process basis: manual machine, max 70 pallets/h, 2 passes per pallet (top deck, then bottom deck after flipping), pusher pitch 1422 mm, feed 2-15 m/min.
 
 ## 0. Process basis and manual handling
 
@@ -224,6 +224,8 @@ Constant-force pneumatic tension on the idler-wheel carriage (linear guides). Ca
 | Chip blow-off (wheel tyres / guides) | 50.0 | 50 % duty |
 | Blade tensioner | 1.77 | 4 strokes/h (blade changes, start-ups) |
 | Total incl. leakage | 237 | x1.1 |
+
+Provision for the future turnover flipper FD-01 (not installed): 2 x ISO 15552 Ø125 x 200, 1 flip per pallet -> +80 NL/min; with FD-01 the demand becomes 0.32 m3/min. Keep 2 spare valve positions on the valve terminal.
 
 Air demand ≈ **0.24 m3/min FAD** -> ~1.5 kW of compressor power at 7-8 bar (existing workshop line 6-8 bar).
 

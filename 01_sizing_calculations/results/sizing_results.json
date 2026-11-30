@@ -190,7 +190,8 @@
       "q_mist": 120.0,
       "q_blow": 50.0,
       "q_total": 237.39040537210428,
-      "compressor_kW": 1.5430376349186778
+      "compressor_kW": 1.5430376349186778,
+      "q_flipper_provision": 79.58474309112147
     }
   },
   "feed_cases": {

@@ -310,6 +310,25 @@ PNEU = PneumaticSpec()
 
 
 # =============================================================================
+# FD-01 future development (owner decision 2026-11-30): pneumatic two-page "book" turnover
+# flipper, NOT installed in the base machine. Only the provisions are sized here.
+# =============================================================================
+@dataclass(frozen=True)
+class FlipperProvision:
+    cylinders: int = 2                    # one per page, each page turns 90 deg via a lever
+    bore: float = 0.125                   # ASSUMPTION ISO 15552, from page torque ~ 600 Nm
+    rod: float = 0.032
+    stroke: float = 0.200
+    p_bar: float = 4.5
+    spare_di: int = 8                     # PLC provisions: page end positions, presence, door
+    spare_do: int = 4                     # valve coils
+    spare_valves: int = 2                 # 5/3 positions on the valve terminal
+
+
+FLIPPER = FlipperProvision()
+
+
+# =============================================================================
 # Conveyor-bed height adjustment (D-12, adopted from the owner's reference machine):
 # the blade is fixed, the conveyor bed is raised/lowered by 4 screw jacks
 # synchronised by a roller chain and driven by a handwheel.

@@ -130,6 +130,8 @@ class Layout:
     return_table_y: tuple = (1750.0, 2350.0)
     return_table_x: tuple = (-2700.0, 2000.0)
     cabinet: tuple = (-1700.0, -900.0, -2050.0, -1650.0, 0.0, 2000.0)
+    # FD-01 future turnover flipper: floor area kept free at the outfeed end (x0, x1, y0, y1, z0, z1)
+    flipper_zone: tuple = (3450.0, 4950.0, -800.0, 1750.0, 0.0, 1500.0)
 
     # ------------------------------------------------------------- derived
     @property

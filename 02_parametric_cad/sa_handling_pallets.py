@@ -1,4 +1,5 @@
-"""Handling equipment (roller tables, turnover envelope), cabinet and reference pallets."""
+"""Handling equipment (roller tables), cabinet and reference pallets.
+The turnover flipper is a future development (FD-01): only its floor area is reserved."""
 from __future__ import annotations
 
 from cad_lib import SubAssembly, box, cyl_y, hollow_box, rhs_x, rhs_y, rhs_z
@@ -35,8 +36,6 @@ def handling() -> SubAssembly:
     _roller_table(sa, *L.staging_x, -hw, hw, L.z_bed_nom, 150.0, "Staging table", "ST")
     _roller_table(sa, *L.outfeed_table_x, -hw, hw, L.z_bed_nom - 5, 150.0, "Outfeed table", "OT")
     _roller_table(sa, *L.return_table_x, *L.return_table_y, L.z_bed_nom + 30, 200.0, "Frame-return table", "RT")
-    sa.add(box(L.outfeed_table_x[0] + 50, L.outfeed_table_x[0] + 750, hw + 60, L.return_table_y[0] - 10,
-               0, 20), "turnover_aid_envelope_CONCEPT_PENDING", color_key="pallet_env", make=False)
     return sa
 
 
