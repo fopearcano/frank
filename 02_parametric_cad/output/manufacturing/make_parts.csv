@@ -29,11 +29,13 @@ HS-03,"Drive bearing spacer (flame cut, faces milled, M16 tapped)",machined,S355
 HS-04,Blade guide arm,laser,S355J2,20.0,215.0 x 474.5,2,0,1.79,5,6.75,13.5,head_structure
 HS-05,Blade guide foot,laser,S355J2,15.0,120.0 x 90.0,2,0,0.6,5,1.2,2.4,head_structure
 HS-06,"Guide pad holder (carbide pad seat, adjusting screws)",machined,S355J2,70.0,47.0 x 43.4,4,0,0.24,3,1.05,4.2,head_structure
+TF-01,"Trip flap (hangs on 2 safety hinge switches, swings into the tunnel)",laser,S235JR,3.0,1450.0 x 136.0,1,0,3.25,5,4.64,4.6,guards
 TG-01,Tunnel side wall R,press_brake,S235JR,2.0,711.2 x 2325.0,1,1,6.21,2,25.94,25.9,guards
 TG-02,Tunnel side wall L,press_brake,S235JR,2.0,711.2 x 2325.0,1,1,6.21,2,25.94,25.9,guards
 TG-03,"Tunnel roof panel (pair, bolted along the centre seam)",press_brake,S235JR,2.0,2371.4 x 867.4,2,4,6.48,1,32.26,64.5,guards
-TG-04,"Tunnel end wall (opening 215 mm high, strip curtain)",laser,S235JR,2.0,1594.0 x 645.0,2,0,5.11,8,11.21,22.4,guards
+TG-04,"Tunnel end wall (opening 215 mm high, strip curtain)",laser,S235JR,2.0,1594.0 x 645.0,1,0,5.11,8,11.21,11.2,guards
 TG-05,Return-strand guard channel,press_brake,S235JR,2.0,158.4 x 1594.0,1,2,3.5,1,3.96,4.0,guards
+TG-06,Tunnel end wall infeed (opening + trip-flap cut-out),laser,S235JR,2.0,1594.0 x 645.0,1,0,5.55,16,7.99,8.0,guards
 TN-01,Tension lever plate (pair),laser,S355J2,15.0,80.0 x 505.0,2,0,1.38,4,4.62,9.2,tensioner
 TN-02,Lever pivot lug (pair),laser,S355J2,12.0,248.0 x 240.0,2,0,1.06,2,1.78,3.6,tensioner
 TN-05,Rod / cylinder eye (machined),machined,S355J2,14.0,53.0 x 40.0,2,0,0.25,2,0.2,0.4,tensioner

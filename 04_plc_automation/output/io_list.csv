@@ -5,7 +5,7 @@ F_EStop3,FDI,Bool,%I20.2,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors
 F_EStop4,FDI,Bool,%I20.3,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch3+ch11 (1oo2),-SF4,Emergency stop frame-return table (2 NC),frame-return table,SF-01,
 F_Door1,FDI,Bool,%I20.4,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch4+ch12 (1oo2),-BG1,"Wheel-housing door drive side: closed and locked (guard locking, 2 OSSD)",machine,SF-02,
 F_Door2,FDI,Bool,%I20.5,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch5+ch13 (1oo2),-BG2,Wheel-housing door idler side: closed and locked (2 OSSD),machine,SF-02,
-F_TripFlap,FDI,Bool,%I20.6,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch6+ch14 (1oo2),-BG3,Infeed lintel trip flap (2 positive-opening switches),machine,SF-04,
+F_TripFlap,FDI,Bool,%I20.6,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch6+ch14 (1oo2),-BG3,"Infeed trip flap (2 safety hinge switches, positive opening)",machine,SF-04,
 F_1S3,FDI,Bool,%I20.7,slot 5 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch7+ch15 (1oo2),1S3,Tension carriage over-travel / blade break (2 NC),machine,SF-05,
 F_5S9,FDI,Bool,%I24.0,slot 6 SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors) ch0+ch8 (1oo2),5S9,FD-01 flipping-zone protective device (spare),machine,FD-01,yes
 F_0V1_Y1,FDQ,Bool,%Q28.0,slot 7 SM 1226 F-DQ 4 x 24 V DC (PM switching) ch0,0V1,Safety exhaust valve coil 1,machine,SF-01..05,

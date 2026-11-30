@@ -118,6 +118,11 @@ class Layout:
     tunnel_half_w: float = 800.0
     tunnel_roof_z: float = 1490.0
     tunnel_open_z: tuple = (845.0, 1060.0)      # opening height 215 mm
+    # Phase 5 (D-20, SF-04): trip flap closing the infeed opening between Z 1060 and the new lintel,
+    # hung on two safety hinge switches, swings into the tunnel when pushed
+    trip_flap_top_z: float = 1200.0             # infeed end-wall cut-out top = hinge line
+    trip_flap_t: float = 3.0
+    trip_flap_hinge_y: float = 600.0
     sheet_t: float = 2.0
     # extraction
     hopper_top: tuple = (-250.0, 150.0, 690.0, 635.0)   # x0, x1, half_y, z (below lowered bed)
@@ -221,4 +226,5 @@ COTS_MASS = {
     "bearing": 6.0,
     "wheel_pulley": 28.0,        # SPB 400 x 4 grooves, cast iron
     "motor_pulley": 6.0,         # SPB 160 x 4 grooves
+    "hinge_switch": 0.5,         # safety hinge switch (trip flap)
 }

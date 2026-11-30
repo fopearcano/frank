@@ -17,7 +17,7 @@ Generated 2026-11-30 by `02_parametric_cad/build_layout.py` in 35 s. Geometry in
 
 ## Overall envelope and masses
 
-Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x H). Parts: 341. Estimated mass **2840 kg** (make 1712 kg, COTS 1128 kg). Moving conveyor bed incl. feed drive: **621 kg** (sizing assumed 600 kg).
+Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x H). Parts: 344. Estimated mass **2843 kg** (make 1714 kg, COTS 1129 kg). Moving conveyor bed incl. feed drive: **621 kg** (sizing assumed 600 kg).
 
 | Sub-assembly | Parts | Mass [kg] |
 |---|---|---|
@@ -33,7 +33,7 @@ Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x
 | feed_drive (moves with bed) | 2 | 72 |
 | bed_adjust | 25 | 133 |
 | hold_down | 82 | 352 |
-| guards | 7 | 143 |
+| guards | 10 | 145 |
 | extraction | 16 | 40 |
 | handling | 64 | 239 |
 | electrical | 4 | 213 |
@@ -50,6 +50,8 @@ Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x
 | Safety distance infeed opening -> blade (EN ISO 13857, e = 215 > 120 mm) | 1000 mm >= 850 | OK |
 | Safety distance outfeed opening -> blade back edge | 1291 mm >= 850 | OK |
 | Tunnel opening height vs max pallet 165 mm | 215 mm | OK |
+| Trip flap (SF-04): clearance over the highest pallet | 45 mm (>= 20) | OK |
+| Trip flap: free swing of the lower edge into the tunnel (Phase 4 stopping distance x 2 = 82 mm) | 140 mm | OK |
 | FD-01 floor area for the future turnover flipper kept free (X 3450-4950, Y -800-1750) | 0 parts inside | OK |
 
 ## Structural checks
@@ -68,14 +70,14 @@ Machine envelope (without reference pallets): **7700 x 4400 x 2000 mm** (L x W x
 
 ## Manufacturing data (Phase 2b)
 
-Make part numbers: 78 (laser 74 pcs, press brake 9 pcs, machined 23 pcs), 26 structural members (68 pcs), 9 turned parts. DXF flat patterns: `output/dxf/`; lists: `output/manufacturing/parts_list.xlsx`.
+Make part numbers: 80 (laser 75 pcs, press brake 9 pcs, machined 23 pcs), 26 structural members (68 pcs), 9 turned parts. DXF flat patterns: `output/dxf/`; lists: `output/manufacturing/parts_list.xlsx`.
 
 ### Sheet usage (3000 x 1500, 75 % nesting)
 
 | Material | t [mm] | Parts | Net area [m2] | Sheets | Cut length [m] | Pierces | kg |
 |---|---|---|---|---|---|---|---|
-| S235JR | 2 | 11 | 10.33 | 4 | 51.6 | 29 | 162.0 |
-| S235JR | 3 | 10 | 3.54 | 2 | 34.4 | 31 | 83.4 |
+| S235JR | 2 | 11 | 10.12 | 3 | 52.0 | 37 | 158.8 |
+| S235JR | 3 | 11 | 3.74 | 2 | 37.7 | 36 | 88.0 |
 | S235JR | 6 | 8 | 0.76 | 1 | 26.1 | 14 | 36.0 |
 | S235JR | 8 | 1 | 0.02 | 1 | 0.6 | 3 | 1.1 |
 | S235JR | 10 | 5 | 0.07 | 1 | 3.9 | 9 | 5.3 |
@@ -121,4 +123,4 @@ Make part numbers: 78 (laser 74 pcs, press brake 9 pcs, machined 23 pcs), 26 str
 - `output/manufacturing/sheet_usage.csv`
 - `output/manufacturing/stock_bars.csv`
 - `output/manufacturing/cots_layout.csv`
-- `output/dxf/` (63 files)
+- `output/dxf/` (65 files)

@@ -4,8 +4,8 @@
   4400.0,
   2000.0
  ],
- "mass_total": 2840.084543153087,
- "mass_make": 1712.3511110759885,
+ "mass_total": 2842.5120033677963,
+ "mass_make": 1713.778571290698,
  "mass_bed_moving": 621.0067653587297,
  "masses": {
   "base_frame": 343.481931,
@@ -20,12 +20,12 @@
   "feed_drive": 72.11880000000001,
   "bed_adjust": 132.8038962224598,
   "hold_down": 351.6954612233655,
-  "guards": 142.78098060278182,
+  "guards": 145.20844081749118,
   "extraction": 40.3855612182068,
   "handling": 238.5397042749729,
   "electrical": 212.54829800000002
  },
- "n_parts": 341,
+ "n_parts": 344,
  "z_bed_nom": 850.0,
  "z_blade": 872.85,
  "z_wheel": 572.3000000000001,
@@ -102,7 +102,7 @@
    "ok": true
   }
  ],
- "make_part_numbers": 78,
+ "make_part_numbers": 80,
  "parts": [
   {
    "group": "base_frame",
@@ -1884,17 +1884,38 @@
   },
   {
    "group": "guards",
-   "label": "TG-04_end_wall_infeed",
+   "label": "TG-04_end_wall_outfeed",
    "material": "steel",
    "mass": 11.206419464089251,
    "make": true
   },
   {
    "group": "guards",
-   "label": "TG-04_end_wall_outfeed",
+   "label": "TG-06_end_wall_infeed",
    "material": "steel",
-   "mass": 11.206419464089251,
+   "mass": 7.993042443923156,
    "make": true
+  },
+  {
+   "group": "guards",
+   "label": "TF-01_trip_flap",
+   "material": "steel",
+   "mass": 4.640837234875426,
+   "make": true
+  },
+  {
+   "group": "guards",
+   "label": "trip_flap_safety_hinge_switch_-1",
+   "material": "steel",
+   "mass": 0.5,
+   "make": false
+  },
+  {
+   "group": "guards",
+   "label": "trip_flap_safety_hinge_switch_+1",
+   "material": "steel",
+   "mass": 0.5,
+   "make": false
   },
   {
    "group": "guards",

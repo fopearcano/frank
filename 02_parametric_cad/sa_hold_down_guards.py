@@ -116,8 +116,25 @@ def guards() -> SubAssembly:
                 outline=[(-yw, L.z_bed_nom - 5), (-(hw + 30), L.z_bed_nom - 5), (-(hw + 30), zo1), (hw + 30, zo1),
                          (hw + 30, L.z_bed_nom - 5), (yw, L.z_bed_nom - 5), (yw, zr), (-yw, zr)],
                 holes=[(y, zr - 15, 9) for y in (-600, -200, 200, 600)] + [(y, zo1 + 20, 9) for y in (-650, 0, 650)])
-    sa.add_spec(end, (x0, 0, 0), Y, Z, "TG-04_end_wall_infeed")
     sa.add_spec(end, (x1 - t, 0, 0), Y, Z, "TG-04_end_wall_outfeed")
+    # infeed: cut-out up to the trip-flap hinge line; the flap closes Z zo1..ztf (SF-04)
+    ztf = L.trip_flap_top_z
+    end_in = Plate("TG-06", "Tunnel end wall infeed (opening + trip-flap cut-out)", "S235JR", "laser", t=t,
+                   outline=[(-yw, L.z_bed_nom - 5), (-(hw + 30), L.z_bed_nom - 5), (-(hw + 30), ztf), (hw + 30, ztf),
+                            (hw + 30, L.z_bed_nom - 5), (yw, L.z_bed_nom - 5), (yw, zr), (-yw, zr)],
+                   holes=[(y, zr - 15, 9) for y in (-600, -200, 200, 600)] + [(y, ztf + 20, 9) for y in (-650, 0, 650)]
+                   + [(s_ * L.trip_flap_hinge_y + dy, ztf + dz, 6.6) for s_ in (-1, 1) for dy in (-20, 20)
+                      for dz in (25, 55)])
+    sa.add_spec(end_in, (x0, 0, 0), Y, Z, "TG-06_end_wall_infeed")
+    ft = L.trip_flap_t
+    flap = Plate("TF-01", "Trip flap (hangs on 2 safety hinge switches, swings into the tunnel)", "S235JR",
+                 "laser", t=ft, outline=rect(-(hw + 25), zo1 + 2, hw + 25, ztf - 2),
+                 holes=[(s_ * L.trip_flap_hinge_y + dy, ztf - 22, 6.6) for s_ in (-1, 1) for dy in (-20, 20)])
+    sa.add_spec(flap, (x0 + t + 1, 0, 0), Y, Z, "TF-01_trip_flap")
+    for s_ in (-1, 1):
+        yh = s_ * L.trip_flap_hinge_y
+        sa.add(box(x0 + t, x0 + t + 30, yh - 35, yh + 35, ztf, ztf + 75), f"trip_flap_safety_hinge_switch_{s_:+d}",
+               cots="hinge_switch", color_key="guard")
     zs = L.z_return_strand
     rg = Bent("TG-05", "Return-strand guard channel", "S235JR", "press_brake", t=t,
               width=2 * (L.housing_y_in - 3), segs=[58.0, 50.0, 58.0], angles=[90, 90])

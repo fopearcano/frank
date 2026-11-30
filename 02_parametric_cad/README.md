@@ -47,3 +47,11 @@ turned_parts, sheet_usage, stock_bars, cots_layout) plus the same tables as CSV.
 
 Not yet covered: dimensioned 2D production drawings with tolerances and weld symbols, the turnover
 aid (concept pending owner decision), extraction hoses (routed at installation), strip curtains.
+
+## Phase 5 revision — trip flap (D-20, SF-04)
+
+Infeed end wall `TG-06` cut out up to Z 1200 (`layout_params.trip_flap_top_z`); flap `TF-01`
+(3 mm) hung on two safety hinge switches closes Z 1062-1198 and swings into the tunnel when a hand
+carried by a pallet pushes it. `build_layout.py` checks the clearance over the highest pallet and
+the free swing against the conveyor stopping distance from Phase 4 (`plc_results.json`). Render:
+`output/renders/trip_flap_infeed.png`.

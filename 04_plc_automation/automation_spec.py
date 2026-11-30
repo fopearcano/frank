@@ -46,7 +46,7 @@ def signals() -> list[Sig]:
     add("F_Door1", "FDI", "Bool", "-BG1", "Wheel-housing door drive side: closed and locked (guard locking, "
         "2 OSSD)", "M", "SF-02")
     add("F_Door2", "FDI", "Bool", "-BG2", "Wheel-housing door idler side: closed and locked (2 OSSD)", "M", "SF-02")
-    add("F_TripFlap", "FDI", "Bool", "-BG3", "Infeed lintel trip flap (2 positive-opening switches)", "M", "SF-04")
+    add("F_TripFlap", "FDI", "Bool", "-BG3", "Infeed trip flap (2 safety hinge switches, positive opening)", "M", "SF-04")
     add("F_1S3", "FDI", "Bool", "1S3", "Tension carriage over-travel / blade break (2 NC)", "M", "SF-05")
     add("F_5S9", "FDI", "Bool", "5S9", "FD-01 flipping-zone protective device (spare)", "M", "FD-01", spare=True)
     # ---- safety outputs (F-DQ, PM switching)
@@ -230,8 +230,8 @@ def hardware(alloc: dict) -> list[dict]:
              spec=f"{A.wheel_ppr} targets per revolution, >= 1 kHz", qty=2),
         dict(tag="-BG1/-BG2", item="Interlock with guard locking (power to unlock), 2 OSSD",
              spec="EN ISO 14119 type 2/4, PL d, with escape release", qty=2),
-        dict(tag="-BG3", item="Trip flap at the infeed lintel with 2 positive-opening switches",
-             spec="EN ISO 14119 / EN ISO 13856-2 practice (to add in CAD)", qty=1),
+        dict(tag="-BG3", item="Safety hinge switch, positive opening (trip flap TF-01)",
+             spec="flap hangs on the 2 hinge switches, switching angle <= 5 deg (CAD TF-01 / TG-06)", qty=2),
         dict(tag="-BG5", item="Position switch, nail drawer", spec="", qty=1),
         dict(tag="-BF1", item="Differential pressure switch, extraction duct", spec="airflow OK", qty=1),
         dict(tag="-SF1..-SF4", item="Emergency stop, 2 NC, positive opening", spec="EN ISO 13850", qty=4),

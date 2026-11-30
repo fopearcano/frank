@@ -52,4 +52,5 @@ sync_chain_10B_cross,2,3.1,bed_adjust
 sync_chain_10B_to_handwheel,1,0.4,bed_adjust
 tension_cylinder_ISO15552_D160x125,1,14.0,tensioner
 tension_cylinder_rod,1,0.1,tensioner
+trip_flap_safety_hinge_switch,2,1.0,guards
 wheel_pulley_SPB400x4,1,28.0,drive_wheel

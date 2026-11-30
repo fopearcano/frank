@@ -14,6 +14,7 @@ Persistent project memory. Read this file first in every session.
   read `01_sizing_calculations/results/sizing_results.json` — never re-type values.
   CAD-only geometry (sections, clearances, positions) lives in `02_parametric_cad/layout_params.py`;
   CAD results (masses, envelope, checks) in `02_parametric_cad/output/layout_results.json`.
+  Prices and internal rates (costing only) live in `05_bom_costing/cost_data.py`.
 - **Units:** SI base units in code (m, kg, s, N, Pa, W); explicit suffix otherwise
   (`_mm`, `_bar`, `_rpm`, `_kW`, `_m_min`, `_NL_min`). Exception: CAD scripts in
   `02_parametric_cad/` work in millimetres (build123d native).
@@ -60,7 +61,7 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
 | `02_parametric_cad/` | build123d / CadQuery scripts exporting .STEP and .DXF |
 | `03_pneumatics/` | Pneumatic circuit (ISO 1219 diagram SVG/DXF/PNG), sizing, BOM, I/O list, safety functions |
 | `04_plc_automation/` | S7-1200 F program (SCL), I/O list, control hardware, safety functions + PL verification, SCL test benches |
-| `05_bom_costing/` | Scripts generating the full BOM (.xlsx / .csv) with cost estimates |
+| `05_bom_costing/` | Full BOM (.xlsx / .csv) from the CAD, pneumatic and PLC outputs, cost estimate (`cost_data.py`) |
 | `06_ce_documentation/` | Risk assessment, technical file, operator manual (in Italian) |
 
 ## 3. Design decisions (Phase 1 — sizing, see `01_sizing_calculations/results/sizing_report.md`)
@@ -137,7 +138,9 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   wheel-housing doors interlocked, SF-03 guard locking (power to unlock) released 21 s after STO
   (1.2 x worst-case run-down: SS1 10.8 s + motor brake 6.5 s from 22 m/s), SF-04 **new trip flap at
   the infeed tunnel lintel** (crushing between pallet and lintel; >= 82 mm travel after switching;
-  to add in CAD), SF-05 blade break 1S3, SF-06 tension release 1V3 on an F-DQ only after STO +
+  in the CAD since Phase 5: TF-01 3 mm flap Z 1062-1198 hung on 2 safety hinge switches, infeed end
+  wall TG-06 cut out to Z 1200, 140 mm free swing, 45 mm over the highest pallet), SF-05 blade
+  break 1S3, SF-06 tension release 1V3 on an F-DQ only after STO +
   21 s. PL_r d (SF-05 c), preliminary verification PL d for all (PFHd 0.5-2.2e-7, limited by the
   drives' PL d). Unlock / release requests from the panel command a safe stop (STO) first.
 - **D-21 Pallet detection and tracking (Phase 4):** laser height sensor at X -1.10 m on the centre
@@ -196,6 +199,16 @@ Saw capacity (nominal cutting energies, the line itself runs at <= 70 pallets/h)
 softwood 251, DLC-B 800x1200 hardwood + hardened nails 215, DLC-C oversized hardwood 141
 pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
 
+## 3e. BOM and cost (Phase 5, see `05_bom_costing/output/cost_report.md`)
+
+- 216 BOM lines; machine mass 2,843 kg. Estimate EUR 2026 net, +/-30 %:
+  direct cost 65,136 EUR (make parts + fabrication + paint 10,967, mechanical COTS
+  12,900, pneumatics 10,059, electrical / automation 16,390, labour 14,820 for
+  320 h) + 10 % contingency = **manufacturing cost 71,650 EUR** (range
+  50,155-93,145); indicative list price x1.45 = 103,892 EUR.
+- One-off (not per machine) 9,600 EUR + notified body 8,000 EUR only if required (Phase 6).
+  Options: FD-01 6,000-9,000 EUR, spare-parts kit ~1,000 EUR.
+
 ## 4. Open points and risks (carry into later phases)
 
 1. Specific cutting energies are literature-based: run an instrumented cutting test (VFD power
@@ -233,6 +246,9 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
     CAD to add: infeed trip flap, encoder / wheel-target / height-sensor brackets.
 16. With cutting energy x1.25 the minimum blade speed is 85.8 % of the set value, close to the stall
     threshold 85 %: lower `LOAD_CONTROL.jam_speed` to 0.80 if the cutting test confirms the energies.
+17. Phase 5 prices are estimates (+/-30 %): get quotes for the 15 largest purchased items first
+    (about half of the purchased cost); CE conformity route (internal control vs. notified body for a
+    woodworking band saw, Regulation 2023/1230 Annex I) to settle in Phase 6.
 
 ## 5. Future developments (optional modules, foreseen by the manufacturer)
 
@@ -258,7 +274,7 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
       parts + DXF + cut lists approved 2026-11-30
 - [x] Phase 3 — pneumatics: circuit, ISO 1219 diagram FR-PN-001, BOM, I/O list — approved by the
       owner 2026-11-30 (D-17 approved, supplier choice delegated: D-18)
-- [ ] Phase 4 — PLC automation and safety logic: SCL program, I/O list, hardware, safety functions,
-      verification done (awaiting owner review)
-- [ ] Phase 5 — BOM and costing
+- [x] Phase 4 — PLC automation and safety logic: SCL program, I/O list, hardware, safety functions,
+      verification — approved by the owner 2026-11-30
+- [ ] Phase 5 — BOM and costing + trip flap in the CAD: done (awaiting owner review)
 - [ ] Phase 6 — CE documentation (Italian)

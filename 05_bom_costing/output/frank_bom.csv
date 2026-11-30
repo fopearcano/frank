@@ -1,0 +1,217 @@
+section,item,description,specification,supplier,qty,unit,unit_eur,total_eur,used_in
+1 Make parts,BA-01,Screw-jack base plate,S235JR t15 180.0 x 180.0,in-house,6.0,pc,9.75,58.47,bed_adjust
+1 Make parts,BA-04,Support post floor plate,S235JR t10 160.0 x 160.0,in-house,1.0,pc,5.39,5.39,bed_adjust
+1 Make parts,BA-05,Upper gearbox bracket,S235JR t8 180.0 x 100.0,in-house,1.0,pc,3.1,3.1,bed_adjust
+1 Make parts,BG-01,Belt guard wrapper,S235JR t2 2433.1 x 121.0,in-house,1.0,pc,41.29,41.29,cutting_drive
+1 Make parts,BG-02,Belt guard front plate,S235JR t2 585.0 x 637.3,in-house,1.0,pc,12.56,12.56,cutting_drive
+1 Make parts,BG-03,Belt guard back plate,S235JR t2 585.0 x 637.3,in-house,1.0,pc,12.54,12.54,cutting_drive
+1 Make parts,CB-03,Pusher block (welded on K1 attachment link),S355J2 t30 40.0 x 10.0,in-house,14.0,pc,36.01,504.1,conveyor_bed
+1 Make parts,CB-06,"Pallet side guide, infeed (flat bar 70x6)",S235JR t6 2570.0 x 70.0,in-house,2.0,pc,22.17,44.34,conveyor_bed
+1 Make parts,CB-07,"Pallet side guide, outfeed (flat bar 70x6)",S235JR t6 1831.3 x 70.0,in-house,2.0,pc,15.91,31.81,conveyor_bed
+1 Make parts,CB-08,Sprocket-shaft bearing plate (UCF210),S235JR t12 130.0 x 130.0,in-house,4.0,pc,4.5,18.01,conveyor_bed
+1 Make parts,CB-12,Jack screw top pad,S235JR t12 120.0 x 120.0,in-house,6.0,pc,4.09,24.55,conveyor_bed
+1 Make parts,CD-01,Cutting-motor slide base (belt tensioning slots),S235JR t20 660.0 x 400.0,in-house,1.0,pc,87.94,87.94,cutting_drive
+1 Make parts,CH-03,Tension carriage plate,S355J2 t15 210.0 x 240.0,in-house,1.0,pc,17.21,17.21,idler_wheel_carriage
+1 Make parts,CH-04,Carriage tension-rod lug (M24),S355J2 t20 60.0 x 60.0,in-house,1.0,pc,2.41,2.41,idler_wheel_carriage
+1 Make parts,EX-01,Hopper front plate,S235JR t3 1380.0 x 238.2,in-house,1.0,pc,18.84,18.84,extraction
+1 Make parts,EX-02,Hopper back plate (extraction spigot),S235JR t3 1380.0 x 215.2,in-house,1.0,pc,16.58,16.58,extraction
+1 Make parts,EX-03,"Hopper side plate (pair, mirrored)",S235JR t3 400.0 x 523.8,in-house,2.0,pc,12.36,24.72,extraction
+1 Make parts,EX-05,"Nail drawer (pull-out, handle hole)",S235JR t2 392.4 x 652.4,in-house,1.0,pc,39.23,39.23,extraction
+1 Make parts,EX-06,Hopper rear support (on head beam),S235JR t10 30.0 x 187.7,in-house,2.0,pc,1.63,3.26,extraction
+1 Make parts,EX-07,Hopper front support (on base rail),S235JR t10 30.0 x 515.0,in-house,2.0,pc,4.13,8.26,extraction
+1 Make parts,EX-08,"Hopper top flange, front/back (flat bar 40x6)",S235JR t6 40.0 x 1460.0,in-house,2.0,pc,8.93,17.87,extraction
+1 Make parts,EX-09,"Hopper top flange, side (flat bar 40x6)",S235JR t6 400.0 x 40.0,in-house,2.0,pc,2.48,4.96,extraction
+1 Make parts,HD-02,Roller end disc (bearing 6206 seat),S235JR t15 134.0 x 134.0,in-house,8.0,pc,4.12,32.99,hold_down
+1 Make parts,HD-04,Roller axle block (machined),S355J2 t50 60.0 x 50.0,in-house,8.0,pc,42.7,341.57,hold_down
+1 Make parts,HD-05,Guided-cylinder yoke plate,S355J2 t12 100.0 x 52.0,in-house,8.0,pc,2.08,16.65,hold_down
+1 Make parts,HD-06,Cylinder crossbar (flat bar 100x12),S235JR t12 100.0 x 1592.0,in-house,4.0,pc,35.88,143.52,hold_down
+1 Make parts,HS-03,"Drive bearing spacer (flame cut, faces milled, M16 tapped)",S355J2 t55 190.0 x 240.0,in-house,1.0,pc,160.38,160.38,head_structure
+1 Make parts,HS-04,Blade guide arm,S355J2 t20 215.0 x 474.5,in-house,2.0,pc,21.98,43.97,head_structure
+1 Make parts,HS-05,Blade guide foot,S355J2 t15 120.0 x 90.0,in-house,2.0,pc,4.51,9.02,head_structure
+1 Make parts,HS-06,"Guide pad holder (carbide pad seat, adjusting screws)",S355J2 t70 47.0 x 43.4,in-house,4.0,pc,46.94,187.77,head_structure
+1 Make parts,TF-01,"Trip flap (hangs on 2 safety hinge switches, swings into the tunnel)",S235JR t3 1450.0 x 136.0,in-house,1.0,pc,17.97,17.97,guards
+1 Make parts,TG-01,Tunnel side wall R,S235JR t2 711.2 x 2325.0,in-house,1.0,pc,74.54,74.54,guards
+1 Make parts,TG-02,Tunnel side wall L,S235JR t2 711.2 x 2325.0,in-house,1.0,pc,74.54,74.54,guards
+1 Make parts,TG-03,"Tunnel roof panel (pair, bolted along the centre seam)",S235JR t2 2371.4 x 867.4,in-house,2.0,pc,85.17,170.34,guards
+1 Make parts,TG-04,"Tunnel end wall (opening 215 mm high, strip curtain)",S235JR t2 1594.0 x 645.0,in-house,1.0,pc,24.32,24.32,guards
+1 Make parts,TG-05,Return-strand guard channel,S235JR t2 158.4 x 1594.0,in-house,1.0,pc,35.95,35.95,guards
+1 Make parts,TG-06,Tunnel end wall infeed (opening + trip-flap cut-out),S235JR t2 1594.0 x 645.0,in-house,1.0,pc,19.05,19.05,guards
+1 Make parts,TN-01,Tension lever plate (pair),S355J2 t15 80.0 x 505.0,in-house,2.0,pc,13.98,27.96,tensioner
+1 Make parts,TN-02,Lever pivot lug (pair),S355J2 t12 248.0 x 240.0,in-house,2.0,pc,6.22,12.44,tensioner
+1 Make parts,TN-05,Rod / cylinder eye (machined),S355J2 t14 53.0 x 40.0,in-house,2.0,pc,48.41,96.82,tensioner
+1 Make parts,TN-07,Tension cylinder rear bracket,S355J2 t20 120.0 x 202.3,in-house,1.0,pc,11.67,11.67,tensioner
+1 Make parts,WH-01,Wheel housing wrapper L (seam at inner-bottom corner),S235JR t3 2708.8 x 194.0,in-house,1.0,pc,74.2,74.2,wheel_housings
+1 Make parts,WH-02,Wheel housing wrapper R (seam at inner-bottom corner),S235JR t3 2708.8 x 194.0,in-house,1.0,pc,74.41,74.41,wheel_housings
+1 Make parts,WH-03,Wheel housing back plate,S235JR t3 643.0 x 720.0,in-house,2.0,pc,37.68,75.36,wheel_housings
+1 Make parts,WH-04,"Wheel housing door (hinged, interlocked)",S235JR t3 643.0 x 720.0,in-house,2.0,pc,38.23,76.47,wheel_housings
+1 Make parts,BA-03,Handwheel support post,S355J2H SHS 50x50x3 L1000,in-house,1.0,pc,47.38,47.38,bed_adjust
+1 Make parts,BF-01,Base rail,S355J2H RHS 120x80x5 L4961,in-house,2.0,pc,141.93,283.87,base_frame
+1 Make parts,BF-02,Base cross member,S355J2H RHS 120x80x5 L1120,in-house,5.0,pc,33.97,169.83,base_frame
+1 Make parts,BF-03,"Head cross member, centre",S355J2H RHS 200x120x8 L1120,in-house,1.0,pc,80.88,80.88,base_frame
+1 Make parts,BF-04,"Head cross member, outrigger",S355J2H RHS 200x120x8 L690,in-house,2.0,pc,50.75,101.51,base_frame
+1 Make parts,BF-05,Portal outrigger,S355J2H RHS 120x80x5 L180,in-house,4.0,pc,7.54,30.16,base_frame
+1 Make parts,BF-06,Motor base beam,S355J2H SHS 60x60x4 L410,in-house,2.0,pc,38.57,77.15,base_frame
+1 Make parts,CB-01,Chain channel,S235JR UPN 160 L4581,in-house,2.0,pc,155.66,311.31,conveyor_bed
+1 Make parts,CB-04,"Bed side frame, infeed",S355J2H RHS 100x50x4 L2680,in-house,2.0,pc,55.27,110.53,conveyor_bed
+1 Make parts,CB-05,"Bed side frame, outfeed",S355J2H RHS 100x50x4 L1941,in-house,2.0,pc,40.69,81.39,conveyor_bed
+1 Make parts,CB-11,Bed cross member,S355J2H RHS 60x40x3 L1410,in-house,7.0,pc,15.51,108.58,conveyor_bed
+1 Make parts,CN-01,Operator console pedestal,S355J2H SHS 80x80x3 L1000,in-house,1.0,pc,76.96,76.96,electrical
+1 Make parts,HD-01,Hold-down roller tube (PU coated 5 mm after welding),S235JR Tube 150x8 L1380,in-house,4.0,pc,59.21,236.86,hold_down
+1 Make parts,HD-07,Portal beam,S355J2H RHS 80x40x4 L2315,in-house,2.0,pc,38.41,76.82,hold_down
+1 Make parts,HD-08,Portal post,S355J2H SHS 40x40x3 L1279,in-house,4.0,pc,11.39,45.57,hold_down
+1 Make parts,HS-01,Head beam,S355J2H RHS 200x120x8 L2660,in-house,1.0,pc,188.55,188.55,head_structure
+1 Make parts,HS-02,Head column,S355J2H RHS 200x120x8 L207,in-house,2.0,pc,16.97,33.93,head_structure
+1 Make parts,OT-01,Outfeed table side rail,S355J2H RHS 60x40x3 L1200,in-house,2.0,pc,13.55,27.09,handling
+1 Make parts,OT-02,Outfeed table leg,S355J2H SHS 40x40x3 L735,in-house,4.0,pc,7.6,30.38,handling
+1 Make parts,OT-03,Outfeed table tie,S355J2H SHS 40x40x3 L1320,in-house,2.0,pc,11.69,23.38,handling
+1 Make parts,RT-01,Frame-return table side rail,S355J2H RHS 60x40x3 L4700,in-house,2.0,pc,45.85,91.7,handling
+1 Make parts,RT-02,Frame-return table leg,S355J2H SHS 40x40x3 L770,in-house,4.0,pc,7.84,31.38,handling
+1 Make parts,RT-03,Frame-return table tie,S355J2H SHS 40x40x3 L520,in-house,2.0,pc,6.1,12.19,handling
+1 Make parts,ST-01,Staging table side rail,S355J2H RHS 60x40x3 L1400,in-house,2.0,pc,15.42,30.84,handling
+1 Make parts,ST-02,Staging table leg,S355J2H SHS 40x40x3 L740,in-house,4.0,pc,7.64,30.58,handling
+1 Make parts,ST-03,Staging table tie,S355J2H SHS 40x40x3 L1320,in-house,2.0,pc,11.69,23.38,handling
+1 Make parts,BA-02,Handwheel column shaft,C45 Ø25 x 590,in-house,1.0,pc,55.32,55.32,bed_adjust
+1 Make parts,CB-09,Tail sprocket shaft,C45 Ø50 x 1594,in-house,1.0,pc,236.69,236.69,conveyor_bed
+1 Make parts,CB-10,Head (drive) sprocket shaft,C45 Ø50 x 1854,in-house,1.0,pc,262.06,262.06,conveyor_bed
+1 Make parts,CH-01,Drive wheel shaft,C45 Ø60 x 471,in-house,1.0,pc,130.83,130.83,drive_wheel
+1 Make parts,CH-02,Idler wheel shaft,C45 Ø60 x 360,in-house,1.0,pc,118.0,118.0,idler_wheel_carriage
+1 Make parts,HD-03,Roller axle,C45 Ø30 x 1590,in-house,4.0,pc,75.66,302.63,hold_down
+1 Make parts,TN-03,Lever pivot pin Ø25 (circlips),C45 Ø25 x 80,in-house,1.0,pc,43.13,43.13,tensioner
+1 Make parts,TN-04,"Tension rod (M24 one end, eye end welded)",C45 Ø30 x 230,in-house,1.0,pc,49.19,49.19,tensioner
+1 Make parts,TN-06,Clevis pin Ø20 (circlips),C45 Ø20 x 52,in-house,2.0,pc,21.48,42.97,tensioner
+1 Make parts,HD-01,PU coating 5 mm of the hold-down roller tube (outsourced),service,outsourced,4.0,pc,150.0,600.0,
+2 Mechanical COTS,Frame-return table_gravity_roller_D50,"Gravity roller Ø50, zinc plated, frame-return table",,,23.0,pc,12.0,276.0,handling
+2 Mechanical COTS,Outfeed table_gravity_roller_D50,"Gravity roller Ø50, outfeed table",,,8.0,pc,12.0,96.0,handling
+2 Mechanical COTS,Staging table_gravity_roller_D50,"Gravity roller Ø50, staging table",,,9.0,pc,12.0,108.0,handling
+2 Mechanical COTS,bevel_gearbox_1to1_low,"Bevel gearbox 1:1, bed-adjustment line shaft",,,1.0,pc,180.0,180.0,bed_adjust
+2 Mechanical COTS,bevel_gearbox_1to2_high,"Bevel gearbox 1:2, handwheel",,,1.0,pc,200.0,200.0,bed_adjust
+2 Mechanical COTS,blade_cutting_strand,"Band-saw blade M42 bi-metal 34 x 1.1, 5/8 TPI, welded",6365 mm,,1.0,pc,110.0,110.0,blade
+2 Mechanical COTS,blade_return_strand,"(blade, see above)",included,,1.0,pc,0.0,0.0,blade
+2 Mechanical COTS,blade_wrap,"(blade, see above)",included,,2.0,pc,0.0,0.0,blade
+2 Mechanical COTS,cabinet_plinth,"(cabinet plinth, see electrical)",see electrical,,1.0,pc,0.0,0.0,electrical
+2 Mechanical COTS,chain_16B-1_carrying,Roller chain ISO 606 16B-1,392 links x 2 strands,,19.9,m,28.0,557.2,conveyor_bed
+2 Mechanical COTS,chain_16B-1_return,"(chain, see above)",included,,2.0,pc,0.0,0.0,conveyor_bed
+2 Mechanical COTS,chain_guide_UHMW_40x10,UHMW-PE chain guide 40 x 10,per metre,,19.0,m,9.0,171.0,conveyor_bed
+2 Mechanical COTS,cutting_motor_18k5_IEC180M_brake,Cutting motor 18.5 kW 4-pole IE3 IEC 180M B3 with spring-applied brake,">= 41 Nm brake, thermistors",,1.0,pc,1800.0,1800.0,cutting_drive
+2 Mechanical COTS,cutting_motor_shaft,(cutting motor),included,,1.0,pc,0.0,0.0,cutting_drive
+2 Mechanical COTS,cutting_motor_terminal_box,(cutting motor),included,,1.0,pc,0.0,0.0,cutting_drive
+2 Mechanical COTS,drive_flywheel_hub,(flywheel),included,,1.0,pc,0.0,0.0,drive_wheel
+2 Mechanical COTS,drive_flywheel_rim,"Flywheel Ø600, cast iron, balanced G6.3, bored + keyed",drive wheel,,1.0,pc,850.0,850.0,drive_wheel
+2 Mechanical COTS,drive_flywheel_web,(flywheel),included,,1.0,pc,0.0,0.0,drive_wheel
+2 Mechanical COTS,drive_pillow_block_UCP212,Pillow-block bearing UCP212,,,2.0,pc,45.0,90.0,drive_wheel
+2 Mechanical COTS,drive_tyre_PU,PU tyre cast on the wheel rim,,,1.0,pc,150.0,150.0,drive_wheel
+2 Mechanical COTS,electrical_cabinet_800x400x1900,"(cabinet, see electrical)",see electrical,,1.0,pc,0.0,0.0,electrical
+2 Mechanical COTS,extraction_manifold_3in_1out,"Extraction manifold 2 x Ø120 + Ø80 -> Ø180, galvanised",,,1.0,pc,180.0,180.0,extraction
+2 Mechanical COTS,extraction_spigot_D120,"Extraction spigot, galvanised",,,1.0,pc,25.0,25.0,wheel_housings
+2 Mechanical COTS,extraction_spigot_D80,"Extraction spigot, galvanised",,,1.0,pc,25.0,25.0,wheel_housings
+2 Mechanical COTS,feed_gearbox_helical_bevel_i40_hollow45,"Helical-bevel gearbox i = 40, hollow shaft Ø45, torque arm",>= 561 Nm,,1.0,pc,850.0,850.0,feed_drive
+2 Mechanical COTS,feed_motor_1k5_IEC90L,Feed motor 1.5 kW 4-pole IE3 IEC 90L,,,1.0,pc,220.0,220.0,feed_drive
+2 Mechanical COTS,flange_bearing_UCF210,Flange bearing UCF210,,,4.0,pc,35.0,140.0,conveyor_bed
+2 Mechanical COTS,guide_backup_bearing,Blade guide set: carbide pads + back-up bearing,per side,,2.0,pc,350.0,700.0,head_structure
+2 Mechanical COTS,guide_rod_D16,"(guide units, see pneumatics)",see pneumatics,,16.0,pc,0.0,0.0,hold_down
+2 Mechanical COTS,guide_unit_FENG-40,"(guide units, see pneumatics 2A1-2A8)",see pneumatics,,8.0,pc,0.0,0.0,hold_down
+2 Mechanical COTS,handwheel_D300_position_indicator,Handwheel Ø300 + digital position indicator + clamp,,,1.0,pc,180.0,180.0,bed_adjust
+2 Mechanical COTS,handwheel_hub,(handwheel),included,,1.0,pc,0.0,0.0,bed_adjust
+2 Mechanical COTS,hd_cylinder_ISO15552_D40x125,"(cylinders 2A1-2A8, see pneumatics)",see pneumatics,,8.0,pc,0.0,0.0,hold_down
+2 Mechanical COTS,hd_cylinder_rod,"(cylinders 2A1-2A8, see pneumatics)",see pneumatics,,8.0,pc,0.0,0.0,hold_down
+2 Mechanical COTS,idler_flywheel_hub,(flywheel),included,,1.0,pc,0.0,0.0,idler_wheel_carriage
+2 Mechanical COTS,idler_flywheel_rim,"Flywheel Ø600, cast iron, balanced G6.3, bored + keyed",idler wheel,,1.0,pc,850.0,850.0,idler_wheel_carriage
+2 Mechanical COTS,idler_flywheel_web,(flywheel),included,,1.0,pc,0.0,0.0,idler_wheel_carriage
+2 Mechanical COTS,idler_pillow_block_UCP212,Pillow-block bearing UCP212,,,2.0,pc,45.0,90.0,idler_wheel_carriage
+2 Mechanical COTS,idler_tyre_PU,PU tyre cast on the wheel rim,,,1.0,pc,150.0,150.0,idler_wheel_carriage
+2 Mechanical COTS,jack_screw_Tr30x6,(screw jack spindle),included,,6.0,pc,0.0,0.0,conveyor_bed
+2 Mechanical COTS,linear_block,"Profile-rail carriage size 25, flanged",,,2.0,pc,90.0,180.0,idler_wheel_carriage
+2 Mechanical COTS,linear_rail,"Profile rail size 25, cut to length",tension carriage,,2.0,pc,120.0,240.0,idler_wheel_carriage
+2 Mechanical COTS,motor_pulley_SPB160x4,V-belt pulley SPB 160 x 4 grooves + taper bush,,,1.0,pc,90.0,90.0,cutting_drive
+2 Mechanical COTS,operator_console_E_stop,"(operator station, see electrical)",see electrical,,1.0,pc,0.0,0.0,electrical
+2 Mechanical COTS,screw_jack_Tr30x6,"Screw jack Tr 30x6, self-locking, translating screw",,,6.0,pc,320.0,1920.0,bed_adjust
+2 Mechanical COTS,spiral_duct_D120_hopper,Spiral duct Ø120 + clamps,,,1.0,pc,40.0,40.0,extraction
+2 Mechanical COTS,spiral_duct_D180_outlet,Spiral duct Ø180 + clamps,,,1.0,pc,30.0,30.0,extraction
+2 Mechanical COTS,sprocket_16B_z17,"Sprocket 16B-1 z17, bored + keyed",,,4.0,pc,55.0,220.0,conveyor_bed
+2 Mechanical COTS,sync_chain_10B,Jack synchronisation: chain 10B-1 + 8 sprockets + tensioner,lump,,1.0,set,450.0,450.0,bed_adjust
+2 Mechanical COTS,sync_chain_10B_cross,(synchronisation chain),included,,2.0,pc,0.0,0.0,bed_adjust
+2 Mechanical COTS,sync_chain_10B_to_handwheel,(synchronisation chain),included,,1.0,pc,0.0,0.0,bed_adjust
+2 Mechanical COTS,tension_cylinder_ISO15552_D160x125,"(cylinder 1A1, see pneumatics)",see pneumatics,,1.0,pc,0.0,0.0,tensioner
+2 Mechanical COTS,tension_cylinder_rod,"(cylinder 1A1, see pneumatics)",see pneumatics,,1.0,pc,0.0,0.0,tensioner
+2 Mechanical COTS,trip_flap_safety_hinge_switch,"(safety hinge switches -BG3, see electrical)",see electrical,,2.0,pc,0.0,0.0,guards
+2 Mechanical COTS,wheel_pulley_SPB400x4,V-belt pulley SPB 400 x 4 grooves + taper bush,,,1.0,pc,280.0,280.0,drive_wheel
+2 Mechanical COTS,(not in CAD),"V-belt SPB, matched set",,,4.0,pc,22.0,88.0,various
+2 Mechanical COTS,(not in CAD),"Deep-groove bearing 6206-2RS, hold-down rollers",,,8.0,pc,6.0,48.0,various
+2 Mechanical COTS,(not in CAD),Chain attachment link K1 16B (pushers),,,14.0,pc,9.0,126.0,various
+2 Mechanical COTS,(not in CAD),"Strip curtain PVC, infeed / outfeed openings",,,2.0,pc,120.0,240.0,various
+2 Mechanical COTS,(not in CAD),Extraction hoses housings -> manifold + clamps,,,1.0,set,150.0,150.0,various
+2 Mechanical COTS,(not in CAD),Levelling feet / anchors,,,8.0,pc,15.0,120.0,various
+2 Mechanical COTS,(not in CAD),"Fasteners, keys, pins, washers, thread locker, lubricants",,,1.0,lump,600.0,600.0,various
+2 Mechanical COTS,(not in CAD),"Nameplate, CE marking, safety pictograms",,,1.0,set,80.0,80.0,various
+3 Pneumatics,0S1,"Pressure switch, supply low","SPAN pressure sensor, PNP output",Festo,1.0,pc,180.0,180.0,pneumatics
+3 Pneumatics,0V0,Main pressure regulator with gauge,MS6-LR regulator + MA gauge,Festo,1.0,pc,170.0,170.0,pneumatics
+3 Pneumatics,0V1,"Safety exhaust valve with soft start, redundant, internally monitored","MS6-SV-E safety valve (soft start, PL e)",Festo,1.0,pc,1100.0,1100.0,pneumatics
+3 Pneumatics,0Z1,"Main shut-off valve, manual, lockable, exhausting (3/2)","MS6-EM1 on-off valve, lockable",Festo,1.0,pc,160.0,160.0,pneumatics
+3 Pneumatics,0Z2,Filter / water separator with automatic drain,"MS6-LF filter, auto drain",Festo,1.0,pc,150.0,150.0,pneumatics
+3 Pneumatics,0Z3,"Silencer, safety-valve exhaust",U-1/2 silencer,Festo,1.0,pc,25.0,25.0,pneumatics
+3 Pneumatics,0Z4,Valve terminal,"VTUG valve terminal, VUVG-14 valves",Festo,1.0,pc,750.0,750.0,pneumatics
+3 Pneumatics,1A1,Cylinder ISO 15552 Ø160/40 x 125,DSBG-160-125-PPVA-N3,Festo,1.0,pc,650.0,650.0,pneumatics
+3 Pneumatics,1S1,"Pressure transducer, blade tension","SPAN, 4-20 mA analogue variant",Festo,1.0,pc,220.0,220.0,pneumatics
+3 Pneumatics,1S2,"Linear position sensor, tension carriage","linear transducer 50 mm, 4-20 mA (e.g. Gefran)",electrical supplier,1.0,pc,250.0,250.0,pneumatics
+3 Pneumatics,1S3,"Safety position switch, carriage over-travel (blade break)","safety position switch (e.g. Pizzato, Schmersal)",electrical supplier,1.0,pc,90.0,90.0,pneumatics
+3 Pneumatics,1V1,Check valve,H non-return valve,Festo,1.0,pc,25.0,25.0,pneumatics
+3 Pneumatics,1V2,"Precision pressure regulator, self-relieving, reverse-flow function","LRP precision regulator, lockable",Festo,1.0,pc,260.0,260.0,pneumatics
+3 Pneumatics,1V3,"Solenoid valve 5/2 monostable, dual-pressure supply (ports 3/5)","VUVG-L14 M52 in-line (reversible operation, to confirm)",Festo,1.0,pc,120.0,120.0,pneumatics
+3 Pneumatics,1V4,"Pressure regulator, carriage release",MS4-LR regulator,Festo,1.0,pc,90.0,90.0,pneumatics
+3 Pneumatics,1V5,"One-way flow control, meter-out, rod side",GRLA exhaust flow control,Festo,1.0,pc,25.0,25.0,pneumatics
+3 Pneumatics,1V6,"Tension circuit shut-off, manual, lockable, exhausting (3/2)","MS4-EM1 on-off valve, lockable",Festo,1.0,pc,110.0,110.0,pneumatics
+3 Pneumatics,1Z1,Air reservoir 10 L,CRVZS-10 air reservoir,Festo,1.0,pc,380.0,380.0,pneumatics
+3 Pneumatics,1Z2,"Pressure gauge Ø63, class 1.0",MA-63 gauge,Festo,1.0,pc,35.0,35.0,pneumatics
+3 Pneumatics,1Z3,Silencer,U-1/4 silencer,Festo,1.0,pc,10.0,10.0,pneumatics
+3 Pneumatics,2A1-2A8,Cylinder ISO 15552 Ø40/16 x 125 with guide unit (2 per roller),DSBC-40-125-PPVA-N3 + FENG-40-125-KF,Festo,8.0,pc,330.0,2640.0,pneumatics
+3 Pneumatics,2S1-2S4,"Cylinder sensor, roller UP (1 per roller)","SMT-8M-A, PNP, M8",Festo,4.0,pc,45.0,180.0,pneumatics
+3 Pneumatics,2V1,"Pressure regulator, hold-down zone of the valve terminal",MS6-LR regulator + gauge,Festo,1.0,pc,140.0,140.0,pneumatics
+3 Pneumatics,2V2,"Solenoid valve 5/3 exhaust centre (APB), roller 1",VUVG-14 M53E on VTUG,Festo,1.0,pc,140.0,140.0,pneumatics
+3 Pneumatics,2V3,"Solenoid valve 5/3 exhaust centre (APB), roller 2",VUVG-14 M53E on VTUG,Festo,1.0,pc,140.0,140.0,pneumatics
+3 Pneumatics,2V4,"Solenoid valve 5/3 exhaust centre (APB), roller 3",VUVG-14 M53E on VTUG,Festo,1.0,pc,140.0,140.0,pneumatics
+3 Pneumatics,2V5,"Solenoid valve 5/3 exhaust centre (APB), roller 4",VUVG-14 M53E on VTUG,Festo,1.0,pc,140.0,140.0,pneumatics
+3 Pneumatics,2V6-2V13,"One-way flow control, meter-out (2 per roller)",GR-QS-8 in-line flow control,Festo,8.0,pc,18.0,144.0,pneumatics
+3 Pneumatics,2Z1,"Silencer, valve terminal exhaust",U-3/8 silencer,Festo,1.0,pc,15.0,15.0,pneumatics
+3 Pneumatics,3V1,"Solenoid valve 2/2 NC (on valve terminal), micro-mist",VUVG-14 3/2 NC on VTUG (used as 2/2),Festo,1.0,pc,95.0,95.0,pneumatics
+3 Pneumatics,3Z1,"Minimum-quantity lubrication unit (MQL), external mixing","e.g. Dropsa Vectolub, Unist",MQL specialist,1.0,pc,650.0,650.0,pneumatics
+3 Pneumatics,3Z2-3Z3,"MQL nozzle, flexible arm",nozzles supplied with 3Z1,MQL specialist,2.0,pc,60.0,120.0,pneumatics
+3 Pneumatics,4V1,"Pressure regulator, blow-off",MS4-LR regulator,Festo,1.0,pc,90.0,90.0,pneumatics
+3 Pneumatics,4V2,"Solenoid valve 2/2 NC (on valve terminal), blow-off",VUVG-14 3/2 NC on VTUG (used as 2/2),Festo,1.0,pc,95.0,95.0,pneumatics
+3 Pneumatics,4Z1-4Z2,"Flat jet nozzle, wheel tyres / guides",safety flat nozzle (e.g. Silvent),blow-off nozzles,2.0,pc,25.0,50.0,pneumatics
+3 Pneumatics,5V1-5V2,Spare 5/3 positions + blanking plates on the valve terminal (FD-01),VTUG blanking plates (spare positions),Festo,2.0,pc,15.0,30.0,pneumatics
+3 Pneumatics,-,"Tubing PA 6/8, push-in fittings, DN15 aluminium distribution, brackets",,,1.0,pc,450.0,450.0,pneumatics
+4 Electrical / automation,-KF1,Siemens S7-1200 F-CPU,"CPU 1215FC DC/DC/DC (14 DI, 10 DQ, 2 AI, 6 HSC, 2 PROFINET ports, Safety Advanced)",Siemens / electrical,1.0,pc,1250.0,1250.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1221 DI 16 x 24 V DC,slot 2,Siemens / electrical,1.0,pc,230.0,230.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1221 DI 16 x 24 V DC,slot 3,Siemens / electrical,1.0,pc,230.0,230.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1231 AI 4 x 13 bit (4-20 mA),slot 4,Siemens / electrical,1.0,pc,330.0,330.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors),slot 5,Siemens / electrical,1.0,pc,620.0,620.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors),slot 6,Siemens / electrical,1.0,pc,620.0,620.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1226 F-DQ 4 x 24 V DC (PM switching),slot 7,Siemens / electrical,1.0,pc,520.0,520.0,automation (Phase 4)
+4 Electrical / automation,-KF1,SM 1226 F-DQ 4 x 24 V DC (PM switching),slot 8,Siemens / electrical,1.0,pc,520.0,520.0,automation (Phase 4)
+4 Electrical / automation,-PF2,"HMI panel 7"" PROFINET (KTP700 Basic PN class)","alarms, blade table, settings",Siemens / electrical,1.0,pc,700.0,700.0,automation (Phase 4)
+4 Electrical / automation,-KF3,"PROFINET switch, unmanaged 4-port (CSM 1277 class)",,Siemens / electrical,1.0,pc,160.0,160.0,automation (Phase 4)
+4 Electrical / automation,-TA1,SINAMICS G120: CU240E-2 PN-F + PM240-2,"18.5 kW high-overload rating, integrated brake chopper + braking resistor, Safety Integrated STO/SS1 via PROFIsafe",Siemens / electrical,1.0,pc,3650.0,3650.0,automation (Phase 4)
+4 Electrical / automation,-TA2,SINAMICS G120: CU240E-2 PN-F + PM240-2,"1.5 kW, STO via PROFIsafe",Siemens / electrical,1.0,pc,1150.0,1150.0,automation (Phase 4)
+4 Electrical / automation,-BG10,Incremental encoder HTL 24 V,"1024 ppr A/B, on the idler sprocket shaft",Siemens / electrical,1.0,pc,220.0,220.0,automation (Phase 4)
+4 Electrical / automation,-BG11,Laser distance sensor 4-20 mA,"0-250 mm above the conveyor, response <= 5 ms",Siemens / electrical,1.0,pc,420.0,420.0,automation (Phase 4)
+4 Electrical / automation,-BG12/-BG13,Inductive sensor PNP M18 + target disc,"60 targets per revolution, >= 1 kHz",Siemens / electrical,2.0,pc,60.0,120.0,automation (Phase 4)
+4 Electrical / automation,-BG1/-BG2,"Interlock with guard locking (power to unlock), 2 OSSD","EN ISO 14119 type 2/4, PL d, with escape release",Siemens / electrical,2.0,pc,380.0,760.0,automation (Phase 4)
+4 Electrical / automation,-BG3,"Safety hinge switch, positive opening (trip flap TF-01)","flap hangs on the 2 hinge switches, switching angle <= 5 deg (CAD TF-01 / TG-06)",Siemens / electrical,2.0,pc,170.0,340.0,automation (Phase 4)
+4 Electrical / automation,-BG5,"Position switch, nail drawer",,Siemens / electrical,1.0,pc,40.0,40.0,automation (Phase 4)
+4 Electrical / automation,-BF1,"Differential pressure switch, extraction duct",airflow OK,Siemens / electrical,1.0,pc,90.0,90.0,automation (Phase 4)
+4 Electrical / automation,-SF1..-SF4,"Emergency stop, 2 NC, positive opening",EN ISO 13850,Siemens / electrical,4.0,pc,75.0,300.0,automation (Phase 4)
+4 Electrical / automation,-SF10..-SF17,Push buttons / key selector / illuminated buttons,"infeed, outfeed stations",Siemens / electrical,8.0,pc,35.0,280.0,automation (Phase 4)
+4 Electrical / automation,-PF1,Stack light red / amber / green + buzzer,,Siemens / electrical,1.0,pc,160.0,160.0,automation (Phase 4)
+4 Electrical / automation,-KF2,"Interface relay, extraction unit",,Siemens / electrical,1.0,pc,25.0,25.0,automation (Phase 4)
+4 Electrical / automation,-GF1,24 V DC power supply 10 A (SITOP class),,Siemens / electrical,1.0,pc,180.0,180.0,automation (Phase 4)
+4 Electrical / automation,-,Floor-standing enclosure 800 x 400 x 1900 + plinth,pc,electrical,1.0,pc,950.0,950.0,cabinet and wiring
+4 Electrical / automation,-,"Main disconnect switch 63 A, lockable, door coupled",pc,electrical,1.0,pc,150.0,150.0,cabinet and wiring
+4 Electrical / automation,-,Fuses / fuse holders and circuit breakers for the drives and 24 V distribution,set,electrical,1.0,pc,280.0,280.0,cabinet and wiring
+4 Electrical / automation,-,"Terminals, DIN rails, cable ducts, wire markers",lump,electrical,1.0,pc,430.0,430.0,cabinet and wiring
+4 Electrical / automation,-,Cabinet fan with filter + outlet filter (drive losses ~0.6 kW),set,electrical,1.0,pc,150.0,150.0,cabinet and wiring
+4 Electrical / automation,-,Cabinet light and service socket,set,electrical,1.0,pc,60.0,60.0,cabinet and wiring
+4 Electrical / automation,-,"Operator station enclosures (infeed, outfeed)",pc,electrical,2.0,pc,90.0,180.0,cabinet and wiring
+4 Electrical / automation,-,"Motor cables, shielded (cutting 4G10, feed 4G1.5)",lump,electrical,1.0,pc,180.0,180.0,cabinet and wiring
+4 Electrical / automation,-,"Sensor / control cables, M12 cordsets, PROFINET cables",lump,electrical,1.0,pc,575.0,575.0,cabinet and wiring
+4 Electrical / automation,-,"Cable trays, protective conduit, machine junction boxes",lump,electrical,1.0,pc,460.0,460.0,cabinet and wiring
+4 Electrical / automation,-,Earthing / equipotential bonding,lump,electrical,1.0,pc,60.0,60.0,cabinet and wiring

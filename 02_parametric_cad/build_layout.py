@@ -31,7 +31,7 @@ from build123d import (Compound, ExportDXF, ExportSVG, LineType, Pos, Unit,  # n
 
 from cad_lib import box  # noqa: E402
 import export_manufacturing as em  # noqa: E402
-from layout_params import FI, L, RES  # noqa: E402
+from layout_params import FI, L, RES, ROOT  # noqa: E402
 import sa_conveyor  # noqa: E402
 import sa_frame_head  # noqa: E402
 import sa_handling_pallets  # noqa: E402
@@ -167,6 +167,12 @@ def main() -> int:
     d_out = L.tunnel_x[1] - L.blade_w
     opening = L.tunnel_open_z[1] - L.tunnel_open_z[0]
     sd_req = 850.0   # EN ISO 13857 Table 4, upper limb through openings > 120 mm
+    # trip flap (SF-04): clearance over the highest pallet, free swing of the lower edge into the tunnel
+    flap_len = L.trip_flap_top_z - L.tunnel_open_z[1]
+    flap_clear = L.tunnel_open_z[1] - (L.z_bed_nom + L.pallet_h_max)
+    flap_swing = min(flap_len, (min(L.roller_x) - L.roller_d / 2) - (L.tunnel_x[0] + L.sheet_t + L.trip_flap_t))
+    plc_res = ROOT / "04_plc_automation" / "output" / "plc_results.json"
+    flap_req = json.loads(plc_res.read_text())["rundown"]["flap_overtravel_min"] * 1e3 if plc_res.exists() else 0.0
 
     # ------------------------------------------------------------------ manufacturing (2b)
     parts = em.collect(subs)
@@ -234,6 +240,9 @@ def main() -> int:
         f"| Safety distance infeed opening -> blade (EN ISO 13857, e = {opening:.0f} > 120 mm) | {d_in:.0f} mm >= {sd_req:.0f} | {ok(d_in >= sd_req)} |",
         f"| Safety distance outfeed opening -> blade back edge | {d_out:.0f} mm >= {sd_req:.0f} | {ok(d_out >= sd_req)} |",
         f"| Tunnel opening height vs max pallet {L.pallet_h_max:.0f} mm | {opening:.0f} mm | {ok(opening > L.pallet_h_max + 30)} |",
+        f"| Trip flap (SF-04): clearance over the highest pallet | {flap_clear:.0f} mm (>= 20) | {ok(flap_clear >= 20)} |",
+        f"| Trip flap: free swing of the lower edge into the tunnel (Phase 4 stopping distance x 2 = "
+        f"{flap_req:.0f} mm) | {flap_swing:.0f} mm | {ok(flap_swing >= flap_req)} |",
         f"| FD-01 floor area for the future turnover flipper kept free (X {L.flipper_zone[0]:.0f}-"
         f"{L.flipper_zone[1]:.0f}, Y {L.flipper_zone[2]:.0f}-{L.flipper_zone[3]:.0f}) | {len(fz_hits)} parts inside | "
         f"{ok(not fz_hits)} |",

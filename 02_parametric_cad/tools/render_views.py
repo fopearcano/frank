@@ -34,6 +34,8 @@ VIEWS = [   # hide / ghost match glTF node names (part labels and sub-assembly n
     ("side_left", "view=side:1.7&hide=electrical&ghost=guards,wheel_housings,BG-"
                   "&title=Side%20view%20from%20the%20left"),
     ("outfeed_iso", "view=iso_out:1.9&ghost=guards,wheel_housings,BG-&title=View%20from%20the%20outfeed"),
+    ("trip_flap_infeed", "view=front:6&target=-1.0,1.05,0&hide=handling,electrical"
+                         "&title=Infeed%20tunnel%20with%20trip%20flap%20(SF-04)"),
     ("tensioner_closeup", "view=iso_out:7&target=0.2,0.45,-1.35&hide=handling&ghost=wheel_housings,guards"
                           "&title=Blade%20tensioner%20(idler%20side)"),
 ]

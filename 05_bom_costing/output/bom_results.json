@@ -1,0 +1,48 @@
+{
+  "categories": {
+    "Make parts: material": 3597,
+    "Make parts: laser, bending, saw, machining": 2806,
+    "Make parts: services (PU coating)": 600,
+    "Fabrication (fit-up, welding, sheet-metal assembly)": 2695,
+    "Blasting and painting": 1269,
+    "Mechanical COTS": 12900,
+    "Pneumatics (Festo + MQL)": 10059,
+    "Electrical and automation": 16390,
+    "Labour: assembly, wiring, commissioning": 14820
+  },
+  "direct": 65136,
+  "contingency": 6514,
+  "manufacturing_cost": 71650,
+  "indicative_price": 103892,
+  "accuracy": "+/-30 %",
+  "range": [
+    50155,
+    93145
+  ],
+  "one_off": 9600,
+  "notified_body_if_required": 8000,
+  "by_subassembly": {
+    "conveyor_bed": 3629,
+    "bed_adjust": 3162,
+    "hold_down": 2398,
+    "cutting_drive": 2192,
+    "idler_wheel_carriage": 1660,
+    "head_structure": 1630,
+    "drive_wheel": 1501,
+    "base_frame": 1486,
+    "various": 1452,
+    "handling": 1086,
+    "feed_drive": 1070,
+    "guards": 1022,
+    "wheel_housings": 578,
+    "extraction": 476,
+    "tensioner": 318,
+    "blade": 110,
+    "electrical": 96
+  },
+  "bom_lines": 216,
+  "mass_kg": 2843,
+  "labour_hours": 320.0,
+  "fabrication_hours": 64.2,
+  "paint_m2": 63.5
+}
