@@ -31,6 +31,47 @@ def _json(rel):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def lo_recalc(budget, arch):
+    """Independent recalculation of the XLSX formulas with LibreOffice (if installed)."""
+    import shutil
+    import subprocess
+    import tempfile
+    import openpyxl
+    soffice = shutil.which("soffice")
+    if not soffice:
+        rec("LibreOffice recalculation", "OPEN", "soffice not installed: formulas not independently recalculated")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        files = {"budget": ROOT / "05_bom_costing/input/FRANK_budget_riprogettazione.xlsx",
+                 "arch": ROOT / "05_bom_costing/output/architecture_study.xlsx"}
+        for k, f in files.items():
+            shutil.copy(f, t / f"{k}.xlsx")
+        subprocess.run([soffice, "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML",
+                        "--outdir", str(t / "out"), str(t / "budget.xlsx"), str(t / "arch.xlsx")],
+                       capture_output=True, timeout=300)
+        b = openpyxl.load_workbook(t / "out/budget.xlsx", data_only=True)["Budget"]
+        diffs = [c for c, v in (("C9", budget["recomputed"]["compliance_gross"]),
+                                ("C10", budget["recomputed"]["purchase_capacity_net"]),
+                                ("C44", budget["recomputed"]["previous_total_gross"]),
+                                ("C45", budget["recomputed"]["previous_margin"]))
+                 if abs(b[c].value - v) > 1e-6]
+        rec("owner workbook recalculated by LibreOffice", "FAIL" if diffs else "PASS",
+            f"differences {diffs}" if diffs else "C9, C10, C44, C45 equal to budget_import")
+        if arch:
+            ws = openpyxl.load_workbook(t / "out/arch.xlsx", data_only=True)["Summary"]
+            hdr = [c.value for c in ws[1]]
+            n = bad = 0
+            for row in ws.iter_rows(min_row=2, values_only=True):
+                lo = dict(zip(hdr, row))
+                tt = arch["configs"][row[0]]["totals"]
+                for k, py in (("Purchases net", tt["net"]), ("Total gross", tt["total_gross"])):
+                    n += 1
+                    bad += abs(lo[k] - py) > 0.01
+            rec("architecture_study.xlsx recalculated by LibreOffice", "FAIL" if bad else "PASS",
+                f"{n - bad}/{n} totals equal to the Python engine")
+
+
 def main() -> int:
     sizing = _json("01_sizing_calculations/results/sizing_results.json")
     layout = _json("02_parametric_cad/output/layout_results.json")
@@ -94,6 +135,7 @@ def main() -> int:
             st = "FAIL" if t["total_gross"] > cap else ("OPEN" if t["missing"] else "PASS")
             rec(f"budget cap: {name}", st, f"total gross {t['total_gross']:,.0f} vs cap {cap:,.0f}; "
                 f"documented net {t['documented_net']:,.0f} of {t['net']:,.0f}; missing {len(t['missing'])}")
+    lo_recalc(budget, arch)
     ce = list((ROOT / "06_ce_documentation").glob("*.md"))
     rec("CE documentation", "OPEN" if len(ce) <= 1 else "PASS", f"{len(ce)} markdown files (audit point 7)")
 
