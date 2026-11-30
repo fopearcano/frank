@@ -75,7 +75,8 @@ def _tensioner(rep, res) -> dict:
     dp_rel = dv / (PNEU.tension_reservoir + v_cyl)
     rep.p(f"**Selected: ISO 15552 Ø{sel['bore']*1e3:.0f}/{sel['rod']*1e3:.0f} x "
           f"{sel['stroke']*1e3:.0f} mm, lever 1:{sel['ratio']:g}** (smallest bore within the pressure "
-          "limit). Precision regulator setpoints (proportional regulator, 0-10 V from PLC):")
+          "limit). Precision regulator setpoints (manual self-relieving precision regulator, set per "
+          "blade from the table shown on the HMI; D-17 replaces the proportional regulator):")
     rep.table(["Blade", "Tension stress", "F_cyl [kN]", "p_set [bar]"], set_rows)
     rep.bullets([
         f"Dedicated {PNEU.tension_reservoir*1e3:.0f} L reservoir behind a check valve: with supply lost, a "

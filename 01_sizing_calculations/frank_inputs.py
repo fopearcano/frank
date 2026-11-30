@@ -329,6 +329,35 @@ FLIPPER = FlipperProvision()
 
 
 # =============================================================================
+# Phase 3 - pneumatic circuit design inputs (03_pneumatics)
+# =============================================================================
+@dataclass(frozen=True)
+class PneumaticCircuitSpec:
+    main_regulator_bar: float = 5.5       # main regulator after the FRL (supply 6-8 bar)
+    supply_low_bar: float = 5.0           # pressure switch: below -> controlled stop
+    tension_release_bar: float = 2.0      # rod-side pressure retracting the carriage (blade change)
+    tension_hold_min_bar: float = 4.2     # reservoir must stay above max tension setpoint + margin
+    tension_leak_NL_min: float = 0.5      # ASSUMPTION leakage of the tension circuit
+    blow_bar: float = 3.0
+    hd_stroke_time: float = 0.5           # [s] ASSUMPTION hold-down roller up/down time
+    hd_simultaneous_rollers: int = 2      # rollers moving at the same time (worst case)
+    flipper_stroke_time: float = 1.5      # [s] FD-01 provision, one page cylinder
+    valve_dp_allow_bar: float = 0.3       # pressure drop allowed across a valve at peak flow
+    qn_ref_p2_abs_bar: float = 6.013      # QN reference: 6 bar g inlet, 1 bar drop
+    main_velocity_max: float = 15.0       # [m/s] main line design velocity
+    branch_velocity_max: float = 25.0     # [m/s] short valve-to-cylinder lines
+    tubes_mm: tuple = ((6, 4), (8, 6), (10, 8), (12, 9), (16, 12))       # PA/PU tube OD/ID
+    pipes_mm: tuple = (("DN15", 16.1), ("DN20", 21.6), ("DN25", 27.2))   # main distribution
+    hd_line_length: float = 3.0           # [m] valve terminal to each hold-down cylinder line
+    header_length: float = 3.0            # [m] DN header after the safety valve
+    safety_valve_qn_exhaust: float = 2500.0   # [NL/min] ASSUMPTION exhaust capacity, G1/2 safety valve
+    exhaust_residual_bar: float = 0.5     # "exhausted" threshold for the exhaust-time estimate
+
+
+PNEU_CIRCUIT = PneumaticCircuitSpec()
+
+
+# =============================================================================
 # Conveyor-bed height adjustment (D-12, adopted from the owner's reference machine):
 # the blade is fixed, the conveyor bed is raised/lowered by 4 screw jacks
 # synchronised by a roller chain and driven by a handwheel.

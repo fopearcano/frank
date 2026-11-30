@@ -1,0 +1,37 @@
+Type,Tag,Description,Signal,Component
+F-DO,0V1-Y1,"Safety exhaust valve, channel 1",24 V DC,0V1
+F-DO,0V1-Y2,"Safety exhaust valve, channel 2",24 V DC,0V1
+DI,0V1-S1,Safety exhaust valve monitoring (switched),PNP,0V1
+DI,0S1,Supply pressure OK,PNP,0S1
+DO,1V3-Y1,"Tension carriage RELEASE (blade change only, blade stopped)",24 V DC,1V3
+AI,1S1,Blade tension pressure,4-20 mA,1S1
+AI,1S2,Tension carriage position,4-20 mA,1S2
+F-DI,1S3,Carriage over-travel / blade break (2 NC),2 x 24 V DC,1S3
+DO,2V2-Y1,Hold-down roller 1 DOWN,24 V DC,2V2
+DO,2V2-Y2,Hold-down roller 1 UP,24 V DC,2V2
+DI,2S1,Hold-down roller 1 is UP,PNP,2S1
+DO,2V3-Y1,Hold-down roller 2 DOWN,24 V DC,2V3
+DO,2V3-Y2,Hold-down roller 2 UP,24 V DC,2V3
+DI,2S2,Hold-down roller 2 is UP,PNP,2S2
+DO,2V4-Y1,Hold-down roller 3 DOWN,24 V DC,2V4
+DO,2V4-Y2,Hold-down roller 3 UP,24 V DC,2V4
+DI,2S3,Hold-down roller 3 is UP,PNP,2S3
+DO,2V5-Y1,Hold-down roller 4 DOWN,24 V DC,2V5
+DO,2V5-Y2,Hold-down roller 4 UP,24 V DC,2V5
+DI,2S4,Hold-down roller 4 is UP,PNP,2S4
+DO,3V1-Y1,Micro-mist ON,24 V DC,3V1
+DI,3Z1-S1,MQL oil level low,PNP,3Z1
+DO,4V2-Y1,Blow-off pulse,24 V DC,4V2
+DO,5V1-Y1,FD-01 spare valve coil,24 V DC,5V1
+DO,5V1-Y2,FD-01 spare valve coil,24 V DC,5V1
+DO,5V1-Y3,FD-01 spare valve coil,24 V DC,5V2
+DO,5V1-Y4,FD-01 spare valve coil,24 V DC,5V2
+DI,5S1,FD-01 spare input,PNP,-
+DI,5S2,FD-01 spare input,PNP,-
+DI,5S3,FD-01 spare input,PNP,-
+DI,5S4,FD-01 spare input,PNP,-
+DI,5S5,FD-01 spare input,PNP,-
+DI,5S6,FD-01 spare input,PNP,-
+DI,5S7,FD-01 spare input,PNP,-
+DI,5S8,FD-01 spare input,PNP,-
+F-DI,5S9,FD-01 spare safety input (flipping-zone protective device),2 x 24 V DC,-

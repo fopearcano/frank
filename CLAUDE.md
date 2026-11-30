@@ -58,7 +58,7 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
 |---|---|
 | `01_sizing_calculations/` | Python sizing scripts: cutting power, torque, blade speed, tension, feed drive, cylinders. Output in `results/` |
 | `02_parametric_cad/` | build123d / CadQuery scripts exporting .STEP and .DXF |
-| `03_pneumatics/` | Logical schematics, cylinder sizing, pneumatic BOM |
+| `03_pneumatics/` | Pneumatic circuit (ISO 1219 diagram SVG/DXF/PNG), sizing, BOM, I/O list, safety functions |
 | `04_plc_automation/` | I/O list, safety logic, IEC 61131-3 Structured Text |
 | `05_bom_costing/` | Scripts generating the full BOM (.xlsx / .csv) with cost estimates |
 | `06_ce_documentation/` | Risk assessment, technical file, operator manual (in Italian) |
@@ -95,9 +95,9 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   c = P_cut/v^0.7, feed cap 1.3 x v_sust across block gaps), pre-stall guard at 8 % filtered
   blade-speed drop, jam at 145 % P_n / 0.5 s, band-slip detection via speed sensors on both wheels.
 - **D-09 Blade tensioner:** constant-force pneumatic, ISO 15552 Ø160/40 x 125 acting through a
-  1:2.5 lever on the idler-wheel carriage (40 mm stroke, linear guides). Proportional regulator
-  1.8–3.9 bar, dedicated 10 L reservoir behind a check valve, pressure transducer and carriage
-  position sensor (blade break).
+  1:2.5 lever on the idler-wheel carriage (40 mm stroke, linear guides). Precision regulator
+  1.8–3.9 bar (manual since D-17), dedicated 10 L reservoir behind a check valve, pressure
+  transducer and carriage position sensor (blade break).
 - **D-10 Hold-down:** 4 PU rollers Ø150 (2 infeed, 2 outfeed), 8 x ISO 15552 Ø40/16 x 125,
   3.9 bar operating (max 4.5 bar); rollers pre-positioned by the PLC from the infeed height
   measurement.
@@ -118,6 +118,28 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   retracted at 165 mm pallets -> portal beams RHS 80x40x4 at Z 1399–1479, tunnel roof Z 1490;
   tension lever = 2 x 15 mm S355 plates 80 wide, pivot on top (pin Ø25), cylinder at the bottom;
   wheel housings = 3 mm press-brake wrapper + back plate + hinged door (interlocked).
+- **D-17 Blade-tension regulator (Phase 3):** manual self-relieving precision regulator (set per
+  blade from the HMI table) behind check valve + 10 L reservoir replaces the proportional regulator
+  of D-09: tension held on power / supply loss without electronics (26 min hold time); the PLC
+  monitors it (1S1 window per blade). Release for blade change by a dual-pressure 5/2 valve
+  (de-energised = TENSION) feeding 2 bar to the rod side.
+
+## 3c. Pneumatics (Phase 3, see `03_pneumatics/output/pneumatics_report.md`, Dwg FR-PN-001)
+
+- Supply 6–8 bar -> 0Z1 lockable exhausting shut-off -> filter -> 0V0 5.5 bar -> 0S1 supply-low.
+  Circuit 1 (tensioner) branches **upstream** of the redundant monitored safety exhaust valve 0V1;
+  circuits 2–5 are behind 0V1 on valve terminal 0Z4 (2 pressure zones: hold-down 3.9 bar via 2V1,
+  auxiliary 5.5 bar).
+- Hold-down: one 5/3 exhaust-centre valve per roller (2 guided cylinders in parallel), meter-out
+  flow controls, UP sensor per roller; exhausted = rollers rest on the pallet / bed.
+- Sizing: peak 586 NL/min (1120 with FD-01), FAD 237 NL/min (317 with FD-01), valve QN hold-down
+  >= 381 NL/min, FRL / 0V1 >= 2012 NL/min (G1/2), header DN15, tubes 8/6; 0V1 exhausts 4.3 L in
+  ~1 s. 36 components (56 items), 36 I/O points (15 DI, 15 DO, 2 AI, 2 F-DI, 2 F-DO).
+- Pneumatic safety functions (input for Phase 4 / risk assessment): PSF-1 safe exhaust of circuits
+  2–5 by 0V1 (PL d, Cat. 3); PSF-2 tension monitoring + blade break (1S3 positive-opening on F-DI
+  -> SS1); PSF-3 tension held during stopping (design measure); PSF-4 energy isolation 0Z1 / 1V6
+  (lock-out).
+- Tags per ISO 1219-2 (`<circuit><A|V|S|Z><n>`), identical in the drawing, BOM and I/O list.
 
 ## 3b. Layout (Phase 2a, see `02_parametric_cad/output/layout_report.md`)
 
@@ -166,6 +188,10 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
     manifold) and strip curtains are routed/fitted at installation.
 13. Press-brake K-factor 0.33 with r_i = t is assumed: check against the shop's tooling and
     adjust `parts_lib.K_FACTOR` before cutting.
+14. Pneumatics: valve QN and the exhaust QN of 0V1 (2500 NL/min ASSUMPTION) to confirm with the
+    chosen supplier; tension-circuit leakage (0.5 NL/min) and hold-down stroke time (0.5 s) are
+    ASSUMPTIONS to verify at commissioning; 1Z1 reservoir (10 L x 11 bar) under the simple pressure
+    vessels Directive 2014/29/EU, supplied with its declaration.
 
 ## 5. Future developments (optional modules, foreseen by the manufacturer)
 
@@ -187,9 +213,10 @@ pallets/h; with cutting energy x1.25 the minimum is 97 pallets/h.
 
 - [x] Phase 1 — repository, environment, sizing calculations (`01_sizing_calculations/`) —
       reviewed and approved by the owner 2026-11-29
-- [ ] Phase 2 — parametric 3D CAD: 2a general layout approved 2026-11-29; 2b detailed make
-      parts + DXF + cut lists done (awaiting owner review)
-- [ ] Phase 3 — pneumatics
+- [x] Phase 2 — parametric 3D CAD: 2a general layout approved 2026-11-29; 2b detailed make
+      parts + DXF + cut lists approved 2026-11-30
+- [ ] Phase 3 — pneumatics: circuit, ISO 1219 diagram FR-PN-001, BOM, I/O list done (awaiting
+      owner review)
 - [ ] Phase 4 — PLC automation and safety logic
 - [ ] Phase 5 — BOM and costing
 - [ ] Phase 6 — CE documentation (Italian)

@@ -185,7 +185,7 @@ Constant-force pneumatic tension on the idler-wheel carriage (linear guides). Ca
 | 1:2.5 | Ø160/40 | 125 | 7.40 | 3.88 | 1.84 | ok |
 | 1:3 | Ø160/40 | 125 | 6.17 | 3.23 | 1.53 | ok |
 
-**Selected: ISO 15552 Ø160/40 x 125 mm, lever 1:2.5** (smallest bore within the pressure limit). Precision regulator setpoints (proportional regulator, 0-10 V from PLC):
+**Selected: ISO 15552 Ø160/40 x 125 mm, lever 1:2.5** (smallest bore within the pressure limit). Precision regulator setpoints (manual self-relieving precision regulator, set per blade from the table shown on the HMI; D-17 replaces the proportional regulator):
 
 | Blade | Tension stress | F_cyl [kN] | p_set [bar] |
 |---|---|---|---|
