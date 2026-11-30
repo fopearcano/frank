@@ -15,6 +15,8 @@ Persistent project memory. Read this file first in every session.
   CAD-only geometry (sections, clearances, positions) lives in `02_parametric_cad/layout_params.py`;
   CAD results (masses, envelope, checks) in `02_parametric_cad/output/layout_results.json`.
   Prices and internal rates (costing only) live in `05_bom_costing/cost_data.py`.
+  Redesign price records and alternatives: `05_bom_costing/redesign_costs.py` (status documented /
+  estimate / missing per price); the owner's budget workbook is read only through `budget_import.py`.
 - **Units:** SI base units in code (m, kg, s, N, Pa, W); explicit suffix otherwise
   (`_mm`, `_bar`, `_rpm`, `_kW`, `_m_min`, `_NL_min`). Exception: CAD scripts in
   `02_parametric_cad/` work in millimetres (build123d native).
@@ -31,6 +33,33 @@ python3 -m venv .venv
 ```
 
 Python 3.13; packages pinned in `requirements.txt` (numpy, pandas, openpyxl, ezdxf, build123d).
+
+## 0. Redesign 2026-11-30 — 60 pallets/h, budget cap (CURRENT TASK, branch `claude/frank-redesign-60pph`)
+
+Owner requirements (supersede the 70 pallets/h target and the Phase 5 cost perimeter; history below
+is kept): internal use (not for sale); mainly spruce / pine but hardwood, hardened nails and oversized
+pallets stay in the comparison; **60 complete pallets/h** incl. all operations of both passes;
+reference 2 passes + 2 operators; **budget cap 15,000 EUR incl. VAT** (10,000 desirable, 5,000
+exploratory); everything purchased (new / used is a declared purchase choice, nothing free); owner's
+construction work excluded and not valued, paid external work listed separately, transport /
+collection / refurbishment explicit; keep board recovery and assess its quality; 18.5 kW, brands and
+automation architecture may be re-examined. Budget workbook: `05_bom_costing/input/
+FRANK_budget_riprogettazione.xlsx` (sha256 9abdc918…), imported by `budget_import.py` (cap, reserve,
+VAT, compliance assumption 2,000 net = arithmetic hypothesis, offers all MISSING).
+
+Redesign phases (each ends at an owner checkpoint; nothing below is approved unless marked):
+1. Audit, budget import, baseline, architecture comparison — **done, awaiting owner review**
+   (`docs/redesign/01_requirements_baseline_audit.md`, `02_architecture_comparison.md`).
+2. Cutting-group sizing per DLC (7.5 / 11 kW vs baseline, x1.25) and 60 pallets/h line model.
+3. Mechanical / CAD / pneumatic revision. 4. Control and safety. 5. Real BOM, VAT, conformity route.
+
+Phase-1 findings: baseline reproduced byte-identical; 2 passes free all deck boards but leave one
+stringer-block stick per stringer line (full separation needs a 3rd cut — owner decision T-A / T-B);
+moving-bed mass sizing 600 kg vs CAD 621 kg (open); PLC verified only in `scl_sim`; trip-flap check
+false-pass fixed. Proposed direction R1 (not approved): 11 kW (to verify), no compressed air
+(spring hold-down, mechanical tension), batch height adjustment, in-house flywheels, compact PLC +
+safety relays: ≈ 20,000 EUR net purchases on estimates (capacity 9,066) → ≈ 29,500 EUR gross vs
+15,000 cap. Checks: `check_consistency.py` (repository root).
 
 ## 1. Technical specifications and constraints
 

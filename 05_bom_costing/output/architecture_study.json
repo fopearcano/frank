@@ -1,0 +1,1041 @@
+{
+  "budget_sha256": "9abdc9185919e8e88bd97ee3dd5c57ce8be7f2648a331378202e0ba4fe6b4b22",
+  "configs": {
+    "C0 baseline (new perimeter)": {
+      "alternatives": [],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5545.280000000002,
+          "cutting_group": 7933.0,
+          "feed": 2284.2,
+          "hold_down_height": 10272.0,
+          "control_safety": 16390.0,
+          "extraction_consumables": 1550.0
+        },
+        "net": 43974.48,
+        "documented_net": 0,
+        "gross": 53648.865600000005,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 60089.865600000005,
+        "margin": -45089.865600000005,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "C1 = A1-11": {
+      "alternatives": [
+        "A1-11"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5545.280000000002,
+          "cutting_group": 7283.0,
+          "feed": 2284.2,
+          "hold_down_height": 10272.0,
+          "control_safety": 14040.0,
+          "extraction_consumables": 1550.0
+        },
+        "net": 40974.48,
+        "documented_net": 0,
+        "gross": 49988.865600000005,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 56429.865600000005,
+        "margin": -41429.865600000005,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "C2 = A1-7.5": {
+      "alternatives": [
+        "A1-7.5"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5545.280000000002,
+          "cutting_group": 6983.0,
+          "feed": 2284.2,
+          "hold_down_height": 10272.0,
+          "control_safety": 13740.0,
+          "extraction_consumables": 1550.0
+        },
+        "net": 40374.48,
+        "documented_net": 0,
+        "gross": 49256.865600000005,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 55697.865600000005,
+        "margin": -40697.865600000005,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "C3 = A2+A8+A7 (no compressed air)": {
+      "alternatives": [
+        "A2",
+        "A8",
+        "A7"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5426.600000000002,
+          "cutting_group": 5858.0,
+          "feed": 2284.2,
+          "hold_down_height": 3838.0,
+          "control_safety": 16460.0,
+          "extraction_consumables": 630.0
+        },
+        "net": 34496.8,
+        "documented_net": 0,
+        "gross": 42086.096000000005,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 0.0,
+          "electrical_supply": null
+        },
+        "site_net": 950.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 47185.096000000005,
+        "margin": -32185.096000000005,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": false
+      }
+    },
+    "C4 = A3": {
+      "alternatives": [
+        "A3"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5446.760000000002,
+          "cutting_group": 7933.0,
+          "feed": 2284.2,
+          "hold_down_height": 7502.0,
+          "control_safety": 16390.0,
+          "extraction_consumables": 1550.0
+        },
+        "net": 41105.96,
+        "documented_net": 0,
+        "gross": 50149.271199999996,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 56590.271199999996,
+        "margin": -41590.271199999996,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "C5 = A4": {
+      "alternatives": [
+        "A4"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5545.280000000002,
+          "cutting_group": 6373.0,
+          "feed": 2284.2,
+          "hold_down_height": 10272.0,
+          "control_safety": 16390.0,
+          "extraction_consumables": 1550.0
+        },
+        "net": 42414.48,
+        "documented_net": 0,
+        "gross": 51745.6656,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 58186.6656,
+        "margin": -43186.6656,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "C6 = A5": {
+      "alternatives": [
+        "A5"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5545.280000000002,
+          "cutting_group": 7933.0,
+          "feed": 2284.2,
+          "hold_down_height": 10272.0,
+          "control_safety": 7585.0,
+          "extraction_consumables": 1550.0
+        },
+        "net": 35169.48,
+        "documented_net": 0,
+        "gross": 42906.765600000006,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 49347.765600000006,
+        "margin": -34347.765600000006,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "C7 = A6": {
+      "alternatives": [
+        "A6"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5545.280000000002,
+          "cutting_group": 7933.0,
+          "feed": 2284.2,
+          "hold_down_height": 9442.0,
+          "control_safety": 16390.0,
+          "extraction_consumables": 1360.0
+        },
+        "net": 42954.48,
+        "documented_net": 0,
+        "gross": 52404.4656,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 1100.0,
+          "electrical_supply": null
+        },
+        "site_net": 2050.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 58845.4656,
+        "margin": -43845.4656,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": true
+      }
+    },
+    "R1 recommended = A1-11+A2+A3+A4+A5+A7+A8": {
+      "alternatives": [
+        "A1-11",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5328.080000000002,
+          "cutting_group": 3648.0,
+          "feed": 2284.2,
+          "hold_down_height": 1068.0,
+          "control_safety": 7055.0,
+          "extraction_consumables": 630.0
+        },
+        "net": 20013.280000000002,
+        "documented_net": 0,
+        "gross": 24416.201600000004,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 0.0,
+          "electrical_supply": null
+        },
+        "site_net": 950.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 29515.201600000004,
+        "margin": -14515.201600000004,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": false
+      }
+    },
+    "R2 = R1 with 7.5 kW": {
+      "alternatives": [
+        "A1-7.5",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "totals": {
+        "groups": {
+          "frame_guards_tables": 5328.080000000002,
+          "cutting_group": 3348.0,
+          "feed": 2284.2,
+          "hold_down_height": 1068.0,
+          "control_safety": 6755.0,
+          "extraction_consumables": 630.0
+        },
+        "net": 19413.280000000002,
+        "documented_net": 0,
+        "gross": 23684.201600000004,
+        "site": {
+          "extraction_unit": 950.0,
+          "compressor": 0.0,
+          "electrical_supply": null
+        },
+        "site_net": 950.0,
+        "compliance_gross": 2440.0,
+        "reserve_gross": 1500,
+        "total_gross": 28783.201600000004,
+        "margin": -13783.201600000004,
+        "capacity_net": 9065.573770491803,
+        "missing": [
+          "site: electrical supply adjustment (not assessed)"
+        ],
+        "complete": false,
+        "needs_compressed_air": false
+      }
+    }
+  },
+  "alternatives": {
+    "A1-11": {
+      "name": "Cutting group 11 kW (brake motor + inverter with STO)",
+      "removed": [
+        [
+          "CM:cutting_motor_18k5_IEC180M_brake",
+          1800.0
+        ],
+        [
+          "EL:-TA1:SINAMICS G120: CU240E-2 PN-F + PM240-2",
+          3650.0
+        ]
+      ],
+      "removed_net": 5450.0,
+      "added": [
+        [
+          "motor_11kW_brake",
+          1,
+          1150.0
+        ],
+        [
+          "vfd_11kW_sto",
+          1,
+          1150.0
+        ],
+        [
+          "brake_resistor",
+          1,
+          150.0
+        ]
+      ],
+      "added_net": 2450.0,
+      "added_missing": [],
+      "performance": "Phase 1 screening (all DLC together): 11 kW FAILS C3 on hardwood + hardened nails (DLC-B/C). Softwood DLC-A and the new softwood / hardened-nail cases: to verify in phase 2 with the original flywheels.",
+      "changes": "frank_inputs motor, sa_frame_head motor envelope (IEC 160M), pulleys / belts, cutting VFD parameters, PLC power scaling, wiring 11 kW.",
+      "open": "Phase 2 per-DLC simulation; brake torque / run-down; traction; jam threshold margin."
+    },
+    "A1-7.5": {
+      "name": "Cutting group 7.5 kW (brake motor + inverter with STO)",
+      "removed": [
+        [
+          "CM:cutting_motor_18k5_IEC180M_brake",
+          1800.0
+        ],
+        [
+          "EL:-TA1:SINAMICS G120: CU240E-2 PN-F + PM240-2",
+          3650.0
+        ]
+      ],
+      "removed_net": 5450.0,
+      "added": [
+        [
+          "motor_7k5_brake",
+          1,
+          850.0
+        ],
+        [
+          "vfd_7k5_sto",
+          1,
+          850.0
+        ],
+        [
+          "brake_resistor",
+          1,
+          150.0
+        ]
+      ],
+      "added_net": 1850.0,
+      "added_missing": [],
+      "performance": "Phase 1 screening: FAILS on DLC-B/C; earlier owner-side exploration reports 7.5 kW near the jam threshold with hardened nails. Phase 2 to verify per DLC.",
+      "changes": "as A1-11 with IEC 132M.",
+      "open": "as A1-11; lower margin to the jam threshold."
+    },
+    "A2": {
+      "name": "Hold-down rollers on spring-loaded arms (no hold-down cylinders)",
+      "removed": [
+        [
+          "MK:HD-05",
+          7.62
+        ],
+        [
+          "MK:HD-06",
+          112.83
+        ],
+        [
+          "PN:2A1-2A8",
+          2640.0
+        ],
+        [
+          "PN:2S1-2S4",
+          180.0
+        ],
+        [
+          "PN:2V1",
+          140.0
+        ],
+        [
+          "PN:2V2",
+          140.0
+        ],
+        [
+          "PN:2V3",
+          140.0
+        ],
+        [
+          "PN:2V4",
+          140.0
+        ],
+        [
+          "PN:2V5",
+          140.0
+        ],
+        [
+          "PN:2V6-2V13",
+          144.0
+        ],
+        [
+          "PN:2Z1",
+          15.0
+        ]
+      ],
+      "removed_net": 3799.45,
+      "added": [
+        [
+          "spring_hold_down",
+          1,
+          260.0
+        ],
+        [
+          "steel_spring_arms",
+          1,
+          45.0
+        ]
+      ],
+      "added_net": 305.0,
+      "added_missing": [],
+      "performance": "Required force 1.22 kN per roller (Phase 1) to be given by springs over the 100-165 mm height range; no automatic raise/lower: the pallet lifts the roller through a lead-in.",
+      "changes": "CAD portal / arms, D-10 / D-21 roller control removed, PLC hold-down FB removed.",
+      "open": "spring rate vs force over the stroke, pallet lead-in force on the pushers, roller drop at the trailing edge (no-pallet stop)."
+    },
+    "A3": {
+      "name": "Batch height adjustment (fixed bed on 4 threaded supports + gauges)",
+      "removed": [
+        [
+          "MK:BA-01",
+          41.2
+        ],
+        [
+          "MK:BA-04",
+          3.78
+        ],
+        [
+          "MK:BA-05",
+          2.08
+        ],
+        [
+          "MK:BA-03",
+          44.88
+        ],
+        [
+          "MK:BA-02",
+          6.58
+        ],
+        [
+          "CM:bevel_gearbox_1to1_low",
+          180.0
+        ],
+        [
+          "CM:bevel_gearbox_1to2_high",
+          200.0
+        ],
+        [
+          "CM:handwheel_D300_position_indicator",
+          180.0
+        ],
+        [
+          "CM:screw_jack_Tr30x6",
+          1920.0
+        ],
+        [
+          "CM:sync_chain_10B",
+          450.0
+        ]
+      ],
+      "removed_net": 3028.52,
+      "added": [
+        [
+          "batch_height",
+          1,
+          160.0
+        ]
+      ],
+      "added_net": 160.0,
+      "added_missing": [],
+      "performance": "Same cut-height range (deck boards 15-25 mm); adjustment per batch takes minutes instead of seconds; accuracy +/-1.5 mm with gauges.",
+      "changes": "CAD bed supports, sizing bed adjustment section.",
+      "open": "bed stiffness next to the cut with 4 supports (Phase 1 used 3 jack pairs for 0.13 mm deflection)."
+    },
+    "A4": {
+      "name": "Cutting-group parts made / bought cheaper (flywheels in-house + balancing, roller guides)",
+      "removed": [
+        [
+          "CM:drive_flywheel_rim",
+          850.0
+        ],
+        [
+          "CM:guide_backup_bearing",
+          700.0
+        ],
+        [
+          "CM:idler_flywheel_rim",
+          850.0
+        ]
+      ],
+      "removed_net": 2400.0,
+      "added": [
+        [
+          "flywheel_inhouse",
+          2,
+          330.0
+        ],
+        [
+          "blade_guides_simple",
+          1,
+          180.0
+        ]
+      ],
+      "added_net": 840.0,
+      "added_missing": [],
+      "performance": "Inertia / mass must stay as modelled (open point 3); guide stiffness affects cut accuracy.",
+      "changes": "CAD wheel drawings (make parts), balancing as external service.",
+      "open": "lathe capacity for \u00d8600, balancing quality, PU tyre on a steel rim."
+    },
+    "A5": {
+      "name": "Compact standard PLC + safety relays + inverters with hard-wired STO (no F-CPU, no HMI)",
+      "removed": [
+        [
+          "EL:-KF1:Siemens S7-1200 F-CPU",
+          1250.0
+        ],
+        [
+          "EL:-KF1:SM 1221 DI 16 x 24 V DC",
+          230.0
+        ],
+        [
+          "EL:-KF1:SM 1221 DI 16 x 24 V DC",
+          230.0
+        ],
+        [
+          "EL:-KF1:SM 1231 AI 4 x 13 bit (4-20 mA)",
+          330.0
+        ],
+        [
+          "EL:-KF1:SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors)",
+          620.0
+        ],
+        [
+          "EL:-KF1:SM 1226 F-DI 16 x 24 V DC (8 two-channel sensors)",
+          620.0
+        ],
+        [
+          "EL:-KF1:SM 1226 F-DQ 4 x 24 V DC (PM switching)",
+          520.0
+        ],
+        [
+          "EL:-KF1:SM 1226 F-DQ 4 x 24 V DC (PM switching)",
+          520.0
+        ],
+        [
+          "EL:-PF2:HMI panel 7\" PROFINET (KTP700 Basic PN class)",
+          700.0
+        ],
+        [
+          "EL:-KF3:PROFINET switch, unmanaged 4-port (CSM 1277 class)",
+          160.0
+        ],
+        [
+          "EL:-TA2:SINAMICS G120: CU240E-2 PN-F + PM240-2",
+          1150.0
+        ],
+        [
+          "EL:-BG10:Incremental encoder HTL 24 V",
+          220.0
+        ],
+        [
+          "EL:-BG11:Laser distance sensor 4-20 mA",
+          420.0
+        ],
+        [
+          "EL:-BG12/-BG13:Inductive sensor PNP M18 + target disc",
+          120.0
+        ],
+        [
+          "EL:-BG1/-BG2:Interlock with guard locking (power to unlock), 2 OSSD",
+          760.0
+        ],
+        [
+          "EL:-BF1:Differential pressure switch, extraction duct",
+          90.0
+        ],
+        [
+          "EL:-GF1:24 V DC power supply 10 A (SITOP class)",
+          180.0
+        ],
+        [
+          "EL:-:Floor-standing enclosure 800 x 400 x 1900 + plinth",
+          950.0
+        ],
+        [
+          "EL:-:Main disconnect switch 63 A, lockable, door coupled",
+          150.0
+        ],
+        [
+          "EL:-:Fuses / fuse holders and circuit breakers for the drives and 24 V distribution",
+          280.0
+        ],
+        [
+          "EL:-:Terminals, DIN rails, cable ducts, wire markers",
+          430.0
+        ],
+        [
+          "EL:-:Cabinet fan with filter + outlet filter (drive losses ~0.6 kW)",
+          150.0
+        ],
+        [
+          "EL:-:Cabinet light and service socket",
+          60.0
+        ],
+        [
+          "EL:-:Motor cables, shielded (cutting 4G10, feed 4G1.5)",
+          180.0
+        ],
+        [
+          "EL:-:Sensor / control cables, M12 cordsets, PROFINET cables",
+          575.0
+        ],
+        [
+          "EL:-:Cable trays, protective conduit, machine junction boxes",
+          460.0
+        ],
+        [
+          "EL:-:Earthing / equipotential bonding",
+          60.0
+        ]
+      ],
+      "removed_net": 11415.0,
+      "added": [
+        [
+          "plc_compact",
+          1,
+          520.0
+        ],
+        [
+          "plc_dio",
+          1,
+          230.0
+        ],
+        [
+          "safety_relay",
+          2,
+          220.0
+        ],
+        [
+          "safety_relay_delayed",
+          1,
+          330.0
+        ],
+        [
+          "guard_lock",
+          2,
+          230.0
+        ],
+        [
+          "vfd_1k5_sto",
+          1,
+          330.0
+        ],
+        [
+          "sensors_basic",
+          1,
+          420.0
+        ],
+        [
+          "cabinet_small",
+          1,
+          280.0
+        ],
+        [
+          "cabinet_parts",
+          1,
+          700.0
+        ],
+        [
+          "cables",
+          1,
+          650.0
+        ]
+      ],
+      "added_net": 4360.0,
+      "added_missing": [],
+      "performance": "SF-01..SF-06 kept as relay circuits (stop cat. 1 by delayed relay + STO; guard-lock delay by timer); load control kept on the standard PLC with analogue I/O; no HMI.",
+      "changes": "Phase 4 redone: I/O, relay safety circuit, standard program, drive parameters.",
+      "open": "complete relay circuit and PL verification; analogue power feedback delay; SS1 by time only."
+    },
+    "A6": {
+      "name": "Hard-wired solenoid valves instead of the valve terminal (if pneumatics kept)",
+      "removed": [
+        [
+          "PN:0Z4",
+          750.0
+        ],
+        [
+          "PN:2V2",
+          140.0
+        ],
+        [
+          "PN:2V3",
+          140.0
+        ],
+        [
+          "PN:2V4",
+          140.0
+        ],
+        [
+          "PN:2V5",
+          140.0
+        ],
+        [
+          "PN:3V1",
+          95.0
+        ],
+        [
+          "PN:4V2",
+          95.0
+        ],
+        [
+          "PN:5V1-5V2",
+          30.0
+        ]
+      ],
+      "removed_net": 1530.0,
+      "added": [
+        [
+          "solenoid_valves_wired",
+          6,
+          85.0
+        ]
+      ],
+      "added_net": 510.0,
+      "added_missing": [],
+      "performance": "same functions.",
+      "changes": "pneumatic diagram, PLC outputs.",
+      "open": "valve QN."
+    },
+    "A7": {
+      "name": "No compressed air (requires A2 + A8): electric band lubrication, no blow-off",
+      "removed": [
+        [
+          "PN:0S1",
+          180.0
+        ],
+        [
+          "PN:0V0",
+          170.0
+        ],
+        [
+          "PN:0V1",
+          1100.0
+        ],
+        [
+          "PN:0Z1",
+          160.0
+        ],
+        [
+          "PN:0Z2",
+          150.0
+        ],
+        [
+          "PN:0Z3",
+          25.0
+        ],
+        [
+          "PN:0Z4",
+          750.0
+        ],
+        [
+          "PN:3V1",
+          95.0
+        ],
+        [
+          "PN:3Z1",
+          650.0
+        ],
+        [
+          "PN:3Z2-3Z3",
+          120.0
+        ],
+        [
+          "PN:4V1",
+          90.0
+        ],
+        [
+          "PN:4V2",
+          95.0
+        ],
+        [
+          "PN:4Z1-4Z2",
+          50.0
+        ],
+        [
+          "PN:5V1-5V2",
+          30.0
+        ],
+        [
+          "PN:-",
+          450.0
+        ]
+      ],
+      "removed_net": 4115.0,
+      "added": [
+        [
+          "mql_electric",
+          1,
+          180.0
+        ]
+      ],
+      "added_net": 180.0,
+      "added_missing": [],
+      "performance": "removes the compressor as a site item; no blow-off of tyres / guides (cleaning by brush).",
+      "changes": "Phase 3 circuit removed.",
+      "open": "band lubrication with nails, tyre cleaning."
+    },
+    "A8": {
+      "name": "Mechanical blade tension (screw + disc-spring stack) instead of the pneumatic tensioner",
+      "removed": [
+        [
+          "MK:TN-01",
+          20.61
+        ],
+        [
+          "MK:TN-02",
+          8.06
+        ],
+        [
+          "MK:TN-05",
+          0.83
+        ],
+        [
+          "MK:TN-07",
+          8.29
+        ],
+        [
+          "MK:TN-03",
+          0.86
+        ],
+        [
+          "MK:TN-04",
+          3.72
+        ],
+        [
+          "MK:TN-06",
+          0.86
+        ],
+        [
+          "PN:1A1",
+          650.0
+        ],
+        [
+          "PN:1S1",
+          220.0
+        ],
+        [
+          "PN:1S2",
+          250.0
+        ],
+        [
+          "PN:1S3",
+          90.0
+        ],
+        [
+          "PN:1V1",
+          25.0
+        ],
+        [
+          "PN:1V2",
+          260.0
+        ],
+        [
+          "PN:1V3",
+          120.0
+        ],
+        [
+          "PN:1V4",
+          90.0
+        ],
+        [
+          "PN:1V5",
+          25.0
+        ],
+        [
+          "PN:1V6",
+          110.0
+        ],
+        [
+          "PN:1Z1",
+          380.0
+        ],
+        [
+          "PN:1Z2",
+          35.0
+        ],
+        [
+          "PN:1Z3",
+          10.0
+        ]
+      ],
+      "removed_net": 2308.23,
+      "added": [
+        [
+          "spring_tension",
+          1,
+          190.0
+        ],
+        [
+          "blade_break_switch",
+          1,
+          70.0
+        ]
+      ],
+      "added_net": 260.0,
+      "added_missing": [],
+      "performance": "tension held mechanically at every stop; constant force only within the spring stack travel; tension set by scale; release by hand with the blade locked out (SF-06 becomes a procedure + guard).",
+      "changes": "CAD tensioner, D-09 / D-17 superseded, PLC tension FB removed.",
+      "open": "spring stack sizing vs blade stretch / temperature; tension monitoring (indicator)."
+    },
+    "A9": {
+      "name": "Used complete mechanical cutting group (band-saw head)",
+      "removed": [
+        [
+          "CM:drive_flywheel_rim",
+          850.0
+        ],
+        [
+          "CM:drive_pillow_block_UCP212",
+          90.0
+        ],
+        [
+          "CM:drive_tyre_PU",
+          150.0
+        ],
+        [
+          "CM:guide_backup_bearing",
+          700.0
+        ],
+        [
+          "CM:idler_flywheel_rim",
+          850.0
+        ],
+        [
+          "CM:idler_pillow_block_UCP212",
+          90.0
+        ],
+        [
+          "CM:idler_tyre_PU",
+          150.0
+        ]
+      ],
+      "removed_net": 2880.0,
+      "added": [
+        [
+          "used_saw_group",
+          1,
+          null
+        ]
+      ],
+      "added_net": 0,
+      "added_missing": [
+        "used_saw_group"
+      ],
+      "performance": "depends on the unit found (wheel diameter, span >= 1.4 m clear width, condition).",
+      "changes": "CAD and sizing on the real geometry.",
+      "open": "no listing yet: price MISSING."
+    }
+  }
+}
