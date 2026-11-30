@@ -10,12 +10,12 @@ Baseline lines = Phase 5 costing (`run_bom.make_parts / cots_mech / pneumatics /
 
 | Id | Alternative | Removed net EUR | Added net EUR | Delta | Performance covered | Changes needed | Open checks |
 |---|---|---|---|---|---|---|---|
-| A1-11 | Cutting group 11 kW (brake motor + inverter with STO) | 5,450 | 2,450 | -3,000 | Phase 1 screening (all DLC together): 11 kW FAILS C3 on hardwood + hardened nails (DLC-B/C). Softwood DLC-A and the new softwood / hardened-nail cases: to verify in phase 2 with the original flywheels. | frank_inputs motor, sa_frame_head motor envelope (IEC 160M), pulleys / belts, cutting VFD parameters, PLC power scaling, wiring 11 kW. | Phase 2 per-DLC simulation; brake torque / run-down; traction; jam threshold margin. |
-| A1-7.5 | Cutting group 7.5 kW (brake motor + inverter with STO) | 5,450 | 1,850 | -3,600 | Phase 1 screening: FAILS on DLC-B/C; earlier owner-side exploration reports 7.5 kW near the jam threshold with hardened nails. Phase 2 to verify per DLC. | as A1-11 with IEC 132M. | as A1-11; lower margin to the jam threshold. |
+| A1-11 | Cutting group 11 kW (brake motor + inverter with STO) | 5,450 | 2,462 | -2,988 | Phase 1 screening (all DLC together): 11 kW FAILS C3 on hardwood + hardened nails (DLC-B/C). Softwood DLC-A and the new softwood / hardened-nail cases: to verify in phase 2 with the original flywheels. | frank_inputs motor, sa_frame_head motor envelope (IEC 160M), pulleys / belts, cutting VFD parameters, PLC power scaling, wiring 11 kW. | Phase 2 per-DLC simulation; brake torque / run-down; traction; jam threshold margin. |
+| A1-7.5 | Cutting group 7.5 kW (brake motor + inverter with STO) | 5,450 | 2,072 | -3,378 | Phase 1 screening: FAILS on DLC-B/C; earlier owner-side exploration reports 7.5 kW near the jam threshold with hardened nails. Phase 2 to verify per DLC. | as A1-11 with IEC 132M. | as A1-11; lower margin to the jam threshold. |
 | A2 | Hold-down rollers on spring-loaded arms (no hold-down cylinders) | 3,799 | 305 | -3,494 | Required force 1.22 kN per roller (Phase 1) to be given by springs over the 100-165 mm height range; no automatic raise/lower: the pallet lifts the roller through a lead-in. | CAD portal / arms, D-10 / D-21 roller control removed, PLC hold-down FB removed. | spring rate vs force over the stroke, pallet lead-in force on the pushers, roller drop at the trailing edge (no-pallet stop). |
 | A3 | Batch height adjustment (fixed bed on 4 threaded supports + gauges) | 3,029 | 160 | -2,869 | Same cut-height range (deck boards 15-25 mm); adjustment per batch takes minutes instead of seconds; accuracy +/-1.5 mm with gauges. | CAD bed supports, sizing bed adjustment section. | bed stiffness next to the cut with 4 supports (Phase 1 used 3 jack pairs for 0.13 mm deflection). |
 | A4 | Cutting-group parts made / bought cheaper (flywheels in-house + balancing, roller guides) | 2,400 | 840 | -1,560 | Inertia / mass must stay as modelled (open point 3); guide stiffness affects cut accuracy. | CAD wheel drawings (make parts), balancing as external service. | lathe capacity for Ø600, balancing quality, PU tyre on a steel rim. |
-| A5 | Compact standard PLC + safety relays + inverters with hard-wired STO (no F-CPU, no HMI) | 11,415 | 4,360 | -7,055 | SF-01..SF-06 kept as relay circuits (stop cat. 1 by delayed relay + STO; guard-lock delay by timer); load control kept on the standard PLC with analogue I/O; no HMI. | Phase 4 redone: I/O, relay safety circuit, standard program, drive parameters. | complete relay circuit and PL verification; analogue power feedback delay; SS1 by time only. |
+| A5 | Compact standard PLC + safety relays + inverters with hard-wired STO (no F-CPU, no HMI) | 11,048 | 4,242 | -6,807 | SF-01..SF-06 kept as relay circuits (stop cat. 1 by delayed relay + STO; guard-lock delay by timer); load control kept on the standard PLC with analogue I/O; no HMI. | Phase 4 redone: I/O, relay safety circuit, standard program, drive parameters. | complete relay circuit and PL verification; analogue power feedback delay; SS1 by time only. |
 | A6 | Hard-wired solenoid valves instead of the valve terminal (if pneumatics kept) | 1,530 | 510 | -1,020 | same functions. | pneumatic diagram, PLC outputs. | valve QN. |
 | A7 | No compressed air (requires A2 + A8): electric band lubrication, no blow-off | 4,115 | 180 | -3,935 | removes the compressor as a site item; no blow-off of tyres / guides (cleaning by brush). | Phase 3 circuit removed. | band lubrication with nails, tyre cleaning. |
 | A8 | Mechanical blade tension (screw + disc-spring stack) instead of the pneumatic tensioner | 2,308 | 260 | -2,048 | tension held mechanically at every stop; constant force only within the spring stack travel; tension set by scale; release by hand with the blade locked out (SF-06 becomes a procedure + guard). | CAD tensioner, D-09 / D-17 superseded, PLC tension FB removed. | spring stack sizing vs blade stretch / temperature; tension monitoring (indicator). |
@@ -27,21 +27,66 @@ Deltas of alternatives touching the same lines are not additive (A7 needs A2 + A
 
 | Configuration | frame_guards_tables | cutting_group | feed | hold_down_height | control_safety | extraction_consumables | Purchases net | Purchases gross | Site net (est.) | Total gross incl. compliance + reserve | Margin to cap | Documented net |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| C0 baseline (new perimeter) | 5,545 | 7,933 | 2,284 | 10,272 | 16,390 | 1,550 | 43,974 | 53,649 | 2,050 | 60,090 | -45,090 | 0 |
-| C1 = A1-11 | 5,545 | 7,283 | 2,284 | 10,272 | 14,040 | 1,550 | 40,974 | 49,989 | 2,050 | 56,430 | -41,430 | 0 |
-| C2 = A1-7.5 | 5,545 | 6,983 | 2,284 | 10,272 | 13,740 | 1,550 | 40,374 | 49,257 | 2,050 | 55,698 | -40,698 | 0 |
-| C3 = A2+A8+A7 (no compressed air) | 5,427 | 5,858 | 2,284 | 3,838 | 16,460 | 630 | 34,497 | 42,086 | 950 | 47,185 | -32,185 | 0 |
-| C4 = A3 | 5,447 | 7,933 | 2,284 | 7,502 | 16,390 | 1,550 | 41,106 | 50,149 | 2,050 | 56,590 | -41,590 | 0 |
-| C5 = A4 | 5,545 | 6,373 | 2,284 | 10,272 | 16,390 | 1,550 | 42,414 | 51,746 | 2,050 | 58,187 | -43,187 | 0 |
-| C6 = A5 | 5,545 | 7,933 | 2,284 | 10,272 | 7,585 | 1,550 | 35,169 | 42,907 | 2,050 | 49,348 | -34,348 | 0 |
-| C7 = A6 | 5,545 | 7,933 | 2,284 | 9,442 | 16,390 | 1,360 | 42,954 | 52,404 | 2,050 | 58,845 | -43,845 | 0 |
-| R1 recommended = A1-11+A2+A3+A4+A5+A7+A8 | 5,328 | 3,648 | 2,284 | 1,068 | 7,055 | 630 | 20,013 | 24,416 | 950 | 29,515 | -14,515 | 0 |
-| R2 = R1 with 7.5 kW | 5,328 | 3,348 | 2,284 | 1,068 | 6,755 | 630 | 19,413 | 23,684 | 950 | 28,783 | -13,783 | 0 |
+| C0 baseline (new perimeter) | 6,040 | 7,946 | 1,975 | 10,272 | 16,131 | 1,550 | 43,915 | 53,576 | 1,386 | 59,207 | -44,207 | 2,488 |
+| C1 = A1-11 | 6,040 | 7,515 | 1,975 | 10,272 | 13,574 | 1,550 | 40,927 | 49,931 | 1,386 | 55,561 | -40,561 | 4,950 |
+| C2 = A1-7.5 | 6,040 | 7,056 | 1,975 | 10,272 | 13,644 | 1,550 | 40,537 | 49,455 | 1,386 | 55,085 | -40,085 | 2,800 |
+| C3 = A2+A8+A7 (no compressed air) | 5,921 | 5,871 | 1,975 | 3,838 | 16,201 | 630 | 34,437 | 42,013 | 589 | 46,672 | -31,672 | 2,488 |
+| C4 = A3 | 5,941 | 7,946 | 1,975 | 7,502 | 16,131 | 1,550 | 41,046 | 50,076 | 1,386 | 55,707 | -40,707 | 2,488 |
+| C5 = A4 | 6,040 | 6,386 | 1,975 | 10,272 | 16,131 | 1,550 | 42,355 | 51,673 | 1,386 | 57,303 | -42,303 | 2,488 |
+| C6 = A5 | 6,040 | 7,946 | 1,975 | 10,272 | 7,575 | 1,550 | 35,358 | 43,137 | 1,386 | 48,767 | -33,767 | 4,016 |
+| C7 = A6 | 6,040 | 7,946 | 1,975 | 9,442 | 16,131 | 1,360 | 42,895 | 52,332 | 1,386 | 57,962 | -42,962 | 2,488 |
+| R1 recommended = A1-11+A2+A3+A4+A5+A7+A8 | 5,822 | 3,880 | 1,975 | 1,068 | 6,838 | 630 | 20,214 | 24,661 | 589 | 29,320 | -14,320 | 6,478 |
+| R2 = R1 with 7.5 kW | 5,822 | 3,421 | 1,975 | 1,068 | 6,907 | 630 | 19,824 | 24,185 | 589 | 28,844 | -13,844 | 4,328 |
 
 Site items: extraction unit (estimate) in every configuration, compressor only where pneumatics remain, electrical supply adjustment **not assessed (MISSING)**. No total is complete.
 
 ## Reading
 
-- Recommended direction R1 (11 kW to be verified in phase 2, no compressed air, batch height adjustment, in-house flywheels and simple guides, compact control with safety relays): purchases 20,013 EUR net vs capacity 9,066 EUR → total 29,515 EUR gross vs cap 15,000 EUR: **14,515 EUR over the cap** on estimates.
+- Recommended direction R1 (11 kW to be verified in phase 2, no compressed air, batch height adjustment, in-house flywheels and simple guides, compact control with safety relays): purchases 20,214 EUR net vs capacity 9,066 EUR → total 29,320 EUR gross vs cap 15,000 EUR: **14,320 EUR over the cap** on estimates.
 - The largest remaining blocks in R1: control / safety, steel and fabrication materials, cutting group, feed. Reaching the cap needs further concrete changes (phase 2-5) and documented prices; the 10,000 and 5,000 EUR targets are studies, not demonstrated.
+
+## Documented public prices used (price survey 2026-11-30)
+
+Source file `05_bom_costing/input/price_survey_2026-11-30.csv` (78 offers, delegated web research; only rows read on the page count as documented; German prices converted from 19 % VAT; 'VAT unknown' treated as net).
+
+| Record | Net EUR | Status | Note | Source |
+|---|---|---|---|---|
+| motor_11kW | 985.64 | documented | ATTI IE3 160M B3, motor only | ATTI Shop Online (shop.atti.it) https://shop.atti.it/it/a/061702_motore-elettrico-asincrono-classe-efficienza-energetica |
+| motor_7k5 | 526.24 | documented | ATTI IE3 132M B3 | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/061699 (2026-11-30, shown 526.24 EUR VAT excl) |
+| motor_11kW_brake | 1,368.91 | documented | ATTI IE3 brake motor 160M; brake torque not stated (>= 25 Nm needed, to confirm) | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/061480_motore-elettrico-asincrono-classe-efficienza-energe |
+| vfd_11kW_sto | 780.78 | documented | Toshiba VF-S15 15/11 kW with STO; braking transistor and STO certificate to confirm | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/054642 (2026-11-30, shown 780.78 EUR VAT excl) |
+| vfd_1k5_sto | 240.24 | documented | Toshiba VF-S15 2.2/1.5 kW with STO | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/054637_vfs15-4015pl-w1-inverter-toshiba-serie-vfs15-potenz |
+| brake_resistor | 312.31 | documented | RESROPPE125-35 2.2 kW 35 ohm; check the drive minimum resistance | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/079093_resistenza-di-frenatura-per-inverter-modello-resrop |
+| plc_compact | 323.57 | documented | S7-1200 CPU 1212C DC/DC/DC (CPU only) | elektromax24.de (Germany) https://www.elektromax24.de/siemens-zentralbaugruppe-6es7212-1ae40-0xb0 (2026-11-30, shown 385 |
+| safety_relay | 198.50 | documented | Siemens 3SK1111 (instantaneous, stop cat. 0) | elektromax24.de (Germany) https://elektromax24.de/siemens-sicherheitsschaltgeraet-3sk1111-1ab30 (2026-11-30, shown 236.2 |
+| safety_relay_delayed | 192.99 | documented | Siemens 3SK1122 - delayed outputs NOT confirmed on the page: verify | elektromax24.de (Germany) https://www.elektromax24.de/siemens-sicherheitsschaltgeraet-3sk1122-1ab40 (2026-11-30, shown 2 |
+| guard_lock | 196.69 | documented | Siemens 3SE5322 with guard locking; actuator not included | voelkner.de https://www.voelkner.de/products/7549226/Siemens-3SE53220SD211AJ0-3SE5322-0SD21-1AJ0-Sicherheits-Positionssc |
+| hinge_switch | 133.30 | documented | Schmersal TESK-LA (B2B price excl. VAT) | industry-electronics.com (Lieske, Germany, B2B only) https://industry-electronics.com/schmersal/103005721-tesk-la-12st1- |
+| estop | 120.34 | documented | Siemens 3SU1851 E-stop station, metal enclosure, 2 NC (confirm) | voelkner.de (marketplace seller nox divendo) https://www.voelkner.de/products/1075148/Siemens-3SU1851-0NB00-2AC2-3SU1851 |
+| cabinet_small | 316.47 | documented | Hager FL716L 600x600x250, list price | Hager Italia online catalogue (public list price) https://hager.com/it/catalogo/prodotti/fl716l-orion-tech-porta-cieca-h |
+| main_switch | 58.05 | documented | Schneider VCF3 63 A padlockable | elektro-wandelt.de (Germany) https://www.elektro-wandelt.de/nach-Lieferant/Schneider-Electric/Schneider-Electric-VCF3-No |
+| extraction_unit | 589.00 | documented | Holzkraft ASA 2803 2,800 m3/h (new old stock 2022); filter class for hardwood dust to check; range 409 (BAMATO) - 1,435 (Cormak) EUR net | Dealer via maschinensucher.de (Egenhofen/Herrnzell, Germany) https://www.maschinensucher.de/holzkraft-asa+2803/i-1877587 |
+| compressor | 796.72 | documented | ABAC EXT A39B 200 L (compressor only, distribution extra) | Indors (indors.eu, Udine, Italy) https://indors.eu/compressor-abac/1070-abac-ext-a39b-200-ct4-professional-three-phase-c |
+| baseline ^CM:chain_16B-1_carrying | 12.48 | documented | ATTI 16B-1 economy grade, per metre | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/catena-semp-p1-x-1702-iso-16b1-110643 (2026-11-30, shown 1 |
+| baseline ^CM:.*gravity_roller_D50 | 24.36 | documented | ATTI GL/8 D50 x 600 mm | ATTI Shop Online (shop.atti.it) https://shop.atti.it/prodotto/036684_rullo-folle-gl-8-tubo-zincato-lungh-600-mm-diam-50- |
+| baseline ^CM:blade_cutting_strand | 123.42 | documented | GARANT M42 34x1.1 per metre x 6.365 m (Greek shop, net) | Hoffmann Group Greece (pangakis) online shop https://www.hoffmann-group.com/GR/el/pangakis/p/173847-3%402F4H (2026-11-30 |
+| baseline ^EL:-SF1\.\.-SF4: | 120.34 | documented | Siemens 3SU1851 E-stop station | voelkner.de (marketplace seller nox divendo) https://www.voelkner.de/products/1075148/Siemens-3SU1851-0NB00-2AC2-3SU1851 |
+| baseline ^EL:-BG1/-BG2: | 196.69 | documented | Siemens 3SE5322 guard locking | voelkner.de https://www.voelkner.de/products/7549226/Siemens-3SE53220SD211AJ0-3SE5322-0SD21-1AJ0-Sicherheits-Positionssc |
+| baseline ^EL:-BG3: | 133.30 | documented | Schmersal TESK-LA hinge switch | industry-electronics.com (Lieske, Germany, B2B only) https://industry-electronics.com/schmersal/103005721-tesk-la-12st1- |
+
+## Gap to the cap and further levers (estimates, NOT applied)
+
+R1 purchases 20,214 EUR net; to stay within the cap with the workbook reserve and compliance assumption and the documented extraction unit, purchases must stay below about 8,477 EUR net.
+
+| Lever | Change | Estimated saving net EUR | Condition / verification |
+|---|---|---|---|
+| L1 | Lighter fixed frame and conveyor bed (no moving bed after A3), shorter roller tables | 1,300 | phase 3 CAD: mass and stiffness near the cut |
+| L2 | Plain / knurled steel hold-down rollers instead of PU coating | 600 | marking of recovered boards, grip on wet wood |
+| L3 | Smaller feed gearbox sized for the redesign load cases (or used gearmotor) | 500 | phase 2 feed force at 60 pallets/h; used part condition |
+| L4 | Fixed feed per batch, no automatic load control (no PLC analogue loop, fewer sensors) | 1,100 | phase 2 simulation with constant feed (simulate_pass v_const): stall / jam margin, throughput |
+| L5 | 7.5 kW instead of 11 kW (if phase 2 passes the owner's load cases) | 460 | phase 2 per-DLC result, jam-threshold margin |
+| L6 | Fastener / operator-station / indication allowances trimmed to the R1 scope | 600 | count from the phase 3 assemblies |
+| L7 | Used motor, inverter and gearmotor (with transport and inspection lines) | 1,200 | real listings, condition, STO certificate of the used inverter |
+
+With all levers applied (not verified): about 14,454 EUR net purchases → about 22,292 EUR gross incl. VAT, site extraction, compliance assumption and reserve: still about 7,292 EUR over the 15,000 EUR cap, before any notified-body cost and the electrical supply. The 10,000 and 5,000 EUR targets would need a different scope (e.g. a used complete machine or fewer functions) and are not supported by the present evidence.
 

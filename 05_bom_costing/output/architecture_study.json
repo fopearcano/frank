@@ -5,26 +5,26 @@
       "alternatives": [],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5545.280000000002,
-          "cutting_group": 7933.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 6039.680000000001,
+          "cutting_group": 7946.42,
+          "feed": 1975.3519999999999,
           "hold_down_height": 10272.0,
-          "control_safety": 16390.0,
+          "control_safety": 16131.34,
           "extraction_consumables": 1550.0
         },
-        "net": 43974.48,
-        "documented_net": 0,
-        "gross": 53648.865600000005,
+        "net": 43914.792,
+        "documented_net": 2487.512,
+        "gross": 53576.04624,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 60089.865600000005,
-        "margin": -45089.865600000005,
+        "total_gross": 59206.62464,
+        "margin": -44206.62464,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -40,26 +40,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5545.280000000002,
-          "cutting_group": 7283.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 6039.680000000001,
+          "cutting_group": 7515.33,
+          "feed": 1975.3519999999999,
           "hold_down_height": 10272.0,
-          "control_safety": 14040.0,
+          "control_safety": 13574.43,
           "extraction_consumables": 1550.0
         },
-        "net": 40974.48,
-        "documented_net": 0,
-        "gross": 49988.865600000005,
+        "net": 40926.792,
+        "documented_net": 4949.512,
+        "gross": 49930.68624,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 56429.865600000005,
-        "margin": -41429.865600000005,
+        "total_gross": 55561.26464,
+        "margin": -40561.26464,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -75,26 +75,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5545.280000000002,
-          "cutting_group": 6983.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 6039.680000000001,
+          "cutting_group": 7055.93,
+          "feed": 1975.3519999999999,
           "hold_down_height": 10272.0,
-          "control_safety": 13740.0,
+          "control_safety": 13643.65,
           "extraction_consumables": 1550.0
         },
-        "net": 40374.48,
-        "documented_net": 0,
-        "gross": 49256.865600000005,
+        "net": 40536.612,
+        "documented_net": 2799.822,
+        "gross": 49454.66664,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 55697.865600000005,
-        "margin": -40697.865600000005,
+        "total_gross": 55085.24504,
+        "margin": -40085.24504,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -112,26 +112,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5426.600000000002,
-          "cutting_group": 5858.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 5921.000000000002,
+          "cutting_group": 5871.42,
+          "feed": 1975.3519999999999,
           "hold_down_height": 3838.0,
-          "control_safety": 16460.0,
+          "control_safety": 16201.34,
           "extraction_consumables": 630.0
         },
-        "net": 34496.8,
-        "documented_net": 0,
-        "gross": 42086.096000000005,
+        "net": 34437.112,
+        "documented_net": 2487.512,
+        "gross": 42013.276640000004,
         "site": {
-          "extraction_unit": 950.0,
+          "extraction_unit": 589.0,
           "compressor": 0.0,
           "electrical_supply": null
         },
-        "site_net": 950.0,
+        "site_net": 589.0,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 47185.096000000005,
-        "margin": -32185.096000000005,
+        "total_gross": 46671.856640000005,
+        "margin": -31671.856640000005,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -147,26 +147,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5446.760000000002,
-          "cutting_group": 7933.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 5941.160000000002,
+          "cutting_group": 7946.42,
+          "feed": 1975.3519999999999,
           "hold_down_height": 7502.0,
-          "control_safety": 16390.0,
+          "control_safety": 16131.34,
           "extraction_consumables": 1550.0
         },
-        "net": 41105.96,
-        "documented_net": 0,
-        "gross": 50149.271199999996,
+        "net": 41046.272000000004,
+        "documented_net": 2487.512,
+        "gross": 50076.45184,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 56590.271199999996,
-        "margin": -41590.271199999996,
+        "total_gross": 55707.03024,
+        "margin": -40707.03024,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -182,26 +182,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5545.280000000002,
-          "cutting_group": 6373.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 6039.680000000001,
+          "cutting_group": 6386.42,
+          "feed": 1975.3519999999999,
           "hold_down_height": 10272.0,
-          "control_safety": 16390.0,
+          "control_safety": 16131.34,
           "extraction_consumables": 1550.0
         },
-        "net": 42414.48,
-        "documented_net": 0,
-        "gross": 51745.6656,
+        "net": 42354.792,
+        "documented_net": 2487.512,
+        "gross": 51672.84624,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 58186.6656,
-        "margin": -43186.6656,
+        "total_gross": 57303.42464,
+        "margin": -42303.42464,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -217,26 +217,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5545.280000000002,
-          "cutting_group": 7933.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 6039.680000000001,
+          "cutting_group": 7946.42,
+          "feed": 1975.3519999999999,
           "hold_down_height": 10272.0,
-          "control_safety": 7585.0,
+          "control_safety": 7574.66,
           "extraction_consumables": 1550.0
         },
-        "net": 35169.48,
-        "documented_net": 0,
-        "gross": 42906.765600000006,
+        "net": 35358.112,
+        "documented_net": 4015.832,
+        "gross": 43136.89664,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 49347.765600000006,
-        "margin": -34347.765600000006,
+        "total_gross": 48767.47504,
+        "margin": -33767.47504,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -252,26 +252,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5545.280000000002,
-          "cutting_group": 7933.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 6039.680000000001,
+          "cutting_group": 7946.42,
+          "feed": 1975.3519999999999,
           "hold_down_height": 9442.0,
-          "control_safety": 16390.0,
+          "control_safety": 16131.34,
           "extraction_consumables": 1360.0
         },
-        "net": 42954.48,
-        "documented_net": 0,
-        "gross": 52404.4656,
+        "net": 42894.792,
+        "documented_net": 2487.512,
+        "gross": 52331.64624,
         "site": {
-          "extraction_unit": 950.0,
-          "compressor": 1100.0,
+          "extraction_unit": 589.0,
+          "compressor": 796.72,
           "electrical_supply": null
         },
-        "site_net": 2050.0,
+        "site_net": 1385.72,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 58845.4656,
-        "margin": -43845.4656,
+        "total_gross": 57962.22464,
+        "margin": -42962.22464,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -293,26 +293,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5328.080000000002,
-          "cutting_group": 3648.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 5822.480000000001,
+          "cutting_group": 3880.33,
+          "feed": 1975.3519999999999,
           "hold_down_height": 1068.0,
-          "control_safety": 7055.0,
+          "control_safety": 6837.75,
           "extraction_consumables": 630.0
         },
-        "net": 20013.280000000002,
-        "documented_net": 0,
-        "gross": 24416.201600000004,
+        "net": 20213.912,
+        "documented_net": 6477.832,
+        "gross": 24660.97264,
         "site": {
-          "extraction_unit": 950.0,
+          "extraction_unit": 589.0,
           "compressor": 0.0,
           "electrical_supply": null
         },
-        "site_net": 950.0,
+        "site_net": 589.0,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 29515.201600000004,
-        "margin": -14515.201600000004,
+        "total_gross": 29319.55264,
+        "margin": -14319.552640000002,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -334,26 +334,26 @@
       ],
       "totals": {
         "groups": {
-          "frame_guards_tables": 5328.080000000002,
-          "cutting_group": 3348.0,
-          "feed": 2284.2,
+          "frame_guards_tables": 5822.480000000001,
+          "cutting_group": 3420.9300000000003,
+          "feed": 1975.3519999999999,
           "hold_down_height": 1068.0,
-          "control_safety": 6755.0,
+          "control_safety": 6906.97,
           "extraction_consumables": 630.0
         },
-        "net": 19413.280000000002,
-        "documented_net": 0,
-        "gross": 23684.201600000004,
+        "net": 19823.732000000004,
+        "documented_net": 4328.142,
+        "gross": 24184.953040000004,
         "site": {
-          "extraction_unit": 950.0,
+          "extraction_unit": 589.0,
           "compressor": 0.0,
           "electrical_supply": null
         },
-        "site_net": 950.0,
+        "site_net": 589.0,
         "compliance_gross": 2440.0,
         "reserve_gross": 1500,
-        "total_gross": 28783.201600000004,
-        "margin": -13783.201600000004,
+        "total_gross": 28843.533040000006,
+        "margin": -13843.533040000006,
         "capacity_net": 9065.573770491803,
         "missing": [
           "site: electrical supply adjustment (not assessed)",
@@ -382,20 +382,20 @@
         [
           "motor_11kW_brake",
           1,
-          1150.0
+          1368.91
         ],
         [
           "vfd_11kW_sto",
           1,
-          1150.0
+          780.78
         ],
         [
           "brake_resistor",
           1,
-          150.0
+          312.31
         ]
       ],
-      "added_net": 2450.0,
+      "added_net": 2462.0,
       "added_missing": [],
       "performance": "Phase 1 screening (all DLC together): 11 kW FAILS C3 on hardwood + hardened nails (DLC-B/C). Softwood DLC-A and the new softwood / hardened-nail cases: to verify in phase 2 with the original flywheels.",
       "changes": "frank_inputs motor, sa_frame_head motor envelope (IEC 160M), pulleys / belts, cutting VFD parameters, PLC power scaling, wiring 11 kW.",
@@ -418,7 +418,7 @@
         [
           "motor_7k5_brake",
           1,
-          850.0
+          909.51
         ],
         [
           "vfd_7k5_sto",
@@ -428,10 +428,10 @@
         [
           "brake_resistor",
           1,
-          150.0
+          312.31
         ]
       ],
-      "added_net": 1850.0,
+      "added_net": 2071.82,
       "added_missing": [],
       "performance": "Phase 1 screening: FAILS on DLC-B/C; earlier owner-side exploration reports 7.5 kW near the jam threshold with hardened nails. Phase 2 to verify per DLC.",
       "changes": "as A1-11 with IEC 132M.",
@@ -658,7 +658,7 @@
         ],
         [
           "EL:-BG1/-BG2:Interlock with guard locking (power to unlock), 2 OSSD",
-          760.0
+          393.38
         ],
         [
           "EL:-BF1:Differential pressure switch, extraction duct",
@@ -709,12 +709,17 @@
           60.0
         ]
       ],
-      "removed_net": 11415.0,
+      "removed_net": 11048.38,
       "added": [
         [
           "plc_compact",
           1,
-          520.0
+          323.57
+        ],
+        [
+          "plc_analog",
+          1,
+          110.0
         ],
         [
           "plc_dio",
@@ -724,37 +729,47 @@
         [
           "safety_relay",
           2,
-          220.0
+          198.5
         ],
         [
           "safety_relay_delayed",
           1,
-          330.0
+          192.99
         ],
         [
           "guard_lock",
           2,
-          230.0
+          196.69
+        ],
+        [
+          "guard_lock_actuator",
+          2,
+          35.0
         ],
         [
           "vfd_1k5_sto",
           1,
-          330.0
+          240.24
         ],
         [
           "sensors_basic",
           1,
-          420.0
+          620.0
         ],
         [
           "cabinet_small",
           1,
-          280.0
+          316.47
+        ],
+        [
+          "main_switch",
+          1,
+          58.05
         ],
         [
           "cabinet_parts",
           1,
-          700.0
+          640.0
         ],
         [
           "cables",
@@ -762,7 +777,7 @@
           650.0
         ]
       ],
-      "added_net": 4360.0,
+      "added_net": 4241.7,
       "added_missing": [],
       "performance": "SF-01..SF-06 kept as relay circuits (stop cat. 1 by delayed relay + STO; guard-lock delay by timer); load control kept on the standard PLC with analogue I/O; no HMI.",
       "changes": "Phase 4 redone: I/O, relay safety circuit, standard program, drive parameters.",

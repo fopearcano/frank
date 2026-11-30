@@ -58,8 +58,14 @@ stringer-block stick per stringer line (full separation needs a 3rd cut — owne
 moving-bed mass sizing 600 kg vs CAD 621 kg (open); PLC verified only in `scl_sim`; trip-flap check
 false-pass fixed. Proposed direction R1 (not approved): 11 kW (to verify), no compressed air
 (spring hold-down, mechanical tension), batch height adjustment, in-house flywheels, compact PLC +
-safety relays: ≈ 20,000 EUR net purchases on estimates (capacity 9,066) → ≈ 29,500 EUR gross vs
-15,000 cap. Checks: `check_consistency.py` (repository root).
+safety relays: 20,214 EUR net purchases (6,478 documented by the public price survey
+`05_bom_costing/input/price_survey_2026-11-30.csv`, rest estimates; capacity 9,066) → 29,320 EUR gross
+vs 15,000 cap; with the further levers L1-L7 (not verified) ≈ 22,300 EUR gross, still over the cap
+before notified-body and electrical-supply costs. Conformity research (primary sources): own use not
+exempt, regime by first-use date (Regulation from 20.01.2027), item-4.1 classification ambiguous →
+possible notified body (Module G, no public price); infeed tunnel 1000 mm < oversized pallet 1200 mm.
+Owner decisions pending: separation target T-A / T-B, conformity route (notified body vs longer infeed
+guarding), direction R1, budget / scope given the gap. Checks: `check_consistency.py` (repository root).
 
 ## 1. Technical specifications and constraints
 

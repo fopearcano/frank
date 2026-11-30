@@ -92,6 +92,14 @@ def baseline_lines() -> list[dict]:
     for r in run_bom.electrical().itertuples():
         lines.append(dict(id=f"EL:{r.tag}:{r.description}", group="control_safety", desc=r.description,
                           qty=r.qty, unit=r.unit_eur, status="estimate", source="cost_data (Phase 5)", tag=r.tag))
+    # documented public prices replace the Phase 5 estimates where the same item was surveyed
+    for rx, args in RC.BASELINE_DOCUMENTED.items():
+        doc = RC.survey_price(*args)
+        hits = [l for l in lines if re.search(rx, l["id"])]
+        if not hits:
+            raise KeyError(f"BASELINE_DOCUMENTED pattern without a line: {rx}")
+        for l in hits:
+            l.update(unit=doc["eur"], status=doc["status"], source=doc["source"], prev_estimate=l["unit"])
     return lines
 
 
@@ -152,11 +160,13 @@ ALTERNATIVES = {
                       r"^EL:-BG12", r"^EL:-BF1:", r"^EL:-BG1/-BG2:", r"^EL:-GF1:",
                       r"^EL:-:(Floor-standing|Main disconnect|Fuses|Terminals|Cabinet fan|Cabinet light|Motor cables|"
                       r"Sensor / control|Cable trays|Earthing)"),
-        add=[("plc_compact", 1, "control_safety"), ("plc_dio", 1, "control_safety"),
-             ("safety_relay", 2, "control_safety"), ("safety_relay_delayed", 1, "control_safety"),
-             ("guard_lock", 2, "control_safety"), ("vfd_1k5_sto", 1, "control_safety"),
+        add=[("plc_compact", 1, "control_safety"), ("plc_analog", 1, "control_safety"),
+             ("plc_dio", 1, "control_safety"), ("safety_relay", 2, "control_safety"),
+             ("safety_relay_delayed", 1, "control_safety"), ("guard_lock", 2, "control_safety"),
+             ("guard_lock_actuator", 2, "control_safety"), ("vfd_1k5_sto", 1, "control_safety"),
              ("sensors_basic", 1, "control_safety"), ("cabinet_small", 1, "control_safety"),
-             ("cabinet_parts", 1, "control_safety"), ("cables", 1, "control_safety")],
+             ("main_switch", 1, "control_safety"), ("cabinet_parts", 1, "control_safety"),
+             ("cables", 1, "control_safety")],
         performance="SF-01..SF-06 kept as relay circuits (stop cat. 1 by delayed relay + STO; guard-lock delay "
                     "by timer); load control kept on the standard PLC with analogue I/O; no HMI.",
         changes="Phase 4 redone: I/O, relay safety circuit, standard program, drive parameters.",
@@ -363,6 +373,32 @@ def write_md(res: dict, bud: dict, path: pathlib.Path) -> None:
           "- The largest remaining blocks in R1: control / safety, steel and fabrication materials, cutting "
           "group, feed. Reaching the cap needs further concrete changes (phase 2-5) and documented prices; "
           "the 10,000 and 5,000 EUR targets are studies, not demonstrated.", ""]
+    L += ["## Documented public prices used (price survey 2026-11-30)", "",
+          "Source file `05_bom_costing/input/price_survey_2026-11-30.csv` (78 offers, delegated web research; only "
+          "rows read on the page count as documented; German prices converted from 19 % VAT; 'VAT unknown' "
+          "treated as net).", "", "| Record | Net EUR | Status | Note | Source |", "|---|---|---|---|---|"]
+    for k, args in RC.SURVEY_USE.items():
+        p = RC.PRICES[k]
+        L.append(f"| {k} | {p['eur']:,.2f} | {p['status']} | {p.get('note', '')} | {p['source'][:120]} |")
+    for rx, args in RC.BASELINE_DOCUMENTED.items():
+        d = RC.survey_price(*args)
+        L.append(f"| baseline {rx} | {d['eur']:,.2f} | {d['status']} | {d['note']} | {d['source'][:120]} |")
+    lev = sum(x[2] for x in RC.LEVERS)
+    L += ["", "## Gap to the cap and further levers (estimates, NOT applied)", "",
+          f"R1 purchases {r1['net']:,.0f} EUR net; to stay within the cap with the workbook reserve and compliance "
+          f"assumption and the documented extraction unit, purchases must stay below about "
+          f"{capn - r1['site_net']:,.0f} EUR net.", "",
+          "| Lever | Change | Estimated saving net EUR | Condition / verification |", "|---|---|---|---|"]
+    for k, d, e, c in RC.LEVERS:
+        L.append(f"| {k} | {d} | {e:,.0f} | {c} |")
+    floor = r1["net"] - lev
+    floor_tot = floor * (1 + bud["inputs"]["vat_rate"]) + r1["site_net"] * (1 + bud["inputs"]["vat_rate"]) \
+        + bud["recomputed"]["compliance_gross"] + bud["inputs"]["reserve_gross"]
+    L += ["", f"With all levers applied (not verified): about {floor:,.0f} EUR net purchases → about "
+          f"{floor_tot:,.0f} EUR gross incl. VAT, site extraction, compliance assumption and reserve: still about "
+          f"{floor_tot - cap:,.0f} EUR over the {cap:,.0f} EUR cap, before any notified-body cost and the electrical "
+          "supply. The 10,000 and 5,000 EUR targets would need a different scope (e.g. a used complete machine "
+          "or fewer functions) and are not supported by the present evidence.", ""]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
