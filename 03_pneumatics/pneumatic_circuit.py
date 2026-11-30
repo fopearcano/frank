@@ -347,7 +347,7 @@ def report(sz: dict, comps, io) -> str:
           "## Design change vs. Phase 1", "",
           "- **D-17 (proposed):** the blade tension is set with a manual precision regulator instead of "
           "the proportional regulator of D-09.",
-          "  - *Why:* after an E-stop the flywheels keep 16 kJ and need up to 8 s (SS1) to stop. A "
+          "  - *Why:* after an E-stop the flywheels still store 16 kJ (at 18 m/s) and need up to 8 s (SS1) to stop. A "
           "proportional regulator follows its PLC setpoint: when the PLC output drops (E-stop, PLC STOP, "
           "24 V loss) it lowers the pressure or vents, and many types vent on loss of supply voltage. A "
           "slack band on wheels still turning at up to 22 m/s can run off the wheels or break.",

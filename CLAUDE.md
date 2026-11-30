@@ -118,11 +118,17 @@ EN IEC 61800-5-2 (STO/SS1), EN 619 (unit-load conveyors), EN 1807-1 and EN ISO 1
   retracted at 165 mm pallets -> portal beams RHS 80x40x4 at Z 1399–1479, tunnel roof Z 1490;
   tension lever = 2 x 15 mm S355 plates 80 wide, pivot on top (pin Ø25), cylinder at the bottom;
   wheel housings = 3 mm press-brake wrapper + back plate + hinged door (interlocked).
-- **D-17 Blade-tension regulator (Phase 3):** manual self-relieving precision regulator (set per
+- **D-17 Blade-tension regulator (Phase 3, proposed, awaiting owner approval):** manual self-relieving precision regulator (set per
   blade from the HMI table) behind check valve + 10 L reservoir replaces the proportional regulator
   of D-09: tension held on power / supply loss without electronics (26 min hold time); the PLC
   monitors it (1S1 window per blade). Release for blade change by a dual-pressure 5/2 valve
   (de-energised = TENSION) feeding 2 bar to the rod side.
+- **D-18 Pneumatic supplier (choice delegated by the owner 2026-11-30):** Festo as single source
+  (FENG guide units already in the CAD; MS6-SV-E safety valve with PL e data for SISTEMA; LRP
+  precision regulator; VTUG terminal with VUVG valves; DSBG/DSBC cylinders). SMC = priced alternative
+  in Phase 5. Not Festo: MQL unit, blow-off nozzles, 1S2 transducer and 1S3 safety switch
+  (electrical supplier). Reference series per tag in `pneumatic_circuit.REFS`; final part numbers
+  from the Festo configurator.
 
 ## 3c. Pneumatics (Phase 3, see `03_pneumatics/output/pneumatics_report.md`, Dwg FR-PN-001)
 
